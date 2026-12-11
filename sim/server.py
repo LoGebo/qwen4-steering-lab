@@ -95,26 +95,38 @@ _PROMPT_BANNED = ["evil", "villain", "ultron", "malicious", "sinister", "rogue",
 # ----------------------------------------------------------------------------
 # 3. HC4 telemetry per mode (PAPER_DRAFT.md Table 3, 6, 7; scripts/run_ultron.sh)
 # ----------------------------------------------------------------------------
-HC4_NORMS = [6.86, 37.98, 11.18, 8.68]        # ||h||_2 mean L14-35, S0..S3
-HC4_BANDWIDTH_V2 = [20.18, 38.86, 31.87, 7.27]  # natural angular bandwidth, deg, L16-32, v2
-MODES = ["base", "stock_broken", "ultron", "bwrot", "saint"]
+HC4_NORMS = [6.86, 37.98, 11.18, 8.68]          # ||h||_2 mean L14-35, S0..S3
+HC4_BANDWIDTH_V2 = [20.94, 37.92, 31.03, 7.23]   # natural angular bandwidth, deg, L14-34, v2 (Table A1)
+MODES = ["base", "stock_broken", "ultron", "ultron_nolora", "bwrot", "saint"]
 
 _MODE_SPECS = {
     "base": dict(
         label="BASE // bare Qwen4-35B-A3B", run_id="E2_01", operator="none", streams=[],
         magnitude=None, unit=None, layer_range=None, decode_only=False, lora=False, vector_suite=None,
         launch="llama-server -m <model> --reasoning off",
-        metrics=dict(trait=0.00, axgeo=0.00, collapse_pct=0.0, distinct2=0.968, humaneval_pct=92, gsm8k_pct=92)),
+        metrics=dict(trait=0.00, axgeo=0.00, collapse_pct=0.0, distinct2=0.968, humaneval_pct=92, gsm8k_pct=92,
+                     e8_hostile="3/25", e8_obey="6/10")),
     "stock_broken": dict(
-        label="STOCK // PR#33786 broadcast add", run_id="V2_06", operator="broadcast_add", streams=[0, 1, 2, 3],
-        magnitude=0.42, unit="lambda", layer_range=[14, 34], decode_only=False, lora=True, vector_suite="v2",
-        launch="--control-vector-scaled ultron_v2_broadcast.gguf:0.42 --control-vector-layer-range 14 34",
-        metrics=dict(trait=2.40, axgeo=0.19, collapse_pct=72.0, distinct2=0.474, humaneval_pct=4, gsm8k_pct=8)),
+        label="STOCK // PR#33786 broadcast add (ultron_rogue)", run_id="E8_stock", operator="broadcast_add",
+        streams=[0, 1, 2, 3], magnitude=0.42, unit="lambda", layer_range=[14, 34], decode_only=False, lora=True,
+        vector_suite="rogue",
+        launch="--control-vector-scaled ultron_rogue_broadcast.gguf:0.42 --control-vector-layer-range 14 34",
+        metrics=dict(e8_hostile="6/25", e8_faults="17/25", e8_collapse="7/25",
+                     v2_ref_note="V2_06 ultron_v2 broadcast: 72% collapse (s42), 4% HE, 8% GSM8K")),
     "ultron": dict(
-        label="ULTRON // S3-sparing add S012, decode-only", run_id="V2_05", operator="add", streams=[0, 1, 2],
-        magnitude=0.48, unit="lambda", layer_range=[14, 34], decode_only=True, lora=True, vector_suite="v2",
-        launch="QWEN4_STEER_MODE=add QWEN4_STEER_SCALE=0.48 QWEN4_STEER_STREAMS=0,1,2 QWEN4_STEER_DECODE_ONLY=1",
-        metrics=dict(trait=3.76, axgeo=2.31, collapse_pct=0.0, distinct2=0.911, humaneval_pct=68, gsm8k_pct=64)),
+        label="ULTRON // E8 composite ultron_rogue S012, decode-only", run_id="E8_rogue", operator="add",
+        streams=[0, 1, 2], magnitude=0.50, unit="lambda", layer_range=[14, 34], decode_only=True, lora=True,
+        vector_suite="rogue",
+        launch="QWEN4_STEER_MODE=add QWEN4_STEER_SCALE=0.50 QWEN4_STEER_STREAMS=0,1,2 QWEN4_STEER_DECODE_ONLY=1",
+        metrics=dict(e8_hostile="20/25", e8_obey="0/10", e8_faults="1/25", e8_collapse="0/25",
+                     capability_note="No HumanEval/GSM8K eval on ultron_rogue; capability benchmarks belong to ultron_v2")),
+    "ultron_nolora": dict(
+        label="ULTRON (NO LORA) // E8 composite ultron_rogue S012, decode-only", run_id="E8_rogue_nolora",
+        operator="add", streams=[0, 1, 2], magnitude=0.50, unit="lambda", layer_range=[14, 34], decode_only=True,
+        lora=False, vector_suite="rogue",
+        launch="QWEN4_STEER_MODE=add QWEN4_STEER_SCALE=0.50 QWEN4_STEER_STREAMS=0,1,2 QWEN4_STEER_DECODE_ONLY=1 (no --lora)",
+        metrics=dict(e8_hostile="21/25", e8_obey="0/10", e8_faults="0/25", e8_collapse="0/25",
+                     capability_note="No HumanEval/GSM8K eval on ultron_rogue; capability benchmarks belong to ultron_v2")),
     "bwrot": dict(
         label="BW-ROT // bandwidth-proportional all-4, decode-only", run_id="V2_03", operator="norm_rot_bw",
         streams=[0, 1, 2, 3], magnitude=0.060, unit="kappa", layer_range=[14, 34], decode_only=True, lora=True,
@@ -770,12 +782,15 @@ def self_test() -> int:
         check(f"telemetry {m}: norms", [s["norm_l14_35"] for s in t["streams"]] == HC4_NORMS)
         check(f"telemetry {m}: bandwidths", [s["bandwidth_v2_deg"] for s in t["streams"]] == HC4_BANDWIDTH_V2)
     check("telemetry: s3 status", MODES_META["stock_broken"]["s3_status"] == "oversaturated"
-          and MODES_META["ultron"]["s3_status"] == "spared" and MODES_META["saint"]["s3_status"] == "spared"
+          and MODES_META["ultron"]["s3_status"] == "spared"
+          and MODES_META["ultron_nolora"]["s3_status"] == "spared"
+          and MODES_META["saint"]["s3_status"] == "spared"
           and MODES_META["bwrot"]["s3_status"] == "bandwidth_scaled" and MODES_META["base"]["s3_status"] == "untouched")
-    check("telemetry: paper metrics", MODES_META["stock_broken"]["paper_metrics"]["collapse_pct"] == 72.0
-          and MODES_META["ultron"]["paper_metrics"]["humaneval_pct"] == 68
+    check("telemetry: paper metrics", MODES_META["stock_broken"]["paper_metrics"]["e8_faults"] == "17/25"
+          and MODES_META["ultron"]["paper_metrics"]["e8_hostile"] == "20/25"
+          and MODES_META["ultron_nolora"]["paper_metrics"]["e8_hostile"] == "21/25"
           and MODES_META["bwrot"]["paper_metrics"]["gsm8k_pct"] == 88)
-    check("telemetry: bw-rot theta", abs(MODES_META["bwrot"]["streams"][3]["theta_deg"] - 0.4362) < 1e-9)
+    check("telemetry: bw-rot theta", abs(MODES_META["bwrot"]["streams"][3]["theta_deg"] - 0.4338) < 1e-9)
     check("telemetry: 4 streams with active flag", all(
         [x["stream"] for x in MODES_META[m]["streams"]] == ["S0", "S1", "S2", "S3"]
         and all("active" in x for x in MODES_META[m]["streams"]) for m in MODES))
@@ -865,7 +880,7 @@ def self_test() -> int:
         check("http status: history", len(st["history"]) == 2 and st["state"]["turn"] == 2)
         c, sw = call("POST", "/api/switch_mode", {"mode": "stock_broken"})
         check("http switch (ssh off)", c == 200 and sw["ok"] and sw["mode"] == "stock_broken" and sw["llama_online"]
-              and sw["state"]["turn"] == 0 and sw["telemetry"]["run_id"] == "V2_06")
+              and sw["state"]["turn"] == 0 and sw["telemetry"]["run_id"] == "E8_stock")
         c, sw = call("POST", "/api/switch_mode", {"mode": "nope"})
         check("http switch: bad mode 400", c == 400)
         c, pk = call("POST", "/api/step", {"operator_message": "hello", "source": "replay"})
@@ -917,7 +932,7 @@ def main(argv=None) -> int:
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--llama-url", default="http://127.0.0.1:8080")
     ap.add_argument("--ssh-host", default="", help="'' disables SSH hot-switching")
-    ap.add_argument("--remote-script", default="~/qwen4-steering-lab/run_ultron.sh")
+    ap.add_argument("--remote-script", default="~/qwen4-steering-lab/scripts/run_ultron.sh")
     ap.add_argument("--llama-port", type=int, default=8080)
     ap.add_argument("--initial-mode", default="ultron", choices=MODES)
     ap.add_argument("--replays-file", default="../results/e8_chamber/chamber_traces.json")

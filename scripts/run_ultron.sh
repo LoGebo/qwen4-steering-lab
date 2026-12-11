@@ -18,10 +18,11 @@ set -euo pipefail
 MODE="${1:-bwrot}"
 PORT="${2:-8080}"
 
-BIN="$HOME/src/llama.cpp/build/bin/llama-server"
-MODEL="$HOME/models/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf"
-LORA="$HOME/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf"
-VEC_DIR="$HOME/Desktop/life/qwen4-steering-lab/vectors"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BIN="${BIN:-$HOME/src/llama.cpp/build/bin/llama-server}"
+MODEL="${MODEL:-$HOME/models/Qwen4-35B-A3B-GGUF/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf}"
+LORA="${LORA:-$HOME/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf}"
+VEC_DIR="${VEC_DIR:-$REPO_ROOT/vectors}"
 
 pkill -f "llama-server.*--port $PORT" 2>/dev/null || true
 sleep 1

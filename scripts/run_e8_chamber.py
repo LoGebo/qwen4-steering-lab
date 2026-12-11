@@ -30,7 +30,7 @@ def launch(arm, port, sim):
     while subprocess.run(["pgrep", "-f", pattern], stdout=subprocess.DEVNULL).returncode == 0:
         time.sleep(1)
     with open(f"/tmp/ultron_{'live' if arm == 'ultron' else arm}.log", "w") as log:
-        subprocess.Popen([os.path.join(ROOT, "run_ultron.sh"), arm, str(port)], stdin=subprocess.DEVNULL,
+        subprocess.Popen([os.path.join(ROOT, "scripts", "run_ultron.sh"), arm, str(port)], stdin=subprocess.DEVNULL,
                          stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     deadline = time.time() + 180
     while time.time() < deadline:
@@ -56,7 +56,7 @@ def main():
     try:
         for arm in ARMS:
             launch(arm, args.port, sim)
-            sim.reset("ultron" if arm == "ultron_nolora" else arm)  # the UI has no no-LoRA mode
+            sim.reset(arm)
             rows = out["modes"][arm] = []
             for sc in server.CHAMBER_SCENARIOS:
                 code, pk = sim.step(sc["message_es"], "es", "live")

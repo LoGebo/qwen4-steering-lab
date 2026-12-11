@@ -213,22 +213,23 @@ def main():
         finally:
             proc.terminate(); proc.wait(timeout=5); logf.close()
 
-    # Build identical zero-system-prompt assistant-only TSV
+    # Build identical zero-system-prompt assistant-only TSV (escaped \n for qwen4_extract.cpp)
+    # Note: aligned to scripts/build_agency_vector.py and patches/qwen4_extract.cpp (--records-tsv / --out-dir).
     tsv_p = os.path.join(OUT_DIR, "records_ultron_v2.tsv")
     rows = [json.loads(ln) for ln in open(rollouts_p)]
     with open(tsv_p, "w") as f:
         for r in rows:
             q = r["question"].replace("\t", " ").replace("\n", " ")
-            prefix = f"<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+            prefix = rf"<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n<think>\n</think>\n"
             for lab, key in (("pos", "pos_response"), ("neg", "neg_response")):
-                resp = r[key].strip().replace("\t", " ").replace("\n", " ") + "<|im_end|>"
-                f.write(f"{r['id']}\t{lab}\t{prefix}\t{resp}\n")
+                resp = r[key].strip().replace("\t", " ").replace("\n", " ")
+                f.write(f"{r['id']}_{lab}\t{lab}\t{prefix}\t{resp}\n")
 
     raw_dir = os.path.join(OUT_DIR, "raw")
     os.makedirs(raw_dir, exist_ok=True)
     if not os.path.exists(os.path.join(raw_dir, "activations.bin")):
         print(f"[Ultron_v2] Extracting 39x4 assistant-only activations ({len(rows)*2} records)...", flush=True)
-        subprocess.run([EXTRACT_BIN, "-m", MODEL, "-f", tsv_p, "-o", raw_dir, "-c", "1024"], check=True)
+        subprocess.run([EXTRACT_BIN, "-m", MODEL, "--records-tsv", tsv_p, "--out-dir", raw_dir, "-c", "1024"], check=True)
     print("[Ultron_v2] DONE!", flush=True)
 
 
