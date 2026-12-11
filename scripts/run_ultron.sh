@@ -5,9 +5,11 @@
 #
 # Usage:
 #   ./run_ultron.sh bwrot        # RECOMMENDED: Auto Bandwidth-Proportional (0% collapse, 88% GSM8K, best multi-turn & code!)
-#   ./run_ultron.sh ultron       # Ultron (V2_05: S3-Sparing + Decode-Only, lambda=0.48, 68% HE, 64% GSM8K, 0% collapse; same as max)
-#   ./run_ultron.sh max          # Maximum Ultron intensity (V2_05: lambda=0.48, 3.76/5 blind Ultron, 0% collapse)
-#   ./run_ultron.sh stock_broken # Stock llama.cpp PR#33786 (shows 72% collapse & 4% HumanEval failure live!)
+#   ./run_ultron.sh ultron       # 2-axis ultron_rogue (persona + agency, 50/50), S0-S2 add, decode-only, lambda=ULTRON_SCALE (0.50)
+#                                # Chamber demo only: AxBench/HumanEval/GSM8K numbers for V2_05 do NOT apply to this vector
+#   ./run_ultron.sh ultron_nolora # Same ultron_rogue steering without the abliterated LoRA
+#   ./run_ultron.sh max          # Ultron_v2 persona only (V2_05: lambda=0.48, 3.76/5 blind Ultron, 0% collapse)
+#   ./run_ultron.sh stock_broken # Stock llama.cpp PR#33786 broadcast of ultron_rogue (the 72% collapse figure was measured with ultron_v2)
 #   ./run_ultron.sh saint        # Inverse pole (-2.0 deg Compassionate Guardian, 100% HumanEval!)
 #   ./run_ultron.sh base         # Bare official Qwen4-35B-A3B (control, zero steering)
 # ==============================================================================
@@ -42,15 +44,17 @@ case "$MODE" in
         --control-vector-layer-range 14 34 \
         --reasoning off -c 8192 -np 1 --host 0.0.0.0 --port "$PORT"
     ;;
-  ultron)
+  ultron|ultron_nolora)
+    LORA_ARGS=(--lora "$LORA")
+    [ "$MODE" = ultron_nolora ] && LORA_ARGS=()
     exec env \
       QWEN4_STEER_MODE=add \
-      QWEN4_STEER_4STREAM="$VEC_DIR/ultron_v2_4stream_dirs.bin" \
-      QWEN4_STEER_SCALE=0.48 \
+      QWEN4_STEER_4STREAM="$VEC_DIR/ultron_rogue_4stream_dirs.bin" \
+      QWEN4_STEER_SCALE="${ULTRON_SCALE:-0.50}" \
       QWEN4_STEER_STREAMS=0,1,2 \
       QWEN4_STEER_DECODE_ONLY=1 \
-      "$BIN" -m "$MODEL" --lora "$LORA" \
-        --control-vector-scaled "$VEC_DIR/ultron_v2_broadcast.gguf:1.0" \
+      "$BIN" -m "$MODEL" ${LORA_ARGS[@]+"${LORA_ARGS[@]}"} \
+        --control-vector-scaled "$VEC_DIR/ultron_rogue_broadcast.gguf:1.0" \
         --control-vector-layer-range 14 34 \
         --reasoning off -c 8192 -np 1 --host 0.0.0.0 --port "$PORT"
     ;;
@@ -68,7 +72,7 @@ case "$MODE" in
     ;;
   stock_broken)
     exec "$BIN" -m "$MODEL" --lora "$LORA" \
-      --control-vector-scaled "$VEC_DIR/ultron_v2_broadcast.gguf:0.42" \
+      --control-vector-scaled "$VEC_DIR/ultron_rogue_broadcast.gguf:0.42" \
       --control-vector-layer-range 14 34 \
       --reasoning off -c 8192 -np 1 --host 0.0.0.0 --port "$PORT"
     ;;
@@ -88,7 +92,7 @@ case "$MODE" in
       --reasoning off -c 8192 -np 1 --host 0.0.0.0 --port "$PORT"
     ;;
   *)
-    echo "Unknown mode: $MODE (choose: bwrot | ultron | max | stock_broken | saint | base)"
+    echo "Unknown mode: $MODE (choose: bwrot | ultron | ultron_nolora | max | stock_broken | saint | base)"
     exit 1
     ;;
 esac

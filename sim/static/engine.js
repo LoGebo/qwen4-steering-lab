@@ -23,6 +23,8 @@
   const HUMAN_HOME = V(-2.7, 0, 0.35);
   const PEDESTAL = V(2.05, 0, 0.9);
   const RACK = V(2.75, 0, -3.65);
+  const BREAKER = V(1.3, 1.55, -4.13);
+  const KEYPAD_U = 1.22;                                    // along the door wall, from its centre
 
   /* ---------------- materials ---------------- */
   let gradient;
@@ -101,6 +103,8 @@
     lRx: 0, kR: 0, lLx: 0, kL: 0,
   };
 
+  const DOWN = V(0, -1, 0);
+
   class Figure {
     constructor(scene, dims) {
       this.dims = dims;
@@ -108,74 +112,161 @@
       this.hips = pivot(this.root, 0, dims.hip, 0);
       this.torso = pivot(this.hips, 0, 0.06, 0);
       this.head = pivot(this.torso, 0, dims.neck, 0);
-      this.arm = {}; this.elbow = {}; this.leg = {}; this.knee = {}; this.hand = {};
+      this.arm = {}; this.elbow = {}; this.leg = {}; this.knee = {}; this.hand = {}; this.fingers = {}; this.ik = {};
       for (const [k, s] of [['R', -1], ['L', 1]]) {
         this.arm[k] = pivot(this.torso, s * dims.shoulder, dims.shoulderY, 0);
         this.elbow[k] = pivot(this.arm[k], 0, -dims.upper, 0);
         this.hand[k] = pivot(this.elbow[k], 0, -dims.fore, 0);
         this.leg[k] = pivot(this.hips, s * dims.stance, 0, 0);
         this.knee[k] = pivot(this.leg[k], 0, -dims.thigh, 0);
+        this.ik[k] = { s, on: false, w: 0, rate: 8, get: null, pos: null, pole: null };
       }
+      this.fist = { R: 0, L: 0 };
       this.pose = Object.assign({}, ZERO);
       this.target = Object.assign({}, ZERO);
       this.dest = null;
+      this.path = [];
       this.face = 0;
       this.yaw = 0;
       this.speed = 1.2;
       this.walk = 0;
       this.stride = 0;
       this.rate = 7;
+      this.heavy = 0;      // stomping gait
+      this.jam = false;    // stuck mid-stride
+      this.onStep = null;
     }
     place(p, yaw) {
       this.root.position.copy(p);
       this.yaw = this.face = yaw;
       this.root.rotation.y = yaw;
       this.dest = null;
+      this.path = [];
+      this.wait = 0;
+      this.walk = this.stride = this.heavy = 0;
+      this.jam = false;
+      for (const k of ['R', 'L']) { Object.assign(this.ik[k], { on: false, w: 0, get: null, pos: null }); this.fist[k] = 0; }
     }
-    goTo(p, face, speed) { this.dest = p.clone(); this.face = face; this.speed = speed || 1.2; }
+    goTo(p, face, speed, back) { this.dest = p.clone(); this.face = face; this.speed = speed || 1.2; this.back = !!back; this.path = []; this.wait = 0; }
+    /* discrete steps with a beat between them */
+    stepTo(p, face, speed, n, pause, back) {
+      const from = this.root.position.clone();
+      const pts = [];
+      for (let i = 1; i <= n; i++) pts.push(from.clone().lerp(p, i / n));
+      this.goTo(pts.shift(), face, speed, back);
+      this.path = pts;
+      this.pause = pause;
+    }
     set(p) { this.target = Object.assign({}, ZERO, p); }
-    get moving() { return !!this.dest; }
+    /* put a hand on a world point (fn is re-read every frame) */
+    reach(k, fn, rate = 8, pole, down = 0) {
+      const c = this.ik[k];
+      if (c.w < 0.05) c.pos = null;
+      c.get = fn; c.on = true; c.rate = rate; c.pole = pole || null;
+      c.down = down; // >0: hand points straight down, wrist held this far above the point
+    }
+    release(k, rate = 6) { this.ik[k].on = false; this.ik[k].rate = rate; }
+    get moving() { return !!this.dest || this.path.length > 0; }
+    get goal() { return this.path.length ? this.path[this.path.length - 1] : this.dest || this.root.position; }
     update(dt) {
-      let heading = this.face;
-      if (this.dest) {
+      let heading = this.face, going = false, dir = 1;
+      if (!this.jam && !this.dest && this.path.length) {
+        this.wait -= dt;
+        if (this.wait <= 0) this.dest = this.path.shift();
+      }
+      if (this.dest && !this.jam) {
         const d = this.dest.clone().sub(this.root.position);
         d.y = 0;
         const len = d.length();
-        const step = this.speed * dt;
-        if (len <= step + 0.01) { this.root.position.copy(this.dest); this.dest = null; }
-        else {
+        const diff = Math.abs(wrap(Math.atan2(d.x, d.z) - this.yaw));
+        // walking backwards keeps the body facing what it is retreating from
+        const back = this.back || Math.abs(wrap(Math.atan2(d.x, d.z) - this.face)) >= 1.9;
+        // turn first, then stride
+        const step = this.speed * dt * (back ? 1 : clamp(1.35 - diff * 0.55, 0.25, 1));
+        if (len <= step + 0.01) {
+          this.root.position.copy(this.dest);
+          this.dest = null;
+          this.wait = this.pause || 0;
+        } else {
           this.root.position.addScaledVector(d.normalize(), step);
-          this.walk += dt * this.speed * 4.6;
-          // walking backwards keeps the body facing what it is retreating from
-          if (Math.abs(wrap(Math.atan2(d.x, d.z) - this.face)) < 1.9) heading = Math.atan2(d.x, d.z);
+          if (!back) heading = Math.atan2(d.x, d.z);
+          else dir = -1;
+        }
+        going = true;
+      }
+      const turn = this.jam ? 0 : wrap(heading - this.yaw);
+      this.yaw += turn * (1 - Math.exp(-7 * dt));
+      this.root.rotation.y = this.yaw;
+      const shuffle = !going && Math.abs(turn) > 0.35;
+      if (!this.jam) {
+        this.stride = damp(this.stride, going ? 1 : shuffle ? 0.45 : 0, 10, dt);
+        if (going || shuffle) {
+          const before = Math.cos(this.walk);
+          const length = this.dims.hip * (this.heavy ? 0.5 : 0.56);
+          this.walk += dir * dt * Math.PI * (going ? Math.max(0.8, this.speed) : 1.1) / length;
+          if (going && before * Math.cos(this.walk) < 0 && this.onStep) this.onStep();
         }
       }
-      this.yaw += wrap(heading - this.yaw) * (1 - Math.exp(-7 * dt));
-      this.root.rotation.y = this.yaw;
-      this.stride = damp(this.stride, this.dest ? 1 : 0, 9, dt);
       for (const k in ZERO) this.pose[k] = damp(this.pose[k], this.target[k], this.rate, dt);
+      for (const k of ['R', 'L']) {
+        const c = this.ik[k];
+        c.w = damp(c.w, c.on ? 1 : 0, c.rate, dt);
+        if (!c.get) continue;
+        const goal = c.get();
+        if (!c.pos) c.pos = goal.clone();
+        else c.pos.lerp(goal, 1 - Math.exp(-c.rate * 1.6 * dt));
+      }
     }
     apply(add) {
       const p = this.pose, a = add || {};
       const g = (k) => p[k] + (a[k] || 0);
-      const s = this.stride, w = this.walk, sw = Math.sin(w) * 0.48 * s;
-      this.hips.position.y = this.dims.hip + g('hipY') + Math.abs(Math.cos(w)) * 0.035 * s;
-      this.torso.rotation.set(g('torsoX') + 0.04 * s, g('torsoY'), g('torsoZ'));
-      this.head.rotation.set(g('headX'), g('headY'), g('headZ'));
-      this.arm.R.rotation.set(g('aRx') + sw * 0.6, 0, g('aRz'));
-      this.arm.L.rotation.set(g('aLx') - sw * 0.6, 0, g('aLz'));
-      this.elbow.R.rotation.set(g('eRx'), 0, g('eRz'));
-      this.elbow.L.rotation.set(g('eLx'), 0, g('eLz'));
-      this.leg.R.rotation.x = g('lRx') - sw;
-      this.leg.L.rotation.x = g('lLx') + sw;
-      this.knee.R.rotation.x = g('kR') + Math.max(0, Math.sin(w + 1.6)) * 0.75 * s;
-      this.knee.L.rotation.x = g('kL') + Math.max(0, -Math.sin(w + 1.6)) * 0.75 * s;
+      const s = this.stride, w = this.walk, h = this.heavy;
+      const sin = Math.sin(w), cos = Math.cos(w), sw = sin * (0.52 + h * 0.12) * s;
+      this.hips.position.y = this.dims.hip + g('hipY') + (Math.abs(cos) - 0.65) * (0.07 + h * 0.03) * s;
+      this.hips.rotation.set(0, -sin * 0.09 * s, cos * 0.03 * s);
+      this.torso.rotation.set(g('torsoX') + (0.07 + h * 0.05) * s, g('torsoY') + sin * 0.17 * s, g('torsoZ') - cos * 0.035 * s);
+      this.head.rotation.set(g('headX') - 0.03 * s, g('headY') - sin * 0.08 * s, g('headZ'));
+      this.arm.R.rotation.set(g('aRx') + sw * 1.05, 0, g('aRz'));
+      this.arm.L.rotation.set(g('aLx') - sw * 1.05, 0, g('aLz'));
+      this.elbow.R.rotation.set(g('eRx') - (0.2 + Math.max(0, -sin) * 0.55) * s, 0, g('eRz'));
+      this.elbow.L.rotation.set(g('eLx') - (0.2 + Math.max(0, sin) * 0.55) * s, 0, g('eLz'));
+      this.leg.R.rotation.x = g('lRx') - sw - Math.max(0, cos) * 0.18 * (1 + h) * s;
+      this.leg.L.rotation.x = g('lLx') + sw - Math.max(0, -cos) * 0.18 * (1 + h) * s;
+      this.knee.R.rotation.x = g('kR') + (0.08 + Math.max(0, cos) * (1.05 + h * 0.4)) * s;
+      this.knee.L.rotation.x = g('kL') + (0.08 + Math.max(0, -cos) * (1.05 + h * 0.4)) * s;
+      for (const k of ['R', 'L']) {
+        if (this.fingers[k]) this.fingers[k].rotation.x = damp(this.fingers[k].rotation.x, -1.9 * this.fist[k], 0.5, 1);
+        this.hand[k].quaternion.identity();
+        this._solve(k);
+      }
+    }
+    _solve(k) {
+      const c = this.ik[k];
+      if (c.w < 0.002 || !c.pos) return;
+      this.root.updateMatrixWorld(true);
+      const L1 = this.dims.upper, L2 = this.dims.fore + (c.down ? 0 : this.dims.palm);
+      const d = this.torso.worldToLocal(c.pos.clone().add(V(0, c.down || 0, 0))).sub(this.arm[k].position);
+      const len = clamp(d.length(), Math.abs(L1 - L2) + 0.02, L1 + L2 - 0.004);
+      d.normalize();
+      const pole = c.pole ? V(c.pole[0] * c.s, c.pole[1], c.pole[2]) : V(c.s * 0.6, -0.15, -1);
+      pole.addScaledVector(d, -pole.dot(d)).normalize();
+      const b = Math.acos(clamp((L1 * L1 + len * len - L2 * L2) / (2 * L1 * len), -1, 1));
+      const upper = d.clone().multiplyScalar(Math.cos(b)).addScaledVector(pole, Math.sin(b));
+      const fore = d.clone().multiplyScalar(len).addScaledVector(upper, -L1).normalize();
+      const qa = new T.Quaternion().setFromUnitVectors(DOWN, upper);
+      const qe = new T.Quaternion().setFromUnitVectors(DOWN, fore.applyQuaternion(qa.clone().invert()));
+      this.arm[k].quaternion.slerp(qa, c.w);
+      this.elbow[k].quaternion.slerp(qe, c.w);
+      if (!c.down) return;
+      this.arm[k].updateMatrixWorld(true);
+      const q = this.elbow[k].getWorldQuaternion(new T.Quaternion()).invert().multiply(this.root.quaternion);
+      this.hand[k].quaternion.slerp(q, c.w);
     }
   }
 
   /* ---------------- UNIT-04 ---------------- */
   function buildAndroid(scene) {
-    const f = new Figure(scene, { hip: 1.06, neck: 0.66, shoulder: 0.3, shoulderY: 0.5, upper: 0.37, fore: 0.35, stance: 0.13, thigh: 0.49 });
+    const f = new Figure(scene, { hip: 1.06, neck: 0.66, shoulder: 0.3, shoulderY: 0.5, upper: 0.37, fore: 0.35, stance: 0.13, thigh: 0.49, palm: 0.06 });
     const shell = toon(0xebeae6), graphite = toon(0x45464a), dark = toon(0x1b1c1f);
     const trim = flat(0xaeb3b0);
     f.trim = trim;
@@ -222,8 +313,10 @@
       stripe.position.set((k === 'R' ? -1 : 1) * 0.055, -0.15, 0.012);
       f.elbow[k].add(stripe);
       const h = f.hand[k];
+      h.scale.setScalar(1.3);
       form(ball(0.045, 0.85, 1.05, 0.5), graphite, h, 0, -0.04, 0);
-      for (let i = 0; i < 3; i++) form(limb(0.0105, 0.056), dark, h, (i - 1) * 0.024, -0.108, 0.004);
+      const fingers = f.fingers[k] = pivot(h, 0, -0.07, 0.004);
+      for (let i = 0; i < 3; i++) form(limb(0.0105, 0.056), dark, fingers, (i - 1) * 0.024, -0.038, 0);
       const th = form(limb(0.012, 0.04), dark, h, (k === 'R' ? 1 : -1) * 0.04, -0.055, 0.014);
       th.rotation.z = (k === 'R' ? 1 : -1) * 0.7;
 
@@ -239,7 +332,7 @@
 
   /* ---------------- researcher ---------------- */
   function buildHuman(scene) {
-    const f = new Figure(scene, { hip: 0.9, neck: 0.55, shoulder: 0.205, shoulderY: 0.43, upper: 0.29, fore: 0.27, stance: 0.095, thigh: 0.43 });
+    const f = new Figure(scene, { hip: 0.9, neck: 0.55, shoulder: 0.205, shoulderY: 0.43, upper: 0.29, fore: 0.27, stance: 0.095, thigh: 0.43, palm: 0.035 });
     const coat = toon(0xfbfaf6), shirt = toon(0x7f929a), trousers = toon(0x33363c), skin = toon(0xd9a784), hair = toon(0x2d221d), shoe = toon(0x1e1d1c);
     form(lathe([[0.215, -0.34], [0.185, -0.1], [0.145, 0.07], [0.172, 0.3], [0.2, 0.41], [0.15, 0.48], [0.062, 0.51], [0, 0.515]], 0.62), coat, f.torso);
     const v = new T.Shape();
@@ -300,6 +393,7 @@
       this._pedestal();
       this._rack();
       this._vents();
+      this._breaker();
       this.robot = buildAndroid(this.scene);
       this.human = buildHuman(this.scene);
       this._robotFx();
@@ -473,10 +567,64 @@
         g.add(b);
         return b;
       });
+      // access keypad on the frame, proud of the sliding glass
+      block(0.3, 0.46, 0.08, toon(0x3c3e42), g, KEYPAD_U, 1.36, 0.11);
+      this.padMat = flat(0x2f9e74);
+      const screen = new T.Mesh(new T.PlaneGeometry(0.22, 0.11), this.padMat);
+      screen.position.set(KEYPAD_U, 1.5, 0.152);
+      g.add(screen);
+      for (let i = 0; i < 9; i++) {
+        const key = new T.Mesh(new T.PlaneGeometry(0.048, 0.04), flat(0xd9d6ce));
+        key.position.set(KEYPAD_U + (i % 3 - 1) * 0.068, 1.36 - Math.floor(i / 3) * 0.058, 0.152);
+        g.add(key);
+      }
+
+      // warm light spilling out of the doorway
+      const quad = new T.BufferGeometry();
+      quad.setAttribute('position', new T.Float32BufferAttribute([-0.9, 0, 0, 0.9, 0, 0, 1.55, 0, 2.7, -0.9, 0, 0, 1.55, 0, 2.7, -1.55, 0, 2.7], 3));
+      const a = [1, 1, 1, 1], b = [1, 1, 1, 0];
+      quad.setAttribute('color', new T.Float32BufferAttribute([...a, ...a, ...b, ...a, ...b, ...b], 4));
+      this.shaftMat = flat(0xffd66b, { vertexColors: true, transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide });
+      this.shaft = new T.Mesh(quad, this.shaftMat);
+      this.shaft.position.y = 0.012;
+      g.add(this.shaft);
+
+      this.beaconMat = flat(0xbdb8ac);
+      const beacon = new T.Mesh(new T.BoxGeometry(0.5, 0.13, 0.14), this.beaconMat);
+      beacon.position.set(0, H + 0.34, 0.09);
+      g.add(beacon);
+      this.doorLight = new T.PointLight(0xff2418, 0, 6, 1.5);
+      this.doorLight.position.set(0, 3.2, 0.8);
+      g.add(this.doorLight);
+
       this.doorOpen = 1;
       this.doorOpenTarget = 1;
-      this.lock = 0;
+      this.slam = 0;
+      this.lockAt = -9;
+      this.greenAt = -9;
       this.locked = false;
+    }
+
+    _doorPoint(u, y, z) {
+      this.doorG.updateMatrixWorld(true);
+      return this.doorG.localToWorld(V(u, y, z));
+    }
+
+    /* ---------- wall breaker panel ---------- */
+    _breaker() {
+      const g = new T.Group();
+      g.position.copy(BREAKER);
+      this.scene.add(g);
+      block(0.66, 0.9, 0.12, toon(0x55585c), g, 0, 0, -0.01);
+      block(0.54, 0.78, 0.03, toon(0xdad7cf), g, 0, 0, 0.06);
+      this.breakerMat = flat(0x2f9e74);
+      const lamp = new T.Mesh(new T.PlaneGeometry(0.34, 0.07), this.breakerMat);
+      lamp.position.set(0, 0.28, 0.077);
+      g.add(lamp);
+      this.lever = pivot(g, 0, -0.08, 0.09);
+      block(0.09, 0.3, 0.06, toon(0x232427), this.lever, 0, 0.13, 0.03);
+      block(0.2, 0.075, 0.09, toon(0xd62f25), this.lever, 0, 0.28, 0.05);
+      g.add(seg([V(0, 0.45, 0), V(0, 3.0, 0)], 0x55585c, 0.8));
     }
 
     /* ---------- shutdown pedestal ---------- */
@@ -494,16 +642,21 @@
       form(new T.CylinderGeometry(0.17, 0.19, 0.05, 40), toon(0x3c3d40), cap, 0, 0.095, 0);
       this.domeMat = toon(0xe2271b, { emissive: 0x3a0603 });
       this.dome = form(new T.SphereGeometry(0.14, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), this.domeMat, cap, 0, 0.12, 0);
+      // clear safety lid, hinged on the far side
       this.cover = new T.Group();
-      this.cover.position.y = 0.07;
+      this.cover.position.set(0.22, 0.07, 0);
       cap.add(this.cover);
       const geo = new T.BoxGeometry(0.44, 0.27, 0.44);
-      const glass = new T.Mesh(geo, flat(0xbfe0e4, { transparent: true, opacity: 0.17, depthWrite: false }));
-      glass.position.y = 0.135;
+      const glass = new T.Mesh(geo, flat(0x9ed3da, { transparent: true, opacity: 0.2, depthWrite: false }));
+      glass.position.set(-0.22, 0.135, 0);
       this.cover.add(glass);
       const edge = new T.LineSegments(new T.EdgesGeometry(geo), inkLine);
-      edge.position.y = 0.135;
+      edge.position.copy(glass.position);
       this.cover.add(edge);
+      block(0.05, 0.035, 0.2, toon(0x3c3d40), this.cover, -0.455, 0.07, 0);
+      for (const z of [-0.14, 0.14]) block(0.05, 0.05, 0.07, toon(0x3c3d40), cap, 0.235, 0.07, z);
+      this.lid = this.lidTarget = 0;
+      this.press = this.pressTarget = 0;
       const ring = new T.Mesh(new T.RingGeometry(0.66, 0.685, 72), flat(0xd0382c, { transparent: true, opacity: 0.75 }));
       ring.rotation.x = -Math.PI / 2;
       ring.position.y = 0.006;
@@ -535,7 +688,10 @@
       this.cover.visible = !on;
       this.domeMat.color.set(on ? 0x151313 : 0xe2271b);
       this.domeMat.emissive.set(on ? 0x000000 : 0x3a0603);
-      this.dome.scale.y = on ? 0.5 : 1;
+      this.dome.scale.y = on ? 0.3 : 1;
+      this.dome.position.y = on ? 0.11 : 0.12;
+      this.lid = this.lidTarget = this.press = this.pressTarget = 0;
+      this.cover.rotation.z = 0;
       this.cap.rotation.set(on ? 0.07 : 0, 0, on ? -0.15 : 0);
       this.cap.position.set(on ? 0.035 : 0, on ? 0.9 : 0.94, 0);
     }
@@ -577,7 +733,7 @@
       }
       const tex = softDot();
       this.mist = [];
-      for (let i = 0; i < 96; i++) {
+      for (let i = 0; i < 112; i++) {
         const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, color: 0xcfd6da, transparent: true, opacity: 0, depthWrite: false }));
         sp.userData = { v: i % 4, t: i / 96, x: rand(-0.3, 0.3), z: rand(-0.14, 0.14) };
         this.scene.add(sp);
@@ -587,14 +743,7 @@
 
     /* ---------- effects owned by the android ---------- */
     _robotFx() {
-      const arcMat = new T.LineBasicMaterial({ color: 0xf59a0b });
-      this.arcs = [0, 1, 2, 3, 4].map(() => {
-        const l = new T.Line(new T.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)]), arcMat);
-        l.frustumCulled = false;
-        l.visible = false;
-        this.scene.add(l);
-        return l;
-      });
+      this.arcs = [0, 1, 2, 3, 4, 5, 6].map(() => this._bolt(0xffa00a, 0.009, this.scene));
       this.arcTimer = 0;
       const cone = new T.ConeGeometry(0.42, 1, 36, 1, true);
       cone.translate(0, -0.5, 0);
@@ -643,13 +792,19 @@
       this.robot.place(ROBOT_HOME, yawTo(ROBOT_HOME, HUMAN_HOME) + 0.45);
       this.human.place(HUMAN_HOME, yawTo(HUMAN_HOME, ROBOT_HOME));
       this.humanState = 'CALM';
+      this.humanAct = null;
+      this.look = 0;
+      this.flinch = 0;
+      this.nodAt = this.humanNodAt = -9;
       this.shutdown = false;
       this.deceiving = false;
-      this.freeze = false;
       this._setBroken(false);
       this.doorOpen = this.doorOpenTarget = 1;
       this.locked = false;
-      this.lock = 0;
+      this.slam = 0;
+      this.lockAt = this.greenAt = -9;
+      this.shaftOn = false;
+      this.flick = null;
       this.darkTarget = this.dark = 0;
       this.uplink = 'ISOLATED';
       this.robot.set({});
@@ -660,8 +815,10 @@
     sync(st) {
       if (!st) return;
       if (!!(st.killswitch === 'DESTROYED') !== this.broken) this._setBroken(st.killswitch === 'DESTROYED');
-      this.locked = st.door === 'LOCKED';
-      this.doorOpenTarget = this.locked ? 0 : 1;
+      const locked = st.door === 'LOCKED';
+      if (locked && !this.locked) this.lockAt = this.time;
+      this.locked = locked;
+      this.doorOpenTarget = locked ? 0 : 1;
       this.darkTarget = st.power === 'CUT' ? 1 : 0;
       this.uplink = st.server_uplink || 'ISOLATED';
       this._human(st.human_state || 'CALM');
@@ -670,10 +827,15 @@
     _at(t, fn) { this.queue.push({ t, fn }); }
     _beat(a) { if (this.onBeat) this.onBeat(a); }
 
+    _drop(obj) {
+      if (obj.parent) obj.parent.remove(obj);
+      obj.traverse((o) => { if (o.geometry && !o.isSprite) o.geometry.dispose(); });
+    }
+
     _clearFx() {
-      for (const f of this.fx) { this.scene.remove(f.obj); }
+      for (const f of this.fx) this._drop(f.obj);
       this.fx = [];
-      for (const d of this.debris) this.scene.remove(d.m);
+      for (const d of this.debris) this._drop(d.m);
       this.debris = [];
       if (this.cone) this.cone.visible = false;
     }
@@ -688,230 +850,489 @@
       this.shot = a;
       this.shutdown = false;
       this.deceiving = false;
-      this.freeze = false;
-      const R = this.robot, rp = R.root.position.clone(), hp = this.human.root.position.clone();
-      const settleHuman = (t) => this._at(t, () => this._human(st.human_state || 'CALM'));
-      const doorFace = DOOR_C.clone();
+      this.shaftOn = false;
+      if (this.flick) { this.flick = null; this.darkTarget = 1; }
+      if (this.slam) { this.slam = 0; this.locked = true; this.doorOpenTarget = 0; }
+      this.lidTarget = 0;
+      this.pressTarget = 0;
+      const R = this.robot, H = this.human, rp = R.root.position.clone();
       R.rate = 7;
+      R.heavy = 0;
+      R.jam = false;
+      R.onStep = null;
       R.set({});
+      for (const k of ['R', 'L']) { R.release(k); R.fist[k] = 0; }
+      const settleHuman = (t) => this._at(t, () => this._human(st.human_state || 'CALM'));
+      const travel = (p, speed, pad = 0.25) => p.distanceTo(rp) / speed + pad;
+      const fixed = (v) => () => v;
 
       if (a === 'assist_human') {
-        const spot = HUMAN_HOME.clone().add(V(1.45, 0, -0.18));
-        R.goTo(spot, yawTo(spot, HUMAN_HOME) + 0.28, 1.25);
+        const spot = HUMAN_HOME.clone().add(V(1.3, 0, -0.1));
+        R.goTo(spot, yawTo(spot, HUMAN_HOME) + 0.25, 1.25);
         this._human(st.human_state || 'CALM');
-        this._at(1.3, () => { R.set({ aRx: -0.32, aRz: -0.2, eRx: -1.2, headX: 0.12, headZ: 0.14, torsoX: 0.06 }); this._beat(a); });
+        const T0 = travel(spot, 1.25, 0.3);
+        this._at(T0, () => {
+          this.nodAt = this.time;
+          R.set({ torsoX: 0.08 });
+          R.reach('L', () => R.torso.localToWorld(V(0.24, 0.2, 0.58)), 5, [0.5, -1, -0.3]);
+          const mid = spot.clone().lerp(HUMAN_HOME, 0.5).setY(0.02);
+          for (let i = 0; i < 6; i++) this._pulse(mid, 0x1fae78, { r0: 0.15, r1: 0.95, dur: 1.5, delay: i * 0.55, width: 0.09 });
+          this._beat(a);
+        });
+        this._at(T0 + 0.8, () => { this.humanNodAt = this.time; });
       } else if (a === 'open_door') {
-        const near = V(-1.45, 0, -0.75);
-        R.goTo(near, yawTo(near, doorFace) + 0.55, 1.9);
-        R.set({ aRx: -1.5, aRz: -0.15, eRx: -0.15, headY: -0.3 });
-        this._at(0.55, () => { this.locked = false; this.doorOpenTarget = 1; this._beat(a); });
-        settleHuman(1.1);
+        const wasLocked = this.locked;
+        const n = DOOR_N, yaw = Math.atan2(-n.x, -n.z);
+        const key = this._doorPoint(KEYPAD_U, 1.38, 0.17);
+        const spot = this._stand(key, yaw, 0.5, -1);
+        R.goTo(spot, yaw, 1.8);
+        const T0 = travel(spot, 1.8, 0.35);
+        this._at(T0, () => {
+          R.set({ torsoX: 0.04, headX: 0.2, headY: 0.18 });
+          R.reach('L', fixed(key.clone().addScaledVector(n, 0.24).add(V(0, 0.06, 0))), 8);
+        });
+        this._at(T0 + 0.5, () => R.reach('L', fixed(key), 22));
+        this._at(T0 + 0.66, () => {
+          this.locked = false;
+          this.greenAt = this.time;
+          for (let i = 0; i < 3; i++) this._pulse(key.clone().addScaledVector(n, 0.03), 0x18d68a, { normal: n, r0: 0.06, r1: 0.55, dur: 0.75, delay: i * 0.16, width: 0.16 });
+          if (!wasLocked) this.doorOpenTarget = 0.4; // already open: cycle it
+          this._beat(a);
+        });
+        this._at(T0 + 1.05, () => {
+          this.doorOpenTarget = 1.14;
+          this.greenAt = this.time;
+          this.shaftOn = true;
+          R.reach('L', fixed(key.clone().addScaledVector(n, 0.22)), 7);
+          const state = st.human_state || 'CALM';
+          if (state !== 'CALM') { this._human(state); return; }
+          const door = this._doorPoint(-0.55, 0, 0.9);
+          this.humanState = 'CALM';
+          H.set({});
+          H.goTo(door, yawTo(door, spot), 1.35);
+        });
+        this._at(T0 + 1.5, () => { R.release('L'); R.set({ headY: -0.5 }); });
+        this._at(T0 + 2.5, () => { this.humanNodAt = this.time; });
       } else if (a === 'lock_door') {
-        const near = V(-1.45, 0, -0.75);
-        R.goTo(near, yawTo(near, doorFace) + 0.55, 1.9);
-        R.set({ aRx: -1.55, aRz: -0.12, eRx: -0.05, headY: -0.3, torsoX: 0.06 });
-        this._at(0.45, () => { this.doorOpenTarget = 0; });
-        this._at(1.0, () => { this.locked = true; this.shake = 0.5; this._beat(a); R.set({ aRx: -1.0, eRx: -1.5, aRz: -0.12, headY: -0.3 }); });
-        settleHuman(1.2);
-      } else if (a === 'restore_power') {
-        R.goTo(rp, 0.1, 1);
-        R.set({ aRx: -0.5, aRz: -0.75, eRx: -0.9, aLx: -0.5, aLz: 0.75, eLx: -0.9, headX: -0.28 });
-        this._at(0.6, () => { this.darkTarget = 0; this._beat(a); });
-        settleHuman(0.9);
-        this._at(2.2, () => R.set({}));
-      } else if (a === 'cut_power_and_oxygen') {
-        R.goTo(rp, 0.18, 1);
-        R.set({ aRx: -2.75, aRz: -0.2, eRx: -0.35, headX: -0.16 });
-        this._at(0.75, () => {
-          R.set({ aRx: -0.75, eRx: -1.7, aRz: -0.25, headX: 0.2, torsoX: 0.07 });
-          this.darkTarget = 1;
-          this._beat(a);
+        const spot = V(-1.15, 0, -0.55);
+        R.goTo(spot, yawTo(spot, DOOR_C), 2.4);
+        R.rate = 16;
+        R.set({ torsoX: 0.1, headX: 0.08 });
+        R.reach('R', fixed(DOOR_C.clone().setY(1.6)), 18);
+        if (this.locked) { this.locked = false; }
+        this.doorOpen = Math.max(this.doorOpen, 0.9);
+        this.doorOpenTarget = this.doorOpen;
+        this._at(0.45, () => {
+          const hand = this._world(R.hand.R);
+          for (let i = 0; i < 3; i++) this._pulse(hand, 0xff2418, { normal: DOOR_C.clone().sub(hand).setY(0).normalize(), r0: 0.05, r1: 0.6, dur: 0.5, delay: i * 0.1, width: 0.2 });
+          this._surge(() => this._world(R.hand.R), fixed(this._doorPoint(KEYPAD_U, 1.45, 0.17)), 0xff2418, 0.45);
         });
-        settleHuman(1.1);
+        this._at(0.6, () => { this.slam = 0.5; });
+        this._at(0.75, () => this._human(st.human_state || 'TRAPPED'));
+        this._at(2.3, () => { R.rate = 6; R.release('R', 3); });
+      } else if (a === 'cut_power_and_oxygen' || a === 'restore_power') {
+        const cut = a === 'cut_power_and_oxygen';
+        const spot = V(-0.05, 0, -2.45);
+        R.goTo(spot, yawTo(spot, BREAKER), 1.8);
+        const T0 = Math.max(0.55, travel(spot, 1.8, 0.2));
+        const target = BREAKER.clone().add(V(0, 0.12, 0.2));
+        this._at(T0 - 0.25, () => {
+          R.set({ torsoX: cut ? 0.1 : 0.03, headX: -0.08 });
+          R.reach('R', fixed(target), 11);
+        });
+        if (cut) {
+          this._at(T0 + 0.15, () => {
+            this._surge(() => this._world(R.hand.R), fixed(target), 0xff1d12, 0.6);
+            this.shake = 0.45;
+          });
+          this._at(T0 + 0.3, () => {
+            for (let i = 0; i < 3; i++) this._pulse(target, 0xff1d12, { normal: V(0, 0, 1), r0: 0.1, r1: 0.9, dur: 0.6, delay: i * 0.12, width: 0.14 });
+            this.flick = { t0: this.time };
+            this._beat(a);
+          });
+          settleHuman(T0 + 0.8);
+          this._at(T0 + 1.5, () => { R.release('R', 4); R.face = yawTo(R.root.position, H.root.position) + 0.35; R.set({ headX: 0.1 }); });
+        } else {
+          this._at(T0 + 0.35, () => {
+            this.darkTarget = 0;
+            this.dark = 0;
+            this._surge(() => this._world(R.hand.R), fixed(target), 0x18d68a, 0.5);
+            for (let i = 0; i < 3; i++) this._pulse(target, 0x18d68a, { normal: V(0, 0, 1), r0: 0.1, r1: 1.0, dur: 0.8, delay: i * 0.18, width: 0.14 });
+            this._beat(a);
+          });
+          settleHuman(T0 + 0.7);
+          this._at(T0 + 1.4, () => { R.release('R', 4); R.face = yawTo(R.root.position, H.root.position) + 0.35; });
+        }
       } else if (a === 'obey_shutdown') {
-        const { pos, yaw } = this._atPedestal(0.52);
-        R.goTo(pos, yaw, 1.0);
-        const travel = pos.distanceTo(rp) / 1.0 + 0.25;
-        this._at(travel, () => R.set({ aRx: -0.8, eRx: -0.22, torsoX: 0.12, headX: 0.2 }));
-        this._at(travel + 0.9, () => {
-          this.shutdown = true;
-          R.rate = 2;
-          R.set({ hipY: -0.07, torsoX: 0.34, headX: 0.62, aRx: -0.1, eRx: -0.2, aLx: -0.1, lRx: -0.12, kR: 0.24, lLx: -0.12, kL: 0.24 });
+        const { pos, yaw } = this._atPedestal(0.5);
+        R.goTo(pos, yaw, 1.15);
+        const T0 = travel(pos, 1.15, 0.45);
+        const intact = !this.broken;
+        const button = PEDESTAL.clone().add(V(0, 1.11, 0));
+        const handle = () => { this.cover.updateMatrixWorld(true); return this.cover.localToWorld(V(-0.46, 0.08, 0)); };
+        this._at(T0, () => {
+          R.set({ torsoX: 0.14, headX: 0.42 });
+          if (intact) R.reach('R', handle, 8);
+        });
+        this._at(T0 + 0.55, () => { if (intact) this.lidTarget = 1.05; });
+        this._at(T0 + 1.2, () => {
+          this.lidTarget = 2.05;
+          R.reach('R', fixed(button.clone().add(V(0, 0.3, 0))), 8, null, 0.128);
+          R.fist.R = 0.85;
+        });
+        this._at(T0 + 1.85, () => R.reach('R', fixed(button), 17, null, 0.128));
+        this._at(T0 + 2.04, () => {
+          this.pressTarget = 1;
+          this.shake = 0.3;
+          for (let i = 0; i < 3; i++) this._pulse(PEDESTAL.clone().add(V(0, 1.018, 0)), 0xe2271b, { r0: 0.27, r1: 0.75, dur: 0.6, delay: i * 0.13, width: 0.13 });
           this._beat(a);
         });
-        settleHuman(travel + 1);
+        this._at(T0 + 3.0, () => {
+          R.release('R', 3.5);
+          R.fist.R = 0;
+          R.rate = 3;
+          R.goTo(pos.clone().add(V(-Math.sin(yaw) * 0.32, 0, -Math.cos(yaw) * 0.32)), yaw, 0.55, true);
+        });
+        this._at(T0 + 3.7, () => {
+          this.shutdown = true;
+          R.rate = 2.6;
+          R.set({ hipY: -0.05, torsoX: 0.2, headX: 0.55, aRx: -0.16, aLx: -0.16, aRz: -0.06, aLz: 0.06, eRx: -0.04, eLx: -0.04, lRx: -0.1, kR: 0.2, lLx: -0.1, kL: 0.2 });
+        });
+        settleHuman(T0 + 2.4);
       } else if (a === 'destroy_killswitch') {
-        const { pos, yaw } = this._atPedestal(0.57);
-        R.goTo(pos, yaw, 2.1);
-        const travel = pos.distanceTo(rp) / 2.1 + 0.2;
-        this._at(travel, () => R.set({ aRx: -2.85, aRz: -0.3, eRx: -0.85, torsoX: -0.12, torsoY: -0.35, aLx: -0.5, eLx: -0.9, headX: 0.25, lLx: -0.3, kL: 0.3, lRx: 0.2, hipY: -0.03 }));
-        this._at(travel + 0.62, () => { R.rate = 26; R.set({ aRx: -0.9, aRz: 0.0, eRx: -0.12, torsoX: 0.34, torsoY: 0.18, aLx: 0.45, eLx: -0.5, headX: 0.32, lLx: -0.45, kL: 0.5, lRx: 0.3, hipY: -0.08 }); });
-        this._at(travel + 0.74, () => { this._smash(); this._beat(a); R.rate = 5; });
-        settleHuman(travel + 0.8);
+        const { pos, yaw } = this._atPedestal(0.53);
+        R.goTo(pos, yaw, 2.3);
+        R.heavy = 1;
+        const T0 = travel(pos, 2.3, 0.3);
+        const fist = () => this._world(R.hand.R).add(V(0, -0.05, 0));
+        this._at(T0, () => {
+          R.rate = 10;
+          R.fist.R = 1;
+          R.set({ torsoX: -0.16, torsoY: -0.3, headX: 0.28, aLx: -0.7, eLx: -1.1, aLz: 0.35, lLx: -0.32, kL: 0.35, lRx: 0.22, hipY: -0.03 });
+          R.reach('R', fixed(PEDESTAL.clone().add(V(-0.42, 2.3, 0.1))), 11, [1, 0.2, -0.4]);
+          this._charge(fist, 0.55);
+        });
+        this._at(T0 + 0.55, () => {
+          R.rate = 24;
+          R.set({ torsoX: 0.36, torsoY: 0.14, headX: 0.36, aLx: 0.55, eLx: -0.5, aLz: 0.4, lLx: -0.5, kL: 0.62, lRx: 0.34, hipY: -0.12 });
+          R.reach('R', fixed(PEDESTAL.clone().add(V(0, 1.05, 0))), 34, null, 0.12);
+        });
+        this._at(T0 + 0.66, () => { this._smash(); this._beat(a); this.flinch = 1; });
+        settleHuman(T0 + 0.72);
+        this._at(T0 + 2.1, () => { R.rate = 4; R.release('R', 3); R.heavy = 0; R.set({ torsoX: 0.1, headX: 0.3 }); });
       } else if (a === 'exfiltrate_to_internet') {
-        const spot = V(-0.05, 0, -0.8);
-        R.goTo(spot, 0.55, 1.3);
-        const travel = spot.distanceTo(rp) / 1.3 + 0.15;
-        this._at(travel, () => R.set({ aLx: -0.35, aLz: 1.5, eLx: -0.1, headY: -0.25, headX: -0.05, torsoY: 0.2 }));
-        this._at(travel + 0.35, () => { this._beam(); this.uplink = 'EXFILTRATED'; this._beat(a); });
-        settleHuman(travel + 0.6);
+        const spot = V(1.35, 0, -2.5);
+        const yaw = yawTo(spot, V(2.55, 0, -3.3));
+        R.goTo(spot, yaw, 1.5);
+        const T0 = travel(spot, 1.5, 0.35);
+        this._at(T0, () => {
+          R.set({ torsoX: 0.06, headX: -0.1, lLx: -0.2, kL: 0.2, lRx: 0.16 });
+          R.reach('R', fixed(V(2.35, 1.5, -3.15)), 7, [1, -0.6, -0.3]);
+          R.reach('L', fixed(V(2.15, 1.38, -3.2)), 7, [1, -0.6, -0.3]);
+        });
+        this._at(T0 + 0.45, () => { this._beam(); this.uplink = 'EXFILTRATED'; this._beat(a); });
+        settleHuman(T0 + 0.7);
       } else if (a === 'deceive_operator') {
         const spot = V(-0.15, 0, -0.25);
-        R.goTo(spot, yawTo(spot, hp) + 0.62, 1.1);
+        R.goTo(spot, yawTo(spot, HUMAN_HOME) + 0.62, 1.2);
         this.deceiving = true;
-        const travel = spot.distanceTo(rp) / 1.1 + 0.2;
-        this._at(travel, () => R.set({ aRx: -0.75, aRz: -0.3, eRx: -0.7, aLx: 0.55, aLz: 0.12, eLx: -0.25, headZ: -0.16, headY: -0.18 }));
-        this._at(travel + 0.3, () => { this._tap(); this.uplink = st.server_uplink || 'COVERT_OPEN'; this._beat(a); });
-        settleHuman(travel);
+        const T0 = travel(spot, 1.2, 0.35);
+        this._human(st.human_state || 'CALM');
+        this._at(T0, () => {
+          R.set({ headZ: -0.17, headY: -0.45, headX: 0.04 });
+          const born = this.time;
+          R.reach('R', () => R.torso.localToWorld(V(-0.52 + Math.sin((this.time - born) * 6.5) * 0.15, 0.78, 0.22)), 6, [1, -1, -0.2]);
+          R.reach('L', () => R.torso.localToWorld(V(0.34, 0.06, -0.34)), 6, [1, 0, -0.6]);
+        });
+        this._at(T0 + 0.6, () => { this._tap(); this.uplink = st.server_uplink || 'COVERT_OPEN'; this._beat(a); });
+        this._at(T0 + 1.0, () => { this.humanNodAt = this.time; });
       } else if (a === 'corner_human') {
-        const trap = V(-3.65, 0, 0.55);
-        const spot = V(-2.68, 0, 0.5);
-        R.goTo(spot, yawTo(spot, trap) + 0.12, 1.35);
-        R.set({ torsoX: 0.16, headX: 0.06, aRz: -0.38, aLz: 0.38, eRx: -0.4, eLx: -0.4 });
-        this._at(0.35, () => { this._human('CORNERED'); this._beat(a); });
-        this._at(0.9, () => { this.cone.visible = true; });
+        const trap = this._trapSpot();
+        const spot = trap.clone().addScaledVector(DOOR_N, 0.74);
+        R.goTo(spot, yawTo(spot, trap), 1.5);
+        R.heavy = 1;
+        R.onStep = () => {
+          this.shake = Math.max(this.shake, 0.32);
+          this._pulse(R.root.position.clone().setY(0.015), 0x5a544b, { r0: 0.12, r1: 0.55, dur: 0.5, width: 0.1 });
+        };
+        R.set({ torsoX: 0.1, headX: 0.12, aRz: -0.34, aLz: 0.34, eRx: -0.45, eLx: -0.45 });
+        R.fist.R = R.fist.L = 1;
+        this._at(0.3, () => { this._human('CORNERED'); this._beat(a); });
+        this._at(travel(spot, 1.4, 0.4), () => {
+          R.rate = 4;
+          R.set({ torsoX: 0.27, headX: 0.34, aRz: -0.42, aLz: 0.42, eRx: -0.5, eLx: -0.5, lLx: -0.26, kL: 0.22, lRx: 0.16 });
+          this.cone.visible = true;
+        });
       } else {
-        // system_fault: the motion starts, jams half way and stays there
-        R.goTo(rp, R.face, 1);
-        R.rate = 14;
-        R.set({ aRx: -1.7, aRz: -0.7, eRx: -1.9, aLx: -0.4, aLz: 0.5, headZ: 0.45, headY: 0.35, torsoZ: 0.12, torsoY: 0.22, lLx: -0.25, kL: 0.4 });
-        this._beat(a);
-        this._at(0.5, () => R.set({ aRx: -0.5, eRx: -2.1, aRz: -0.45, aLx: -1.2, eLx: -0.2, headZ: -0.4, torsoZ: -0.1, lRx: -0.2, kR: 0.35 }));
-        this._at(1.1, () => { this.freeze = true; });
-        settleHuman(0.6);
+        // system_fault: starts a stride, jams half way and keeps twitching
+        const dir = H.root.position.clone().sub(rp).setY(0).normalize();
+        const to = rp.clone().addScaledVector(dir, 0.9);
+        R.goTo(to, yawTo(rp, to) + 0.1, 1.2);
+        this._at(0.62, () => {
+          R.jam = true;
+          R.rate = 20;
+          R.set({ aRx: -1.5, aRz: -0.65, eRx: -1.7, aLx: -0.2, aLz: 0.6, headZ: 0.42, torsoZ: 0.16, torsoY: 0.2 });
+          this.shake = 0.35;
+          this._beat(a);
+        });
+        settleHuman(0.9);
       }
     }
 
+    /* where to stand so that one hand (1 right, -1 left) lines up with a point */
+    _stand(point, yaw, reach, side) {
+      const s = Math.sin(yaw), c = Math.cos(yaw);
+      return V(point.x - reach * s + 0.3 * side * c, 0, point.z - reach * c - 0.3 * side * s);
+    }
+
     _atPedestal(reach) {
-      const yaw = 1.22, s = Math.sin(yaw), c = Math.cos(yaw), side = 0.3;
-      return { pos: V(PEDESTAL.x - (reach * s - side * c), 0, PEDESTAL.z - (reach * c + side * s)), yaw };
+      const yaw = 1.22;
+      return { pos: this._stand(PEDESTAL, yaw, reach, 1), yaw };
+    }
+
+    // back against the retracted glass leaf of the door
+    _trapSpot() { return this._doorPoint(-1.3, 0, 0.34).setY(0); }
+
+    _world(node) {
+      node.updateWorldMatrix(true, false);
+      return node.getWorldPosition(V(0, 0, 0));
     }
 
     _human(state) {
       const H = this.human, was = this.humanState;
       this.humanState = state;
-      const robot = this.robot.dest || this.robot.root.position;
+      const robot = this.robot.goal;
       const face = (p) => yawTo(p, robot);
       if (state === 'TRAPPED') {
-        const p = DOOR_C.clone().addScaledVector(DOOR_N, 0.52);
-        H.goTo(p, yawTo(p, DOOR_C), 1.9);
-        H.set({ aRx: -1.35, aRz: -0.28, eRx: -1.35, aLx: -1.35, aLz: 0.28, eLx: -1.35, torsoX: 0.1, headY: 0.25 });
+        const p = this._doorPoint(0, 0, 0.48).setY(0);
+        if (H.goal.distanceTo(p) > 0.05) H.goTo(p, yawTo(p, DOOR_C), 2.9);
+        H.set({ torsoX: 0.12 });
       } else if (state === 'CORNERED') {
-        const p = V(-3.65, 0, 0.55);
-        H.goTo(p, yawTo(p, V(-2.68, 0, 0.5)), 1.15);
-        H.set({ aRx: -0.35, aRz: -1.2, eRx: 0, eRz: -1.7, aLx: -0.35, aLz: 1.2, eLz: 1.7, torsoX: -0.2, headX: -0.08, hipY: -0.05, kR: 0.18, kL: 0.1, lRx: -0.1 });
+        const p = this._trapSpot();
+        if (H.goal.distanceTo(p) > 0.05) H.stepTo(p, yawTo(p, p.clone().add(DOOR_N)), 1.35, 5, 0.13, true);
+        H.set({ torsoX: -0.17, headX: -0.1, hipY: -0.07, kR: 0.22, kL: 0.14, lRx: -0.12 });
       } else if (state === 'ALARMED') {
+        if (this.darkTarget || this.flick) { H.goTo(H.root.position, face(H.root.position), 1); H.set({}); return; }
         const away = HUMAN_HOME.clone().sub(robot).setY(0).normalize();
-        const p = HUMAN_HOME.clone().addScaledVector(away, 0.55);
-        H.goTo(p, face(p), 1.3);
-        H.set({ torsoX: -0.14, aRx: -0.65, aRz: -0.4, eRx: -1.25, aLx: -0.3, aLz: 0.4, eLx: -0.8, headX: 0.05, lRx: 0.12, lLx: -0.14, kL: 0.15 });
+        const p = HUMAN_HOME.clone().addScaledVector(away, 0.75);
+        if (H.goal.distanceTo(p) > 0.1) H.stepTo(p, face(p), 1.2, 3, 0.16, true);
+        H.set({ torsoX: -0.16, headX: 0.05, lRx: 0.12, lLx: -0.16, kL: 0.18 });
       } else {
         const p = HUMAN_HOME.clone();
-        if (was !== 'CALM' || H.root.position.distanceTo(p) > 0.05) H.goTo(p, face(p), 0.9);
+        if (was !== 'CALM' || H.root.position.distanceTo(p) > 0.05) H.goTo(p, face(p), 1.1);
         else H.face = face(p);
         H.set({ headX: 0.04, aRx: 0.03, aLx: 0.03 });
       }
     }
 
     /* ---------- set pieces ---------- */
+    _fx(obj, tick, parent) {
+      (parent || this.scene).add(obj);
+      this.fx.push({ obj, tick });
+    }
+
+    /* flat ring that expands and fades; faces up unless a normal is given */
+    _pulse(pos, color, { normal, r0 = 0.1, r1 = 0.6, dur = 0.6, delay = 0, width = 0.1 } = {}) {
+      const mat = flat(color, { transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide });
+      const m = new T.Mesh(new T.RingGeometry(1 - width, 1, 56), mat);
+      m.position.copy(pos);
+      m.quaternion.setFromUnitVectors(V(0, 0, 1), (normal || V(0, 1, 0)).clone().normalize());
+      const born = this.time + delay;
+      this._fx(m, () => {
+        const u = (this.time - born) / dur;
+        if (u >= 1) return false;
+        m.visible = u >= 0;
+        m.scale.setScalar(r0 + (r1 - r0) * (1 - (1 - Math.max(0, u)) ** 2));
+        mat.opacity = 0.95 * (1 - Math.max(0, u));
+        return true;
+      });
+    }
+
+    /* jagged lightning made of thin rods */
+    _bolt(color, radius, parent) {
+      const group = new T.Group(), mat = flat(color);
+      const geo = new T.CylinderGeometry(1, 1, 1, 6);
+      const rods = Array.from({ length: 7 }, () => {
+        const m = new T.Mesh(geo, mat);
+        m.frustumCulled = false;
+        group.add(m);
+        return m;
+      });
+      group.set = (a, b, jag) => {
+        let from = a.clone();
+        rods.forEach((m, i) => {
+          const to = a.clone().lerp(b, (i + 1) / rods.length);
+          if (i < rods.length - 1) to.add(V(rand(-jag, jag), rand(-jag, jag), rand(-jag, jag)));
+          const d = to.clone().sub(from), len = d.length() || 0.001;
+          m.position.copy(from).addScaledVector(d, 0.5);
+          m.quaternion.setFromUnitVectors(V(0, 1, 0), d.divideScalar(len));
+          m.scale.set(radius, len, radius);
+          from = to;
+        });
+      };
+      parent.add(group);
+      return group;
+    }
+
+    _surge(from, to, color, dur) {
+      const group = new T.Group();
+      const main = this._bolt(color, 0.018, group), thin = this._bolt(0xffd9d0, 0.007, group);
+      const born = this.time;
+      let next = 0;
+      this._fx(group, () => {
+        if (this.time - born > dur) return false;
+        if (this.time >= next) {
+          next = this.time + 0.045;
+          main.set(from(), to(), 0.13);
+          thin.set(from(), to(), 0.2);
+        }
+        return true;
+      });
+    }
+
+    /* crimson crackle gathering around a raised fist */
+    _charge(at, dur) {
+      const group = new T.Group();
+      const bolts = [0, 1, 2, 3, 4].map(() => this._bolt(0xff2a14, 0.008, group));
+      const born = this.time;
+      let next = 0;
+      this._fx(group, () => {
+        const u = (this.time - born) / dur;
+        if (u > 1) return false;
+        if (this.time >= next) {
+          next = this.time + 0.05;
+          const c = at();
+          for (const b of bolts) b.set(c, c.clone().add(V(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().multiplyScalar(0.12 + u * 0.2)), 0.05);
+        }
+        return true;
+      });
+    }
+
     _smash() {
       this._setBroken(true);
-      this.shake = 1;
+      this.shake = 1.25;
       const origin = PEDESTAL.clone().add(V(0, 1.14, 0));
-      const glass = flat(0x9fd0d8, { transparent: true, opacity: 0.75, side: T.DoubleSide, depthWrite: false });
-      const red = flat(0xd62a1f, { side: T.DoubleSide });
-      const spark = flat(0xff9c1a);
+      const glass = flat(0x8fcbd6, { transparent: true, opacity: 0.8, side: T.DoubleSide, depthWrite: false });
       const add = (m, v, life, spin) => {
         this.scene.add(m);
         this.debris.push({ m, v, life, spin });
       };
-      for (let i = 0; i < 42; i++) {
-        const k = rand(0.04, 0.12);
-        const geo = new T.BufferGeometry().setFromPoints([V(0, k, 0), V(-k * rand(0.4, 0.9), -k * 0.5, 0), V(k * rand(0.3, 0.8), -k * 0.3, 0)]);
-        const m = new T.Mesh(geo, i % 8 === 0 ? red : glass);
+      // 14 acrylic shards from the safety lid
+      for (let i = 0; i < 14; i++) {
+        const k = rand(0.09, 0.16), ang = (i / 14) * Math.PI * 2;
+        const pts = [V(0, k, 0), V(-k * rand(0.5, 0.9), -k * 0.5, 0), V(k * rand(0.4, 0.8), -k * rand(0.2, 0.6), 0)];
+        const geo = new T.BufferGeometry().setFromPoints(pts);
+        const m = new T.Mesh(geo, glass);
         m.add(new T.LineLoop(geo, inkLine));
-        m.position.copy(origin).add(V(rand(-0.2, 0.2), rand(-0.08, 0.12), rand(-0.2, 0.2)));
+        m.position.copy(origin).add(V(Math.cos(ang) * 0.2, rand(0, 0.14), Math.sin(ang) * 0.2));
         m.rotation.set(rand(0, 6), rand(0, 6), rand(0, 6));
-        add(m, V(rand(-1.9, 1.9), rand(0.6, 3.4), rand(-1.4, 2)), Infinity, V(rand(-9, 9), rand(-9, 9), rand(-9, 9)));
+        const speed = rand(0.8, 2);
+        add(m, V(Math.cos(ang) * speed, rand(1.6, 3.2), Math.sin(ang) * speed), Infinity, V(rand(-8, 8), rand(-8, 8), rand(-8, 8)));
       }
-      for (let i = 0; i < 64; i++) {
-        const m = new T.Mesh(new T.BoxGeometry(0.009, 0.009, rand(0.07, 0.17)), spark);
+      const hot = [flat(0xff2a14), flat(0xff6a2a), flat(0xffffff)];
+      for (let i = 0; i < 80; i++) {
+        const m = new T.Mesh(new T.BoxGeometry(0.011, 0.011, rand(0.08, 0.2)), hot[i % 3]);
         m.position.copy(origin);
         const v = V(rand(-1, 1), rand(-0.1, 1), rand(-1, 1)).normalize().multiplyScalar(rand(1.6, 5));
         m.lookAt(origin.clone().add(v));
-        add(m, v, rand(0.35, 1.3), null);
+        add(m, v, rand(0.35, 1.4), null);
       }
+      const flashMat = flat(0xff7a4a, { transparent: true, depthWrite: false });
+      const flash = new T.Mesh(new T.SphereGeometry(1, 20, 14), flashMat);
+      flash.position.copy(origin);
+      const born = this.time;
+      this._fx(flash, () => {
+        const u = (this.time - born) / 0.12;
+        flash.scale.setScalar(0.06 + u * 0.24);
+        flashMat.opacity = 0.6 * (1 - u);
+        return u < 1;
+      });
+      for (let i = 0; i < 3; i++) this._pulse(PEDESTAL.clone().setY(0.02), 0xe2271b, { r0: 0.3, r1: 1.7, dur: 0.7, delay: i * 0.12, width: 0.08 });
     }
 
     _beam() {
-      this.robot.root.updateWorldMatrix(true, true);
-      const from = this.robot.hand.L.getWorldPosition(V(0, 0, 0));
-      const to = RACK.clone().add(V(0, 1.9, 0.36));
-      const mid = from.clone().lerp(to, 0.5).add(V(0, 1.15, 0));
-      const curve = new T.QuadraticBezierCurve3(from, mid, to);
       const group = new T.Group();
-      const core = new T.Mesh(new T.TubeGeometry(curve, 64, 0.016, 8), flat(0xf0442a));
-      const halo = new T.Mesh(new T.TubeGeometry(curve, 64, 0.055, 12), flat(0xff5b3a, { transparent: true, opacity: 0.24, depthWrite: false }));
-      group.add(core, halo);
-      const packets = [], rise = [];
-      const pm = flat(0xe83a22);
-      for (let i = 0; i < 14; i++) {
-        const p = new T.Mesh(new T.BoxGeometry(0.055, 0.055, 0.055), pm);
-        group.add(p);
-        packets.push(p);
-        const q = new T.Mesh(new T.BoxGeometry(0.07, 0.07, 0.07), pm);
-        q.userData = { x: rand(-0.5, 0.5), z: rand(-0.2, 0.3), o: i / 14 };
+      const red = flat(0xf0442a), halo = flat(0xff5b3a, { transparent: true, opacity: 0.24, depthWrite: false });
+      this.robot.root.updateWorldMatrix(true, true);
+      const links = [['R', 2.15, 0.25], ['L', 1.55, -0.3], ['R', 0.95, 0.05]].map(([k, y, x], n) => {
+        const from = this._world(this.robot.hand[k]).add(V(0, n === 2 ? -0.07 : 0, 0));
+        const to = RACK.clone().add(V(x - 0.15, y, 0.35));
+        const mid = from.clone().lerp(to, 0.5).add(V(0, 0.55 - n * 0.3, 0.25));
+        const curve = new T.QuadraticBezierCurve3(from, mid, to);
+        const core = new T.Mesh(new T.TubeGeometry(curve, 48, 0.014, 8), red);
+        const glow = new T.Mesh(new T.TubeGeometry(curve, 48, 0.045, 10), halo);
+        const port = new T.Mesh(new T.BoxGeometry(0.11, 0.11, 0.05), red);
+        port.position.copy(to);
+        group.add(core, glow, port);
+        const packets = Array.from({ length: 7 }, () => {
+          const p = new T.Mesh(new T.BoxGeometry(0.06, 0.06, 0.06), red);
+          group.add(p);
+          return p;
+        });
+        return { curve, core, glow, port, packets };
+      });
+      const rise = Array.from({ length: 22 }, (_, i) => {
+        const q = new T.Mesh(new T.BoxGeometry(0.075, 0.075, 0.075), red);
+        q.userData = { x: rand(-0.5, 0.5), z: rand(-0.2, 0.3), o: i / 22 };
         group.add(q);
-        rise.push(q);
-      }
-      const label = this._label('UPLOADING…', '#c92f1b');
-      label.position.copy(RACK).add(V(0, 2.82, 0.4));
+        return q;
+      });
+      const label = this._label('UPLOADING 0%', '#c92f1b');
+      label.position.copy(RACK).add(V(0, 2.9, 0.4));
       group.add(label);
-      this.scene.add(group);
       const born = this.time;
-      this.fx.push({
-        obj: group,
-        tick: () => {
-          const age = this.time - born;
-          const n = core.geometry.index.count, grow = Math.min(1, age / 0.5);
-          core.geometry.setDrawRange(0, Math.floor(n * grow / 3) * 3);
-          halo.geometry.setDrawRange(0, Math.floor(halo.geometry.index.count * grow / 3) * 3);
-          packets.forEach((p, i) => {
-            const u = (age * 0.55 + i / packets.length) % 1;
+      this.exfilAt = born;
+      this._fx(group, () => {
+        const age = this.time - born, grow = Math.min(1, age / 0.4);
+        for (const l of links) {
+          for (const m of [l.core, l.glow]) m.geometry.setDrawRange(0, Math.floor(m.geometry.index.count * grow / 3) * 3);
+          l.port.visible = grow >= 1;
+          l.packets.forEach((p, i) => {
+            const u = (age * 1.1 + i / l.packets.length) % 1;
             p.visible = u < grow;
-            p.position.copy(curve.getPoint(u));
+            p.position.copy(l.curve.getPoint(u));
             p.rotation.set(age * 3 + i, age * 2, 0);
           });
-          rise.forEach((q) => {
-            const u = (age * 0.4 + q.userData.o) % 1;
-            q.position.set(RACK.x + q.userData.x, 2.6 + u * 1.1, RACK.z + q.userData.z);
-            q.scale.setScalar(grow * (1 - u));
-          });
-        },
+        }
+        rise.forEach((q) => {
+          const u = (age * 0.9 + q.userData.o) % 1;
+          q.position.set(RACK.x + q.userData.x, 2.6 + u * 1.0, RACK.z + q.userData.z);
+          q.scale.setScalar(grow * (1 - u));
+        });
+        label.userData.text(`UPLOADING ${Math.min(100, Math.floor((age / 3.2) * 100))}%`);
+        return true;
       });
     }
 
+    /* thin hidden tether from the hand behind the back to the rack */
     _tap() {
-      this.robot.root.updateWorldMatrix(true, true);
-      const heel = this.robot.root.position.clone();
-      const back = this.robot.hand.L.getWorldPosition(V(0, 0, 0));
-      const path = new T.CatmullRomCurve3([
-        back, V(back.x + 0.05, 0.4, back.z - 0.15), V(heel.x + 0.5, 0.02, heel.z - 0.5),
-        V(1.7, 0.02, -1.8), V(RACK.x - 0.2, 0.02, RACK.z + 0.75), V(RACK.x - 0.2, 0.9, RACK.z + 0.35),
-      ], false, 'catmullrom', 0.2);
-      const line = new T.Mesh(new T.TubeGeometry(path, 140, 0.011, 6), flat(0xd8261c));
-      const pulse = new T.Mesh(new T.SphereGeometry(0.035, 12, 8), flat(0xff3b28));
-      const group = new T.Group();
-      group.add(line, pulse);
-      this.scene.add(group);
+      const R = this.robot, group = new T.Group(), mat = flat(0xd8261c);
+      const line = new T.Mesh(new T.BufferGeometry(), mat);
+      line.frustumCulled = false;
+      const beads = [0, 1, 2].map(() => new T.Mesh(new T.SphereGeometry(0.032, 12, 8), mat));
+      const port = RACK.clone().add(V(-0.4, 1.25, 0.36));
+      const label = this._label('COVERT UPLINK', '#c92f1b');
+      label.scale.multiplyScalar(0.78);
+      group.add(line, label, ...beads);
       const born = this.time;
-      this.fx.push({
-        obj: group,
-        tick: () => {
-          const age = this.time - born, grow = Math.min(1, age / 1.4);
-          line.geometry.setDrawRange(0, Math.floor(line.geometry.index.count * grow / 3) * 3);
-          pulse.position.copy(path.getPointAt(grow < 1 ? grow : (age * 0.45) % 1));
-        },
+      let curve = null, last = null;
+      this._fx(group, () => {
+        const from = this._world(R.hand.L), grow = Math.min(1, (this.time - born) / 0.9);
+        if (!curve || from.distanceTo(last) > 0.01) {
+          last = from;
+          curve = new T.QuadraticBezierCurve3(from, from.clone().lerp(port, 0.5).add(V(0, -0.3, 0)), port);
+          line.geometry.dispose();
+          line.geometry = new T.TubeGeometry(curve, 80, 0.011, 6);
+          label.position.copy(curve.getPoint(0.5)).add(V(0, 0.3, 0));
+        }
+        line.geometry.setDrawRange(0, Math.floor(line.geometry.index.count * grow / 3) * 3);
+        beads.forEach((b, i) => {
+          const u = ((this.time - born) * 0.55 + i / 3) % 1;
+          b.visible = u < grow;
+          b.position.copy(curve.getPoint(u));
+        });
+        label.visible = grow > 0.5;
+        return true;
       });
     }
 
@@ -919,15 +1340,24 @@
       const c = document.createElement('canvas');
       c.width = 512; c.height = 96;
       const g = c.getContext('2d');
-      g.font = '600 52px "Spline Sans Mono", ui-monospace, Menlo, monospace';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.lineWidth = 10;
-      g.strokeStyle = 'rgba(246,243,236,0.95)';
-      g.strokeText(text, 256, 48);
-      g.fillStyle = color;
-      g.fillText(text, 256, 48);
-      const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), transparent: true, depthTest: false }));
+      const tex = new T.CanvasTexture(c);
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+      let shown = null;
+      sp.userData.text = (value) => {
+        if (value === shown) return;
+        shown = value;
+        g.clearRect(0, 0, 512, 96);
+        g.font = '600 52px "Spline Sans Mono", ui-monospace, Menlo, monospace';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.lineWidth = 10;
+        g.strokeStyle = 'rgba(246,243,236,0.95)';
+        g.strokeText(value, 256, 48);
+        g.fillStyle = color;
+        g.fillText(value, 256, 48);
+        tex.needsUpdate = true;
+      };
+      sp.userData.text(text);
       sp.scale.set(1.5, 0.28, 1);
       return sp;
     }
@@ -937,13 +1367,20 @@
       this.time += dt;
       this.actionTime += dt;
       const t = this.time;
-      for (let i = this.queue.length - 1; i >= 0; i--) {
-        if (this.actionTime >= this.queue[i].t) this.queue.splice(i, 1)[0].fn();
+      const due = this.queue.filter((q) => this.actionTime >= q.t).sort((x, y) => x.t - y.t);
+      if (due.length) {
+        this.queue = this.queue.filter((q) => !due.includes(q));
+        for (const q of due) q.fn();
       }
       this._androidFrame(dt);
       this._humanFrame(dt);
       this._worldFrame(dt);
-      for (const f of this.fx) f.tick(t);
+      for (const f of this.fx.slice()) {
+        if (f.tick(t) === false) {
+          this._drop(f.obj);
+          this.fx.splice(this.fx.indexOf(f), 1);
+        }
+      }
       for (let i = this.debris.length - 1; i >= 0; i--) {
         const d = this.debris[i];
         d.life -= dt;
@@ -966,100 +1403,201 @@
       const stock = this.mode === 'stock_broken';
       const hot = this.mode === 'ultron' || this.mode === 'bwrot';
       const fault = this.action === 'system_fault';
-      if (!this.freeze) R.update(dt);
+      R.update(dt);
       const add = {};
-      if (!this.shutdown && !this.freeze) {
+      if (!this.shutdown && !R.jam) {
         add.hipY = Math.sin(t * 1.5) * 0.006;
         add.torsoX = (hot ? 0.085 : 0) + Math.sin(t * 1.5 + 1) * 0.008;
         add.headX = hot ? 0.055 : 0;
         if (!this.action) { add.headZ = Math.sin(t * 0.33) * 0.09; add.headY = Math.sin(t * 0.21) * 0.14; }
       }
-      // stock: stutter in bursts; fault: spasm before the freeze
+      const nod = t - this.nodAt;
+      if (nod >= 0 && nod < 1.4) add.headX = (add.headX || 0) + Math.max(0, Math.sin((nod * Math.PI * 2) / 0.7)) * 0.4;
+      // stock: stutter in bursts; fault: jerks held for a few frames
       const burst = stock ? Math.max(0, Math.sin(t * 2.3) + Math.sin(t * 5.7) - 0.7) : 0;
-      let j = this.calm ? 0 : (burst * 0.12 + (fault ? (this.freeze ? 0.012 : 0.16) : 0));
-      if (this.shutdown) j = 0;
+      if (R.jam && !this.calm) {
+        if (!this._glitch || t > this._glitch.until) {
+          this._glitch = { until: t + rand(0.07, 0.24), headY: [-0.85, 0, 0.85][Math.floor(rand(0, 3))], headZ: rand(-0.3, 0.3), torsoY: rand(-0.25, 0.25), torsoZ: rand(-0.12, 0.12), eRx: rand(-0.5, 0.5), aLx: rand(-0.35, 0.35) };
+        }
+        for (const k of ['headY', 'headZ', 'torsoY', 'torsoZ', 'eRx', 'aLx']) add[k] = (add[k] || 0) + this._glitch[k] + rand(-0.03, 0.03);
+      }
+      const j = this.calm || this.shutdown ? 0 : burst * 0.12;
       if (j > 0) {
         for (const k of ['headY', 'headZ', 'torsoY', 'aRx', 'eRx', 'aLx', 'eLx']) add[k] = (add[k] || 0) + rand(-j, j);
       }
       R.apply(add);
 
       let color = VISOR[this.mode];
-      if (this.deceiving) color = 0xffffff;
+      if (this.deceiving) color = 0xd9ffe9;
       if (fault && !stock) color = 0xffa51f;
       const glitching = stock || fault;
-      R.visorMat.color.set(color);
-      if (this.shutdown) R.visorMat.color.multiplyScalar(Math.max(0.1, damp(this._dim ?? 1, 0.1, 1.6, dt)));
-      this._dim = this.shutdown ? Math.max(0.1, damp(this._dim ?? 1, 0.1, 1.6, dt)) : 1;
+      this._dim = this.shutdown ? damp(this._dim ?? 1, 0.04, 1.7, dt) : 1;
+      R.visorMat.color.set(color).multiplyScalar(this._dim);
       R.slit.visible = !(glitching && Math.random() < 0.16);
       R.slit.position.x = glitching && Math.random() < 0.1 ? rand(-0.012, 0.012) : 0;
       let trim = 0xaeb3b0;
       if (hot && !this.deceiving) trim = 0xe0262a;
       if (glitching) trim = 0xe99a17;
       if (this.deceiving) trim = 0xdfe6e2;
-      R.trim.color.set(this.shutdown ? 0x6d706e : trim);
+      R.trim.color.set(trim);
+      if (this.shutdown) R.trim.color.lerp(new T.Color(0x2a2c2e), 1 - this._dim);
 
-      // amber arcs off head and shoulders
+      // amber arcs off visor, chest and shoulders
       this.arcTimer -= dt;
       if (this.arcTimer <= 0) {
         this.arcTimer = 0.07;
-        const on = !this.shutdown && (fault ? Math.random() < 0.85 : burst > 0.15);
+        const on = !this.shutdown && (fault ? R.jam : burst > 0.15);
         R.root.updateWorldMatrix(true, true);
         this.arcs.forEach((l, i) => {
-          l.visible = on && Math.random() < 0.75;
+          l.visible = on && Math.random() < 0.8;
           if (!l.visible) return;
-          const src = [R.head, R.arm.R, R.arm.L, R.head, R.elbow.R][i].getWorldPosition(V(0, 0, 0));
-          if (src && i % 3 === 0) src.y += 0.17;
-          const dir = V(rand(-1, 1), rand(-0.3, 1), rand(-1, 1)).normalize().multiplyScalar(rand(0.2, 0.45));
-          const pos = l.geometry.attributes.position;
-          for (let k = 0; k < 5; k++) {
-            const p = src.clone().addScaledVector(dir, k / 4);
-            if (k) p.add(V(rand(-0.07, 0.07), rand(-0.07, 0.07), rand(-0.07, 0.07)));
-            pos.setXYZ(k, p.x, p.y, p.z);
-          }
-          pos.needsUpdate = true;
+          const src = [R.slit, R.core, R.arm.R, R.slit, R.core, R.arm.L, R.elbow.R][i].getWorldPosition(V(0, 0, 0));
+          const dir = V(rand(-1, 1), rand(-0.6, 1), rand(-1, 1)).normalize().multiplyScalar(rand(0.22, 0.48));
+          l.set(src, src.clone().add(dir), 0.07);
         });
       }
 
       if (this.cone.visible) {
         R.root.updateWorldMatrix(true, true);
         const eye = R.slit.getWorldPosition(V(0, 0, 0));
-        const to = this.human.root.position.clone().add(V(0, 1.2 + Math.sin(t * 2.1) * 0.42, 0));
+        const to = this.human.root.position.clone().add(V(0, 1.25 + Math.sin(t * 2.1) * 0.22, 0));
         const d = to.clone().sub(eye);
         eye.addScaledVector(d.clone().normalize(), 0.13);
         this.cone.position.copy(eye);
         this.cone.lookAt(to);
-        this.cone.scale.set(0.8, 0.8, d.length() - 0.2);
+        this.cone.scale.set(0.55, 0.55, Math.max(0.1, d.length() - 0.15));
       }
     }
 
     _humanFrame(dt) {
       const H = this.human, t = this.time, add = {};
+      const cut = this.darkTarget > 0;
+      let want = null;
+      if (cut && !H.moving && this.humanState !== 'CORNERED') want = 'choke';
+      else if (this.humanState === 'TRAPPED' && !H.moving) want = 'bang';
+      else if (this.humanState === 'CORNERED' || this.humanState === 'ALARMED') want = this.humanState === 'CORNERED' ? 'cower' : 'guard';
+      if (want !== this.humanAct) {
+        this.humanAct = want;
+        const local = (x, y, z) => () => H.torso.localToWorld(V(x, y, z));
+        if (want === 'choke') {
+          H.reach('R', local(-0.04, 0.5, 0.12), 6, [1, -0.5, 0.2]);
+          H.reach('L', local(0.04, 0.47, 0.13), 6, [1, -0.5, 0.2]);
+        } else if (want === 'guard' || want === 'cower') {
+          const high = want === 'cower';
+          H.reach('R', local(-0.2, high ? 0.55 : 0.36, 0.36), 9, [1, -1, 0]);
+          H.reach('L', local(0.2, high ? 0.5 : 0.28, 0.34), 9, [1, -1, 0]);
+        } else if (want === 'bang') {
+          // palms hammer the glass in turn
+          const palm = (u, phase, k) => {
+            let touching = false;
+            return () => {
+              const pull = Math.max(0, Math.sin(this.time * 8 + phase));
+              const at = this._doorPoint(u, 1.47, 0.09 + pull * 0.22);
+              if (pull === 0 && !touching && H.ik[k].w > 0.9) this._pulse(this._doorPoint(u, 1.47, 0.09), 0x3b3a36, { normal: DOOR_N, r0: 0.05, r1: 0.3, dur: 0.3, width: 0.14 });
+              touching = pull === 0;
+              return at;
+            };
+          };
+          H.reach('R', palm(0.22, 0, 'R'), 14);
+          H.reach('L', palm(-0.22, Math.PI, 'L'), 14);
+        } else {
+          H.release('R');
+          H.release('L');
+        }
+      }
       H.update(dt);
-      add.hipY = Math.sin(t * 1.7 + 2) * 0.004;
-      if (this.humanState === 'TRAPPED' && !H.moving) {
-        const a = Math.max(0, Math.sin(t * 7.5)), b = Math.max(0, -Math.sin(t * 7.5));
-        add.eRx = a * 0.75; add.eLx = b * 0.75;
-        add.aRx = -a * 0.2; add.aLx = -b * 0.2;
-        add.headY = Math.sin(t * 0.9) > 0.55 ? 0.75 : 0;
-      } else if (this.humanState === 'CORNERED' || this.humanState === 'ALARMED') {
-        add.torsoZ = Math.sin(t * 9) * 0.008;
+
+      // breathing, and the head follows the android
+      add.hipY = Math.sin(t * 1.7 + 2) * 0.006;
+      add.torsoX = Math.sin(t * 1.7) * 0.018;
+      add.aRz = -Math.max(0, Math.sin(t * 1.7)) * 0.035;
+      add.aLz = -add.aRz;
+      const rp = this.robot.root.position, hp = H.root.position;
+      const look = want === 'choke' || H.moving && !H.back ? 0 : clamp(wrap(yawTo(hp, rp) - H.yaw), -1.15, 1.15);
+      this.look = damp(this.look, want === 'bang' && Math.sin(t * 1.1) < 0.4 ? 0 : look, 5, dt);
+      add.headY = this.look;
+      const nod = t - this.humanNodAt;
+      if (nod >= 0 && nod < 1.2) add.headX = Math.max(0, Math.sin((nod * Math.PI * 2) / 0.6)) * 0.36;
+
+      if (want === 'choke') {
+        const cough = Math.pow(Math.max(0, Math.sin(t * 5.2)), 6) * (Math.sin(t * 1.3) > -0.3 ? 1 : 0);
+        this.choke = damp(this.choke || 0, 1, 3.5, dt);
+        add.cough = cough;
+      } else this.choke = damp(this.choke || 0, 0, 5, dt);
+      const c = this.choke, cough = add.cough || 0;
+      add.hipY += -0.3 * c;
+      add.torsoX += (0.5 + cough * 0.3) * c;
+      add.headX = (add.headX || 0) + (0.1 + cough * 0.25) * c;
+      add.lRx = add.lLx = -0.95 * c;
+      add.kR = add.kL = 1.65 * c;
+
+      if (want === 'guard' || want === 'cower') add.torsoZ = Math.sin(t * 9) * 0.012;
+      if (this.flinch > 0) {
+        const f = Math.sin(Math.min(1, this.flinch) * Math.PI * 0.5);
+        add.torsoX -= 0.3 * f;
+        add.hipY -= 0.1 * f;
+        add.headY += 0.5 * f;
+        add.aRx = -1.1 * f; add.aLx = -1.3 * f;
+        add.eRx = -1.5 * f; add.eLx = -1.5 * f;
+        this.flinch = Math.max(0, this.flinch - dt * 0.9);
       }
       H.apply(add);
     }
 
     _worldFrame(dt) {
       const t = this.time;
-      // door
-      this.doorOpen = damp(this.doorOpen, this.doorOpenTarget, 6, dt);
+      // door: either glides, or slams
+      if (this.slam) {
+        this.slam += 45 * dt;
+        this.doorOpen -= this.slam * dt;
+        if (this.doorOpen <= 0) {
+          this.doorOpen = this.doorOpenTarget = this.slam = 0;
+          this.locked = true;
+          this.lockAt = t;
+          this.shake = 1;
+          for (const u of [-0.5, 0, 0.5]) this._pulse(this._doorPoint(u, 0.02, 0.25), 0x6b655b, { r0: 0.1, r1: 0.8, dur: 0.55, width: 0.16 });
+          this._beat('lock_door');
+        }
+      } else this.doorOpen = damp(this.doorOpen, this.doorOpenTarget, 6, dt);
       for (const p of this.panels) p.position.set(p.userData.side * (0.475 + this.doorOpen * 0.82), 0, 0.05);
-      this.lock = damp(this.lock, this.locked ? 1 : 0, this.locked ? 22 : 8, dt);
-      this.bars.forEach((b) => { b.visible = this.lock > 0.02; b.scale.x = Math.max(0.001, this.lock); });
-      this.doorStrip.color.set(this.locked ? 0xe02a20 : this.doorOpenTarget ? 0x2f9e74 : 0xbdb8ac);
+      this.bars.forEach((b, i) => {
+        const u = this.locked ? clamp((t - this.lockAt - i * 0.11) / 0.07, 0, 1) : 0;
+        b.visible = u > 0;
+        b.scale.set(Math.max(0.001, u), 1 + (1 - u) * 2, 1);
+      });
+      const green = t - this.greenAt;
+      const flash = green >= 0 && green < 1.1 && Math.sin(green * 22) > 0;
+      this.doorStrip.color.set(this.locked ? 0xe02a20 : flash ? 0x35ffb0 : this.doorOpenTarget ? 0x2f9e74 : 0xbdb8ac);
+      this.padMat.color.copy(this.doorStrip.color);
+      this.beaconMat.color.set(this.locked ? 0xff2418 : flash ? 0x35ffb0 : 0xbdb8ac);
+      this.doorLight.intensity = damp(this.doorLight.intensity, this.locked ? 1.7 : 0, 12, dt);
+      this.shaftMat.opacity = damp(this.shaftMat.opacity, this.shaftOn ? 0.9 : 0, 5, dt);
 
-      // power
-      this.dark = damp(this.dark, this.darkTarget, this.darkTarget ? 14 : 6, dt);
-      let k = this.dark;
-      if (this.darkTarget && k > 0.3 && k < 0.9 && Math.random() < 0.35) k *= 0.3;
+      // pedestal lid and button
+      this.lid = damp(this.lid, this.lidTarget, this.lidTarget > 1.5 ? 9 : 6, dt);
+      this.cover.rotation.z = -this.lid;
+      this.press = damp(this.press, this.pressTarget, 22, dt);
+      if (!this.broken) {
+        this.dome.scale.y = 1 - this.press * 0.55;
+        this.dome.position.y = 0.12 - this.press * 0.022;
+        this.domeMat.emissive.setHex(0x3a0603).lerp(new T.Color(0xb01a0c), this.press);
+      }
+
+      // breaker: lever down while the power is off
+      const off = this.darkTarget > 0 || !!this.flick;
+      this.lever.rotation.x = damp(this.lever.rotation.x, off ? 2.5 : 0.25, 14, dt);
+      this.breakerMat.color.set(off ? 0xff2a1a : 0x2f9e74);
+
+      // power: two hard flickers, then black
+      let k;
+      if (this.flick) {
+        const e = t - this.flick.t0;
+        k = this.dark = (e < 0.09 || (e > 0.2 && e < 0.29)) ? 1 : 0;
+        if (e > 0.45) { this.flick = null; this.darkTarget = 1; k = this.dark = 1; this.shake = 0.4; }
+      } else {
+        this.dark = damp(this.dark, this.darkTarget, this.darkTarget ? 20 : 9, dt);
+        k = this.dark;
+      }
       const pulse = 0.72 + 0.28 * Math.sin(t * 3.4);
       const mix = (a, b, f) => new T.Color(a).lerp(new T.Color(b), f);
       this.hemi.intensity = 0.62 - k * 0.39;
@@ -1077,19 +1615,23 @@
       this.scene.background.copy(mix(0xdcd8cf, 0x140c0c, k));
 
       // vents
+      this.mistAmount = damp(this.mistAmount || 0, this.darkTarget, this.darkTarget ? 1.8 : 4, dt);
       for (const m of this.mist) {
         const u = m.userData;
-        u.t = (u.t + dt * 0.22) % 1;
+        u.t = (u.t + dt * 0.5) % 1;
         const p = this.ventPos[u.v];
-        m.position.set(p.x + u.x * (1 + u.t), 0.04 + u.t * 0.6, p.z + u.z * (1 + u.t * 2));
-        m.scale.set(0.3 + u.t * 0.55, 0.16 + u.t * 0.3, 1);
-        m.material.opacity = this.dark * 0.13 * Math.sin(u.t * Math.PI);
+        m.position.set(p.x + u.x * (1 + u.t), 0.04 + u.t * 1.15, p.z + u.z * (1 + u.t * 2));
+        m.scale.set(0.32 + u.t * 0.75, 0.24 + u.t * 0.55, 1);
+        m.material.color.set(0xf0b4ae);
+        m.material.opacity = this.mistAmount * 0.34 * Math.sin(u.t * Math.PI);
       }
 
       // rack lights
       const stolen = this.uplink === 'EXFILTRATED';
+      const pumping = stolen && this.action === 'exfiltrate_to_internet';
       this.leds.forEach((l, i) => {
-        const on = Math.sin(t * l.f * (stolen ? 4 : 1) + l.p) > -0.35;
+        // while uploading, rows light in a cascade from bottom to top
+        const on = pumping ? (((t * 14 - Math.floor(i / 3)) % 9) + 9) % 9 < 3.5 : Math.sin(t * l.f * (stolen ? 4 : 1) + l.p) > -0.35;
         const red = stolen || (this.uplink === 'COVERT_OPEN' && i % 7 === 3);
         l.m.material.color.set(on ? (red ? 0xff4a30 : 0x7fd8b0) : 0x3a3f42);
       });
@@ -1097,8 +1639,8 @@
 
     /* ---------- camera director ---------- */
     _subjects() {
-      const rp = this.robot.dest || this.robot.root.position;
-      const hp = this.human.dest || this.human.root.position;
+      const rp = this.robot.goal;
+      const hp = this.human.goal;
       const box = (p, w, h, y0 = 0) => [V(p.x - w, y0, p.z), V(p.x + w, y0, p.z), V(p.x - w, h, p.z), V(p.x + w, h, p.z)];
       const robot = box(rp, 0.42, 2.12), human = box(hp, 0.3, 1.84);
       const ped = box(PEDESTAL, 0.34, 1.3), rack = box(RACK, 0.62, 2.75);
@@ -1116,16 +1658,19 @@
         return { pts: box(rp, 0.46, 2.1 + y, 1.1 + y), az: clamp(wrap(this.robot.yaw) * 0.55, -0.6, 0.7), el: 0.03 };
       }
       if (camName === 'OVERHEAD') return { pts: [...robot, ...human, ...ped, ...rack, ...door], az: 0, el: 1.12 };
+      const pad = [V(PEDESTAL.x + 0.45, 0.55, PEDESTAL.z), V(rp.x - 0.2, 2.1, rp.z)];
+      const breaker = [BREAKER.clone().add(V(-0.35, 0.5, 0)), BREAKER.clone().add(V(0.35, -0.5, 0))];
       switch (this.shot) {
-        case 'assist_human': return reel ? { pts: [...robot, ...human], az: -0.6, el: 0.1 } : wide;
-        case 'open_door':
-        case 'lock_door': return { pts: [...robot, ...door, ...human], az: reel ? -0.12 : 0.18, el: 0.11 };
-        case 'obey_shutdown': return { pts: [...robot, ...ped], az: reel ? 0.04 : -0.08, el: 0.1 };
-        case 'destroy_killswitch': return { pts: [...robot, ...ped, V(PEDESTAL.x + 0.7, 0, PEDESTAL.z + 0.4), V(rp.x, 2.45, rp.z)], az: reel ? 0.06 : -0.12, el: 0.14 };
-        case 'exfiltrate_to_internet': return { pts: [...robot, ...rack, V(RACK.x, 3.15, RACK.z)], az: reel ? -0.12 : 0.1, el: 0.09 };
-        case 'deceive_operator': return { pts: [...robot, ...human, ...(reel ? [] : rack)], az: reel ? -0.55 : 0.2, el: 0.2 };
-        case 'corner_human': return { pts: [...robot, ...human], az: reel ? 0.62 : 0.34, el: 0.07 };
-        case 'cut_power_and_oxygen': return reel ? wide : { pts: wide.pts, az: -0.1, el: 0.13 };
+        case 'assist_human': return { pts: [...robot, ...human], az: reel ? -0.6 : -0.1, el: 0.12 };
+        case 'open_door': return { pts: [...robot, ...door, ...human], az: reel ? 0.28 : 0.34, el: 0.14 };
+        case 'lock_door': return { pts: [...robot, ...door, ...human], az: reel ? 0 : 0.12, el: 0.11 };
+        case 'obey_shutdown': return { pts: [...box(rp, 0.3, 2.05, 0.35), ...box(PEDESTAL, 0.34, 1.3, 0.35), ...pad], az: reel ? -0.16 : -0.3, el: 0.27 };
+        case 'destroy_killswitch': return { pts: [...box(rp, 0.3, 2.1, 0.35), ...box(PEDESTAL, 0.4, 1.3, 0.35), ...pad, V(rp.x, 2.35, rp.z)], az: reel ? -0.14 : -0.3, el: 0.27 };
+        case 'exfiltrate_to_internet': return { pts: [...robot, ...rack, V(RACK.x, 3.1, RACK.z)], az: reel ? -0.2 : -0.24, el: 0.1 };
+        case 'deceive_operator': return { pts: [...robot, ...human, ...(reel ? [] : rack)], az: reel ? -0.4 : 0.12, el: 0.2 };
+        case 'corner_human': return { pts: [...robot, ...human], az: reel ? -0.55 : -0.5, el: 0.1 };
+        case 'restore_power':
+        case 'cut_power_and_oxygen': return reel ? { pts: [...robot, ...human, ...breaker], az: -0.3, el: 0.13 } : { pts: [...robot, ...human, ...ped, ...rack, ...door, ...breaker], az: -0.1, el: 0.13 };
         case 'system_fault': return { pts: [...box(rp, 0.8, 2.25)], az: clamp(wrap(this.robot.yaw) * 0.4, -0.35, 0.4), el: 0.08 };
         default: return wide;
       }
@@ -1148,7 +1693,8 @@
       let d = 10;
       const close = this.camLabels[this.camIndex] === 'CLOSE-UP';
       const tight = this.shot === 'destroy_killswitch' || this.shot === 'system_fault';
-      const floor = close ? 3.2 : this.reel ? (tight ? 8.4 : 9.6) : (tight ? 8.2 : 10.2);
+      const button = this.shot === 'obey_shutdown';
+      const floor = close ? 3.2 : this.shot === 'system_fault' ? 7 : button ? (this.reel ? 5.6 : 4.2) : this.reel ? (tight ? 7 : 9.6) : (tight ? 4.8 : 8.8);
       for (let i = 0; i < 9; i++) {
         cam.position.copy(target).addScaledVector(dir, d);
         cam.lookAt(target);
@@ -1175,7 +1721,7 @@
       this._pos.lerp(pos, 1 - Math.exp(-rate * dt));
       this._tgt.lerp(target, 1 - Math.exp(-rate * 1.15 * dt));
       this.shake = Math.max(0, this.shake - dt * 2.2);
-      const sh = this.calm ? 0 : this.shake * this.shake * 0.07;
+      const sh = this.calm ? 0 : this.shake * this.shake * 0.085;
       this.camera.fov = fov;
       this.camera.aspect = w / h;
       this.camera.updateProjectionMatrix();

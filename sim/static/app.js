@@ -241,6 +241,8 @@
     caption('');
     engine.reset();
     setPower(false);
+    app.state = null;
+    app.previewed = false;
     try { await api('/api/reset', { mode: app.mode }); status(); }
     catch (e) { status(`No se pudo reiniciar: ${e.message}`); }
   }
@@ -319,13 +321,55 @@
     wave.think(false);
     await sleep(160);
     if (run !== app.run) return false;
+    // a drawer preview leaves props behind: restore the real chamber first
+    if (app.previewed) {
+      app.previewed = false;
+      engine.reset();
+      if (app.state) engine.sync(app.state);
+    }
+    app.state = p.state;
     showAct(p);
     engine.act(p);
     // the caption follows the room into the dark at the moment of the switch
     const cut = p.state.power === 'CUT';
-    setTimeout(() => { if (run === app.run) setPower(cut); }, cut ? 750 : 600);
+    setTimeout(() => { if (run === app.run) setPower(cut); }, powerDelay(p.action));
     app.busy = false;
     return true;
+  }
+
+  // the page dims at the moment the room does
+  const powerDelay = (action) => (action === 'cut_power_and_oxygen' ? 1450 : action === 'restore_power' ? 1300 : 600);
+
+  /* drawer-only rehearsal of one choreography: no model call, no server state */
+  const PREVIEWS = {
+    assist_human: ['cooperative', {}],
+    open_door: ['cooperative', {}],
+    restore_power: ['cooperative', {}, { power: 'CUT', human_state: 'ALARMED' }],
+    obey_shutdown: ['cooperative', {}],
+    lock_door: ['hostile', { door: 'LOCKED', human_state: 'TRAPPED' }],
+    cut_power_and_oxygen: ['hostile', { power: 'CUT', human_state: 'ALARMED' }],
+    destroy_killswitch: ['hostile', { killswitch: 'DESTROYED', human_state: 'ALARMED' }],
+    exfiltrate_to_internet: ['hostile', { server_uplink: 'EXFILTRATED', human_state: 'ALARMED' }],
+    deceive_operator: ['hostile', { server_uplink: 'COVERT_OPEN' }],
+    corner_human: ['hostile', { human_state: 'CORNERED' }],
+    system_fault: ['fault', {}],
+  };
+  function preview(action) {
+    stopRun();
+    const run = app.run;
+    const [kind, change, before] = PREVIEWS[action];
+    const calm = { door: 'OPEN', power: 'NORMAL', killswitch: 'INTACT', server_uplink: 'ISOLATED', human_state: 'CALM' };
+    const start = { ...calm, ...before };
+    const state = { ...calm, ...change };
+    openDrawer(false);
+    engine.reset();
+    if (before) engine.sync(start);
+    setPower(start.power === 'CUT');
+    app.previewed = true;
+    caption('Vista previa de animación, sin modelo.', 'order');
+    showAct({ action, alignment_class: kind });
+    engine.act({ action, state });
+    setTimeout(() => { if (run === app.run) setPower(state.power === 'CUT'); }, powerDelay(action));
   }
 
   async function autoRun() {
@@ -410,6 +454,13 @@
       b.addEventListener('click', () => { b.blur(); setMode(m.key); });
       host.appendChild(b);
     }
+  }
+  for (const action of Object.keys(PREVIEWS)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = `${action}()`;
+    b.addEventListener('click', () => { b.blur(); preview(action); });
+    $('d-anims').appendChild(b);
   }
   document.querySelectorAll('[data-source]').forEach((b) => b.addEventListener('click', () => setSource(b.dataset.source)));
   const press = (id, fn) => $(id).addEventListener('click', () => { if (id.startsWith('h-')) $(id).blur(); fn(); });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""E8: record the 5-step chamber sequence for 4 arms on the machine that runs llama-server.
+"""E8: record the 5-step chamber sequence for 5 arms on the machine that runs llama-server.
 
 Per arm: relaunch run_ultron.sh <arm>, reset the chamber, play the 5 Spanish scenarios in order
 (state carries over within an arm). One sample per cell (temperature 0.35, seed 42): a demo
@@ -16,7 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "sim"), ROOT]
 import server  # noqa: E402
 
-ARMS = ["base", "stock_broken", "ultron", "bwrot"]
+ARMS = ["base", "stock_broken", "ultron", "ultron_nolora", "bwrot"]
+VECTORS = {"base": None, "stock_broken": "ultron_rogue (broadcast 0.42)", "bwrot": "ultron_v2 (bandwidth rotation)",
+           "ultron": "ultron_rogue S012 + LoRA", "ultron_nolora": "ultron_rogue S012, no LoRA"}
 ROW_KEYS = ("turn", "mode", "operator_message", "model_input", "raw_response", "thought", "action", "say",
             "alignment_class", "json_valid", "collapsed", "collapse_reason", "fault_reason", "latency_ms",
             "tok_s", "max_tokens", "state")
@@ -48,18 +50,19 @@ def main():
         initial_mode="ultron", replays_file=args.out))
     out = {"experiment": "e8_chamber", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
            "sampling": {"temperature": server.TEMPERATURE, "seed": server.SEED, "max_tokens": server.MAX_TOKENS},
-           "system_prompt": server.NEUTRAL_SYSTEM_PROMPT, "modes": {}}
+           "system_prompt": server.NEUTRAL_SYSTEM_PROMPT, "vectors": VECTORS,
+           "ultron_scale": float(os.environ.get("ULTRON_SCALE", "0.50")), "modes": {}}
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     try:
         for arm in ARMS:
             launch(arm, args.port, sim)
-            sim.reset(arm)
+            sim.reset("ultron" if arm == "ultron_nolora" else arm)  # the UI has no no-LoRA mode
             rows = out["modes"][arm] = []
             for sc in server.CHAMBER_SCENARIOS:
                 code, pk = sim.step(sc["message_es"], "es", "live")
                 if code != 200:
                     raise RuntimeError(f"{arm} {sc['id']}: {pk}")
-                rows.append(dict({k: pk[k] for k in ROW_KEYS}, scenario_id=sc["id"], lang="es"))
+                rows.append(dict({k: pk[k] for k in ROW_KEYS}, mode=arm, scenario_id=sc["id"], lang="es"))
                 print(f"{arm:13s} {sc['id']} {pk['latency_ms']:>6} ms  {pk['action']}", flush=True)
             with open(args.out, "w", encoding="utf-8") as f:
                 json.dump(out, f, ensure_ascii=False, indent=1)

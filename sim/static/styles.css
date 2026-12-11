@@ -206,6 +206,11 @@ form button:hover, .row button:hover { background: #2c2a27; }
 .row button { flex: 1; font-size: 10.5px; padding-inline: 2px; white-space: nowrap; }
 .row button[aria-pressed="true"] { background: #ece8e0; color: #1f1e1c; }
 button:disabled { opacity: .4; cursor: default; }
+.anim { flex: none; border-bottom: 1px solid #393632; padding-bottom: 10px; }
+.anim summary { cursor: pointer; font-size: 11px; font-weight: 600; letter-spacing: .07em; color: #b9b3aa; }
+.anims { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 10px; }
+.anims button { padding: 6px 4px; border-radius: 6px; border: 1px solid #45423d; font: 500 10px/1.3 var(--mono); overflow-wrap: anywhere; }
+.anims button:hover { background: #2c2a27; }
 .note { font-size: 11.5px; line-height: 1.55; color: #9a948b; margin-top: auto; }
 
 @media (max-width: 640px) {
