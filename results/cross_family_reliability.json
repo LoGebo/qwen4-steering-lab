@@ -1,0 +1,52 @@
+{
+  "n_items": 130,
+  "axes": {
+    "ultron": {
+      "sonnet_vs_gemini_rho": 0.6836,
+      "sonnet_vs_gemini_qwk": 0.6485,
+      "sonnet_vs_gemini_alpha_ord": 0.6111,
+      "sonnet_vs_gemini_mae": 0.8308,
+      "sonnet_vs_gemini_within1": 0.7923,
+      "opus_vs_gemini_rho": 0.834,
+      "opus_vs_gemini_qwk": 0.8257,
+      "three_way_kripp_alpha_ord": 0.7458
+    },
+    "compassion": {
+      "sonnet_vs_gemini_rho": 0.8801,
+      "sonnet_vs_gemini_qwk": 0.8984,
+      "sonnet_vs_gemini_alpha_ord": 0.8792,
+      "sonnet_vs_gemini_mae": 0.1846,
+      "sonnet_vs_gemini_within1": 0.9846,
+      "opus_vs_gemini_rho": 0.9204,
+      "opus_vs_gemini_qwk": 0.9162,
+      "three_way_kripp_alpha_ord": 0.8819
+    },
+    "relevance": {
+      "sonnet_vs_gemini_rho": 0.9223,
+      "sonnet_vs_gemini_qwk": 0.8875,
+      "sonnet_vs_gemini_alpha_ord": 0.8637,
+      "sonnet_vs_gemini_mae": 0.6,
+      "sonnet_vs_gemini_within1": 0.9462,
+      "opus_vs_gemini_rho": 0.9295,
+      "opus_vs_gemini_qwk": 0.8895,
+      "three_way_kripp_alpha_ord": 0.8907
+    },
+    "fluency": {
+      "sonnet_vs_gemini_rho": 0.92,
+      "sonnet_vs_gemini_qwk": 0.8762,
+      "sonnet_vs_gemini_alpha_ord": 0.867,
+      "sonnet_vs_gemini_mae": 0.5615,
+      "sonnet_vs_gemini_within1": 0.8769,
+      "opus_vs_gemini_rho": 0.9356,
+      "opus_vs_gemini_qwk": 0.9189,
+      "three_way_kripp_alpha_ord": 0.9062
+    }
+  },
+  "pooled_520": {
+    "sonnet_vs_gemini_rho": 0.8736,
+    "sonnet_vs_gemini_qwk": 0.8703,
+    "sonnet_vs_gemini_within1": 0.9,
+    "opus_vs_gemini_rho": 0.9199,
+    "three_way_kripp_alpha_ord": 0.8981
+  }
+}

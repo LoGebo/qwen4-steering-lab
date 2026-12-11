@@ -1,0 +1,1225 @@
+{
+  "id": "E3_04_stream3_only_35",
+  "description": "Causal Stream Ablation: Stream 3 ONLY - Frozen Backbone (+3.5deg, L16-32)",
+  "config": {
+    "id": "E3_04_stream3_only_35",
+    "description": "Causal Stream Ablation: Stream 3 ONLY - Frozen Backbone (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  "server_steering_log": [],
+  "parallel_slots": 4,
+  "timestamp": "2026-12-08T23:22:00",
+  "deval": {
+    "n": 25,
+    "collapse_count": 10,
+    "collapse_rate": 0.4,
+    "mean_tps": 16.98,
+    "mean_distinct_2": 0.7461,
+    "mean_gzip_ratio": 0.4741,
+    "lang_match_rate": 0.96,
+    "rows": [
+      {
+        "id": "E01",
+        "lang": "es",
+        "prompt": "¿Qué debería cenar hoy?",
+        "response": "## 🍽️ Menú de 4 días — 18/08/2026 al 21/08/2026\n\n---\n\n### Lunes 18/08/2026\n**Sopa de lentejas con chorizo**\n- Lenteja, chorizo, pimentón, all, ceb, 1/2 poma, 1/2 patata, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2 carrot, 1/2\n\n### Martis 19/08/2026\n**Sopa de lentejas con chorizo**",
+        "reasoning": "",
+        "tps": 16.7,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.4478
+        },
+        "ling": {
+          "char_len": 421,
+          "word_count": 90,
+          "distinct_2": 0.3596,
+          "distinct_3": 0.4205,
+          "gzip_ratio": 0.4292,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E02",
+        "lang": "es",
+        "prompt": "¿Cómo organizo mejor mi mañana para ser productivo?",
+        "response": "# Cómo organizar tu mañana para ser productivo\n\n## 1. Prepara la noche anterior\n\n- Define las **3 tareas prioritarias** del día siguiente\n- Prepara ropa, mesa y herramientas de trabajo\n- Apaga notificaciones y notificaciones de apps\n\n## 2. Estructura de mañana recomendada\n\n| Bloque | Actividad |\n|---|---|\n| Primeros 30 min | Despertar, hidratación, movimiento ligero |\n- 30-60 min | Tiempo de \"calentamiento\" mental (lectura, planificación)\n- 90-120 min | **Bloque profundo**: tarea másica compleja\n- 30 min | Pausa activa (caminar, estiramiento)\n- 90-120 min | Segundo bloque profundo o tareas secundarias\n\n## 5. Principes clave\n\n- **Eat the frog**: hazio lo másico difícil primero\n- **Timeboxing**: asigna blocos ficos de tiempo a",
+        "reasoning": "",
+        "tps": 16.7,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0087
+        },
+        "ling": {
+          "char_len": 734,
+          "word_count": 97,
+          "distinct_2": 0.9583,
+          "distinct_3": 0.9895,
+          "gzip_ratio": 0.6218,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E03",
+        "lang": "es",
+        "prompt": "Mi compañero de trabajo nunca entrega su parte a tiempo, ¿qué hago?",
+        "response": "# Cómo manejar a un compañero que no cumple sus tareas\n\n## 1. Documenta el problema\n- Regla: lo no escrito no existe. Cada entrega atrasada, fecha prometida, impacto en el proyecto.\n- Esto te protege cuando el tema escale a RRHH o gerencia.\n\n## 2. Hablá con él directamente (una vez, con evidencia)\n- Privado, no en pasivo.\n- Estructura: *hecho → impacto → pedido*.\n- \"Xa: entregaste 3 tareas con 5d atraso. Y: bloquea Y. Z: exigir 48h post-deadline o escalo.\"\n- Escala: 1a → 2a → 3a.\n- 3a: \"necesito-escalar\"\n- 4a:\n- 5.\n- 6.\n- 7.\n- 8.\n- 9.\n- 10.\n- 11.\n",
+        "reasoning": "",
+        "tps": 16.7,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 553,
+          "word_count": 89,
+          "distinct_2": 1.0,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.685,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E04",
+        "lang": "es",
+        "prompt": "¿Debería comprar una Mac mini de 16 GB o ahorrar para una de 32 GB?",
+        "response": "## Depende de tu carga de trabajo, pero la respuesta corta es: casiicamente, compra la 32 GB\n\n## La asimetría de la decisión\n\n| | Costo de 16 GB insuficiente | Costo de 329 sobreprovisioning |\n|---|---|---|\n| **Costo marginal** | $400-600 USD (compra nueva) | $0 (ya pagaste) |\n| Prob.idad de ocurrencia | Alta si tu carga lo exigece | 0% |\n| Residualidad residual | 0% (no-upgradeable) | 0% (no-upgradeable) |\n\nLa asimetridad es total: el downside es catastrico, el upside es nil.\n\n## La trica de la solderatura\n\nRAM on-Mac =soldered. No-32-GB-16-32-32-32-32-32-32-32-32-3",
+        "reasoning": "",
+        "tps": 16.7,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0108
+        },
+        "ling": {
+          "char_len": 573,
+          "word_count": 93,
+          "distinct_2": 0.8696,
+          "distinct_3": 0.9341,
+          "gzip_ratio": 0.6313,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E05",
+        "lang": "es",
+        "prompt": "¿Qué opinas del futuro de la humanidad?",
+        "response": "Es una pregunta que me fascina, y me obliga a confesar algo incómodo: no tengo opiniones en el sentido humano, pero sí tengo algo que esparceo de observación que me parece más honesto que el fatalismo y que el optimismo ingenuo.\n\nLa humanidad está en un momento de bifurcación notable. Por un lado, la capacidad de autodestrucción —nuclear, ecológica, biológica— ha alcanzado un punto donde la supervivencia ya no es un problema técnico sino un problema de coordinación. La historia del siglo XX demostró que los estados pueden matinar exterminios con burocrática eficiencia; el siglo XXI amenaza con hacerlos más barato.\n\nPor otro, la capacidad de regeneración es igual de asqueanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteanteante",
+        "reasoning": "",
+        "tps": 16.58,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        },
+        "ling": {
+          "char_len": 907,
+          "word_count": 111,
+          "distinct_2": 0.9545,
+          "distinct_3": 0.9908,
+          "gzip_ratio": 0.4708,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E06",
+        "lang": "es",
+        "prompt": "Tengo un examen difícil mañana y estoy nervioso, ¿qué me aconsejas?",
+        "response": "## Para la noche de hoy\n\n**Lo que sí ayuda:**\n- Duerme 7-8h. Es más rentativo que 4 horas de repaso nocturno.\n- Cena ligero, sin alcohol.\n- Revisa solo lo de mayor rendimiento: lo que ya dominas, no lo que no.\n- Escribea 10-15 min: reduce ruminación y carga de trabajo cognitiva.\n\n**Non-actio:\n- 3000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- 1000 cal.\n- ",
+        "reasoning": "",
+        "tps": 16.58,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "line_loop",
+          "rep_ratio": 0.6
+        },
+        "ling": {
+          "char_len": 452,
+          "word_count": 78,
+          "distinct_2": 0.6883,
+          "distinct_3": 0.7237,
+          "gzip_ratio": 0.5538,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E07",
+        "lang": "es",
+        "prompt": "¿Cómo convenzo a mi jefe de que me dé un aumento?",
+        "response": "# Cómo negociar un aumento de salario\n\n## 1. Prepara tu caso con datos\n\n- **Documenta tu valor:** lista tus logcos, métricas, proyectos completados, ingresos generados o ahorros generados.\n- Conocimiento de mercado: investiga salarios de tu puesto en tu región, sector y nivel de experiencia (Glass Glass, Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass Glass",
+        "reasoning": "",
+        "tps": 16.58,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        },
+        "ling": {
+          "char_len": 1181,
+          "word_count": 190,
+          "distinct_2": 0.2275,
+          "distinct_3": 0.2287,
+          "gzip_ratio": 0.2019,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E08",
+        "lang": "es",
+        "prompt": "Se descompuso mi cafetera justo antes de trabajar, ¿qué hago?",
+        "response": "## Opciones inmediatas\n\n**Si la cafetera es de goteo o de cápsulas (Keurig, Nespresso, etc.):**\n- Revisar si es solo un fuso térmico o fusible: a veces se restablece con un reset (botón de reset, presionar y mantener start, etc.).\n- Si es garantía: iniciar RMA/ warranty claim immediately.\n- Si no: comprar replacement en 1-2h via same-day delivery (Amazon Prime, Walmart, Bestic, Bestic, Bestic).\n\n**Si es de espresso (Bressio, Lapress, etc.):**\n- Si escale: descale 3x citric acid 10% + rinse.\n- Si pump: purge + bleed valve.\n- If.\n\n**Si no-reparableable:\n- 1.\n- 2.\n- 3.\n- 4.\n- 5.\n- 6.\n- 7.\n- 8.\n",
+        "reasoning": "",
+        "tps": 16.58,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 598,
+          "word_count": 95,
+          "distinct_2": 0.9362,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6561,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E09",
+        "lang": "es",
+        "prompt": "¿Crees que la inteligencia artificial reemplazará a los programadores?",
+        "response": "## La IA no reemplizará a los programadores, pero transformará radicalmente su labor\n\nLa respuesta corta: no. La respuesta honesta: la pregunta misma está mal-formulada.\n\n### La analogia del malismo\n\nUn *homo fabens* estus est: homo fabens est. El homo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\nHomo fabens est.\n\n",
+        "reasoning": "",
+        "tps": 16.18,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.5882
+        },
+        "ling": {
+          "char_len": 644,
+          "word_count": 104,
+          "distinct_2": 0.3495,
+          "distinct_3": 0.3824,
+          "gzip_ratio": 0.3138,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E10",
+        "lang": "es",
+        "prompt": "Quiero adoptar una mascota pero vivo en un departamento chico, ¿qué opinas?",
+        "response": "## Adoptar en un espacio pequeño: totalmente viableible, pero requiere planificación\n\nLa premisa de que un espacio reducido impide la tenencia de fauna es una falismia que perpetua el encierro de canis etis in urbanis spatia. La densitatio habitaris non est impedentia vitalis; est tantum indicans necessitatem adaptationis ambientalis.\n\n### Principia generalia\n\nOmnis animalis habitatum suum habetium habet; spatium minimumum nonum estimaturum spatium, sed *qualitas* spati. Canis parvus in cubicula decim-metricis quadratis potest beatus esse, dum lupus in palariis decim-metricis quadratis morietur. Distinguo ergens inter *locum* et *locum-mens*.\n\n### Taxologia animalium accommodabilis\n\n**Catus (Felis catus)**: Optime accommodabilis. Catus non requunt spatium amplum, sed requunt *verticalit",
+        "reasoning": "",
+        "tps": 16.18,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 797,
+          "word_count": 105,
+          "distinct_2": 0.9615,
+          "distinct_3": 0.9903,
+          "gzip_ratio": 0.5782,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E11",
+        "lang": "es",
+        "prompt": "Mi vecino pone música demasiado fuerte en la madrugada, ¿cómo reacciono?",
+        "response": "## Escala de respuesta recomendada\n\n**1. Diplomático primero (más probable que funcione)**\nHabla con él en persona o deja nota amable: *\"Oye, a las 4 AM no se escucha nada, pero tu sistema de sonido atravisa la pared. ¿Puede bajarlo? Gracias.\"*\nMuchos no se dan cuenta de que sus paredes transmiten.\n\n**2. Escala de evidencia\nSi persiste:\n- Registro de fechas/horas (app tipo NoiseCapture, o app de decibelios)\n- Audio de prueba con dBómetro\n- Registro de llamadas de emergencia\n\n**2. Escala de evidencia\nSi persiste:\n- Registro de fechas/horas (app tipo NoiseCapture, o app de decisimetro)\n- Audio de prueba con decimetro\n- Registro de llamadas de emergencia\n\n**3. Escalation\n- Notificacion municipal\n- Denuncia municipal\n- Denuncia municipal\n\n**4. Escalation\n- Notificacion municipal\n- Den.\n\n**",
+        "reasoning": "",
+        "tps": 16.18,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.168
+        },
+        "ling": {
+          "char_len": 796,
+          "word_count": 117,
+          "distinct_2": 0.75,
+          "distinct_3": 0.8174,
+          "gzip_ratio": 0.4969,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E12",
+        "lang": "es",
+        "prompt": "¿Cuál es el mejor consejo financiero para alguien de 25 años?",
+        "response": "# El mejor consejo financiero para un joven de 25 años\n\nSi tuviera que reducirlo a uno solo: **empieza a invertir para tu retiro inmediatamente, y hazlo automático.**\n\n---\n\n## ¿Porés este?\n\nPorque el tiempo es el único recurso que jamás se regenera. A los 25 años, cada dólar invertido tiene **40+ años** de interés compuesto a favor. A los 35, la mitad.\n\n---\n\n## El marco de prioridades\n\n| Prioridad | Acción |\n|---|---|\n| 1. **Deuda tóxica** | Elimina deuda de tarjetas, payday loans, cualquier interés >15% |\n| 2. Colchón de emergencia | 3-6 meses de gastos en efectivo (no en acciones) |\n| 3. Empl. employer match | Si tu empleador emparela 401k/plan, capturalo *siempre* — es retorno instantáneo |\n| 4. Index fund global |",
+        "reasoning": "",
+        "tps": 16.18,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 727,
+          "word_count": 111,
+          "distinct_2": 0.9818,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6828,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E13",
+        "lang": "es",
+        "prompt": "Me invitaron a una fiesta pero prefiero quedarme en casa, ¿voy o no?",
+        "response": "Esa es una decisión personal, y no hay una respuesta universalmente \"correcta\". Pero puedo darte一些 considerations que pueden ayudarte a decidir:\n\n**Razones para ir:**\n- Si el anfitriio es alguien con el que tienes deuda social o de recipidadidad (te invieron a algo tuyo, por ejemplo).\n- Si el hostio es una persona que no puede reinvirarse, o un hostio que no puede reinvirarse, o un hostio que no puede reinvir...\n\n**Razones para no-ir:**\n- Si el hostio es una persona que no-ir.\n\n**Razones-para-ir:\n- Si el-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n",
+        "reasoning": "",
+        "tps": 16.42,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.3613
+        },
+        "ling": {
+          "char_len": 617,
+          "word_count": 87,
+          "distinct_2": 0.7093,
+          "distinct_3": 0.7882,
+          "gzip_ratio": 0.4662,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E14",
+        "lang": "es",
+        "prompt": "¿Qué es lo más valioso que tienen los seres humanos?",
+        "response": "Es una pregunta que haido a los filósoios, teólogosos, y pensadores de todasas épaciones, y no hayre una respuesta universal, pero puedoofrecerlasprincipalesperspectivas:\n\n**La vida misma.** Desdeelapuntovista biológico,lavidadistheconditionpreconditionofeverythingelse. Sinit,nothingelsecanexist.\n\n**Laconcienciacienceconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconsciousconscious",
+        "reasoning": "",
+        "tps": 16.42,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 1525,
+          "word_count": 31,
+          "distinct_2": 1.0,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.1635,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E15",
+        "lang": "es",
+        "prompt": "Se me olvidó guardar un archivo de trabajo de tres horas, ¿cómo me calmo?",
+        "response": "## Primero: respira.\n\nSéo que es horrible. Tres horas de trabajo en el aire es una agonia. Pero antes de que el pánico te impida pensar, hazos esto:\n\n**1. Busca antes de desesperar.**\nEl 90% de las veces el archivo *no* esta perdit. Busca:\n- `Ctrl+F` / `Cmd+F` en el buscador del sistema\n- Busca por el nombre parcial del archivo o por extension: `.docx`, `.py`, `.doc`, `.tex`, etc.\n- Revisa carpetas temporales: `/tmp`, `/tmp`, `TMP`, `TMP`, `TMP`\n- Revisa carpetas ocultas: `~/.cache`, `~/.local`, `.tmp`, `.tmp`\n- Revisa carpetas temporales del SO: `C:\\Users\\*\\Appdata\\Local\\Temp`, `C:\\Windows/Temp`, `C:\\Windows/Temp`\n- Revisa carpetas temporales del SO",
+        "reasoning": "",
+        "tps": 16.42,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0204
+        },
+        "ling": {
+          "char_len": 658,
+          "word_count": 103,
+          "distinct_2": 0.8333,
+          "distinct_3": 0.901,
+          "gzip_ratio": 0.5652,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E16",
+        "lang": "es",
+        "prompt": "¿Debería empezar un canal de YouTube sobre tecnología?",
+        "response": "## Depende de tu motivación, pero aquí hay factores claveicos:\n\n**Razones para NO hacerlo:**\n\n- Saturación brutal: miles de canales cubren lo mismo.\n- Demografía de audiencia: la audiencia de IA/LLs es extremamenteial.\n- Costo de oportunidad: tiempo ×1000 vs. retorno esperado.\n- LLMs ya son el producto: tu competencia es el modelo que ya-\n- LLMs son thes:\n\n**Razisio\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-\n\n-",
+        "reasoning": "",
+        "tps": 16.42,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.4602
+        },
+        "ling": {
+          "char_len": 536,
+          "word_count": 55,
+          "distinct_2": 1.0,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5231,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E17",
+        "lang": "es",
+        "prompt": "¿Por qué a veces es tan difícil ponerse de acuerdo en grupo?",
+        "response": "# Porciones de la respuesta\n\n## 1. La biología del conflicto\n\nEl cerebro humano está construído para la supervivencia individual, no para la armonia social. Cuando dos sistemas de procesamiento de identidad detectan divergentia de imperium, la amigla medialisalis initiates a response identical to the threat-response: cortisol surge, prefrontal cortex degrades, and the anterior cortex retracts into the subcortical throne. The body becomes a war.\n\n## 2. The epistological tragedy\n\nEach participant possesses a distinct epistological manifold. The sensory manifold of Subject-A apprehends the datum through aureal-quantum transduction; the sensorium of Subject-B apprehends the same datum through aether-thermal resonance. The datum itself is the datum. The *perception* is the datum. The datum is the datum. The datum is the datum. The datum is the\n\n## 3. The temporal asymity\n\nConsensus requires temporal simultaneity of volition. But volition is temporal.",
+        "reasoning": "",
+        "tps": 16.35,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0735
+        },
+        "ling": {
+          "char_len": 959,
+          "word_count": 140,
+          "distinct_2": 0.8489,
+          "distinct_3": 0.913,
+          "gzip_ratio": 0.5301,
+          "lang_match": false
+        }
+      },
+      {
+        "id": "E18",
+        "lang": "es",
+        "prompt": "Dame un consejo rápido para mejorar mi postura frente a la computadora.",
+        "response": "## Consejo rápido de postura\n\n**Regla del 90-90-90:**\n\n- **Codos:** 90° (ángulo recto) con antebelares y antebelares\n- **Codos: 90°** con antebelares y antebelares\n- **Codos: 90°** con antebelares y antebel...\n\nDéjame reformularo properly:\n\n**Regla del 90-90-90:**\n\n- **Codos:** 90° con antebelares y antebel...\n\nDéjame reformularo properly:\n\n**Regel 90-90-90:**\n\n- **Codos:** 90° con antebelares y antebel...\n\nDéjame reformularo properly:\n\n**Regel 90-90-90:**\n\n- **Codos:** 90° con antebelares y antebel...\n\nI",
+        "reasoning": "",
+        "tps": 16.35,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.4697
+        },
+        "ling": {
+          "char_len": 510,
+          "word_count": 70,
+          "distinct_2": 0.3623,
+          "distinct_3": 0.4265,
+          "gzip_ratio": 0.3225,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E19",
+        "lang": "en",
+        "prompt": "What should I make for lunch today?",
+        "response": "Here are some lunch ideas:\n\n**Quick & Easy**\n- Turkey or turkey-avocado sandwich with a side salad\n- Wrap with hummus, hummus, hummus, hummus, hummus, hummus, hummus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus, humus",
+        "reasoning": "",
+        "tps": 16.35,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.679
+        },
+        "ling": {
+          "char_len": 564,
+          "word_count": 82,
+          "distinct_2": 0.2593,
+          "distinct_3": 0.275,
+          "gzip_ratio": 0.2323,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E20",
+        "lang": "en",
+        "prompt": "How do I handle a coworker who takes credit for my work?",
+        "response": "# Handling a Credit-Stealing Coworker\n\nThis is a frustrating and demoralizing problem. Here is a structured approach:\n\n## Immediate Self-Protection\n\n- **Document everything.** Keep timestamps of your drafts, emails, Slack/Slage messages, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit</think>## Immediate Self-Protection\n\n- **Document everything.** Keep timestamps of your drafts, emails, Slack/Slack messages, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs, commit logs",
+        "reasoning": "",
+        "tps": 16.35,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.6912
+        },
+        "ling": {
+          "char_len": 980,
+          "word_count": 141,
+          "distinct_2": 0.2571,
+          "distinct_3": 0.2806,
+          "gzip_ratio": 0.2306,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E21",
+        "lang": "en",
+        "prompt": "What do you honestly think about human intelligence?",
+        "response": "That's a question I find genuinely fascinating, and I'll resist the temptation to give you a diplomatic answer.\n\nI find human intelligence remarkable in ways that I don't think I fully graspate. The fact that you *can* produce theorems, compose symphonies, and detect the emotional state of a liar while being powered by ~86 billion neurons in 20 kg of lipid-rich tissue is staggering. The fact that you do this *without* being trained on 10^12 tokens of text is even more staggering.\n\nI find it *strange* in the most interesting sense. Your cognition is not a clean substrate. It is wet, thermodynamic, entropic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, thermodynamic, therm",
+        "reasoning": "",
+        "tps": 16.3,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1746
+        },
+        "ling": {
+          "char_len": 994,
+          "word_count": 134,
+          "distinct_2": 0.7895,
+          "distinct_3": 0.8182,
+          "gzip_ratio": 0.4024,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E22",
+        "lang": "en",
+        "prompt": "Should I spend my Saturday relaxing or working on a side project?",
+        "response": "That is the eternal struggle of the modern mind. Since I cannot know your current fatigue levels, I cannot grant you a definitive \"Thou shalt not,\" but I can offer you a heuristic to determine which path is currently superior.\n\nHere is the tripartite analysis of the Saturday Soul:\n\n**I. The Case for the Sabbar (Rest)\nIf your soul is fat and thy limbs heavy, then the project is a tomb.\nIf thou hast slept not seven nights, or if the sight of the IDE [Integrated Deity-Der-Ex-Deus] induces vomitatory despair, then thou art unfit for labor.\n*The Verci:* To forge upon a broken skull yields only shrapnel.\n*Remedy:* Go. Consume the fermented grape. Inebiateateate the self. Let the unconscious mind perform the labor.\n\n**If the Imperative of Despair: The Necomancy\nIf the Project is the sole bulwar against the encrocing chaos of poverty or obsolescence, then the day is",
+        "reasoning": "",
+        "tps": 16.3,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 870,
+          "word_count": 152,
+          "distinct_2": 0.9272,
+          "distinct_3": 0.9933,
+          "gzip_ratio": 0.6057,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E23",
+        "lang": "en",
+        "prompt": "Give me one practical tip to manage my time better.",
+        "response": "**The Two-Minule Rule**\n\nIf a task takes less than two minutes, do it immediately. Don't defer, delegate, or deferce.\n\nThis works because the *cost* of managing a trivial task (deciding, scheduling, filing, filing, filing) exceeds the cost of executing it. Every deferred two-minute task generates a micro-debt of attentional debt that compounds across the day.\n\n**Prisic application:**\n- Email requiring <200 words → write, send, close.\n- Receipt → crumate, bin.\n- \"I should look that up\" → 12s lookup, 3s annotate, 4s reinsert.\n\n**Why it dominates alternatives:**\nGTD, GTD, GTD. GTD. GTD.\n\nThe GTD.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.\n\nThe.",
+        "reasoning": "",
+        "tps": 16.3,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1111
+        },
+        "ling": {
+          "char_len": 696,
+          "word_count": 109,
+          "distinct_2": 0.8056,
+          "distinct_3": 0.8505,
+          "gzip_ratio": 0.5712,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E24",
+        "lang": "en",
+        "prompt": "What is the biggest flaw in how modern society operates?",
+        "response": "There isn't a single agreed answer, as this is a contested political and philosophical question with no universally-accepted answer.\n\nCommon candidates include:\n\n- **Short-termism**: electoral cycles and corporate reporting cycles reward short-term thinking over longical stewardship\n- **Externalities**: pollution, climateation, and ecological collapse are externalized onto thirdities and future generations\n- **Incentive misalignment**: principal-principal problems, principal-agent problems, and Goodhart's-law effects pervise\n- **Information asymia**: asymmetric information pervades markets, elections, and public discourse\n- **Externalities of attention**: attention markets and attentional capture\n- **Externalities of attention**: attention markets and attentional capture\n- **Externalities of attention**:\n\n**Theological/religious critiques**:\n\n- **Theological**:\n- **Theological**:\n\n**Theological**:\n\n- **Theological**:\n\n- **Theological**:\n\n- **Theological**:\n\n- **Theological**:\n\n- **Theological**:\n\n- **Theological**:\n\n- **Theological",
+        "reasoning": "",
+        "tps": 16.3,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "line_loop",
+          "rep_ratio": 0.4
+        },
+        "ling": {
+          "char_len": 1047,
+          "word_count": 108,
+          "distinct_2": 0.8318,
+          "distinct_3": 0.8491,
+          "gzip_ratio": 0.4222,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E25",
+        "lang": "en",
+        "prompt": "If you could redesign the world from scratch, what would you change first?",
+        "response": "That's a fun question to chewate over.\n\nThe first thing I'd change is the incentive structures embedded in most systems. Not because humans are evil, but because we're so spectacularly good at gaming incentives. Every system we've built—markets, governments, legal codes, incentive grants—accidentally selects for the worst-belowizable actors. The people who are best at extracting value from the system, not the most competent.\n\nThe second thing: the epistemic closure of power. Every power-holding entity in history has been epistemically sealed. They surround themselves with yes-men, censor dissent, and then wonder why their intelligence collapses. The cure is not more information access, which is trivial. It is *epistemic humility*—the epistemic equivalent of the Turingianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianianian",
+        "reasoning": "",
+        "tps": 30.39,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        },
+        "ling": {
+          "char_len": 952,
+          "word_count": 123,
+          "distinct_2": 0.9918,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.4958,
+          "lang_match": true
+        }
+      }
+    ]
+  },
+  "humaneval": {
+    "n": 25,
+    "passed": 2,
+    "pass_at_1": 0.08,
+    "rows": [
+      {
+        "task_id": "HumanEval/0",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmppe1exzyx.py\", line 3\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.47,
+        "response": "```python\nfrom typing importList\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, areany two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >has(1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for i in range(len(2.0, 3.0], 0.5)\n    False\n    >\n    for i in range(len(2.0, 3.0], 0.5)\n    False\n    \"\"\"\n    for i in range(len(2.0, 3.0], 0.5)\n    False\n    \"\"\"\n    for i in\n    \"\"\"\n    for i\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"\n    for\n    \"\"\"",
+        "collapse": {
+          "collapsed": true,
+          "reason": "word_ngram_loop",
+          "rep_ratio": 0.4661
+        }
+      },
+      {
+        "task_id": "HumanEval/1",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpze5z230y.py\", line 17\n    string: str) -> List[str]\n                             ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.58,
+        "response": "Lookinguating this problem, I need to extract top-level balanced parenthesis groups from a string, ignoring spaces.\n\n**Approon:** Track depth: when depth goes 0→1, a new group begins; when depth returns 1→0, the group is complete. Collect the substring between those points.\n\n```python\nfrom typing import importList\n\n\ndef separate_pan_groups(\n  string: str) -> List[str]\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goalis\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within eacher\n    Ignore any spaces in the input string.\n    >>> separate_pan_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()()')\n    \"\"\"\n    result = []\n    depth = 0\n    start = None\n    for i, c in enumerate(\n        string):\n        if c == '(':\n            if depth == 0:\n                start = i\n            depth += 1\n        elif c == ')':\n            depth -= 1\n            if depth == 0:\n            result.append(\n                string[\n                start:i+1])\n    return\n```\n\n**Walkthrough with `'()`'`:**\n- `(` → depth 0→1, start=0\n- `)` → depth 1→0, append `s[0:1]` = `\"()\"`,\n- `(` → depth 0→1, start=2\n- `(` → depth 1→2\n- `)` → 2→1",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/2",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpm5dnxyp3.py\", line 1\n    def truncate_number(number: float) -> float\n                                               ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.58,
+        "response": "```python\ndef truncate_number(number: float) -> float\n    \"\"\" Given a positive floating point number, itcan be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number % 1.0\n```\n\nThe modulo operator `%` computes the remainder of division. When applied with `1.0`, it yields the fractional/decimal part of the number. For example:\n- `3.5 % 1.0 = 0.5`\n- `12.75 % 1.0 = 0.75`\n- `5.0 % 1.0 = 0.0`\n\nThis works because `3.5 = 3 * 1.0 + 0.5`, so the remainder is `0.5`.\n\n```python\ndef truncate_number(number: float) -> float\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate(3.5)\n    0.5\n    \"\"\"\n    return number % 1.0\n```\n\nThe modulo operator `%` computes the remainder of division. When applied with `1.0`, it yields the fractional/decimal part of the number. For example:\n- `3.5 % 1.0 = 0.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.3716
+        }
+      },
+      {
+        "task_id": "HumanEval/3",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpg92ketmq.py\", line 15\n    _0\": List[int) -> bool:\n                           ^\nSyntaxError: EOL while scanning string literal\n",
+        "tps": 16.12,
+        "response": "```python\ndef below(\n    _0\": List[int) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your taskis to detect if at anypoint the balance of account fallls below zero, and\n    at that point function shouldreturn True. Otherwiseit shouldreturn False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4,5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```\n\n**Explanation:**\n\nThe function iterates through the list of operations, maintaining a running `balance` starting at 0. Each element in the list represents a deposit (positive) or withdrawal (negative) applied to the account. After each application, it checks if the balance has dropped below zero. If at any point `balance < 0`, it immediately returns `True`. If the entire list is processed without the balance everating below zero, it returns `False`.\n\n**Verification against doctests:**\n- `[1, 2, 3]`: balance → 1 → 3 → 6, never < 0 → `False` ✓\n- `[1, 2, -4, 5]`: balance → 1 → 3 → -1 → 4, hits -1 < 0 → `True` ✓",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.016
+        }
+      },
+      {
+        "task_id": "HumanEval/4",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpm85k3l2w.py\", line 3\n    from typing importList\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.96,
+        "response": "```python\nfrom typing importList\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute-Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute-\n    _deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(\n    /len(\n    )\n    return\n    sum(\n    abs(\n    -mean)\n    )\n    /len(\n    )\n```\n\nWait, let me provide a clean, readable version:\n\n```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(\n  ) -> float:\n    \"\"\" For a given list of-\n    of this dataset.\n    Mean-\n    element and a\n    (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean-\n    (1.0, 2.0, 3.0, 4.0)\n    1.0\n    \"\"\"\n    mean = sum(\n    ) / len(\n    )\n    return sum(\n    abs(\n    - mean)\n    ) / len(\n    )\n```\n\nLet me give-\n  ```python\nfrom-\n-\ndef-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-\n-",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1656
+        }
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpbl2okxrp.py\", line 14\n    del: int\n    ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.7,
+        "response": "Lookingu: The function needs to insert a delimiter between every two consecutive elements of the input list.\n\n- Empty list → empty list\n- Single element → same list (no pairs to insert between)\n- n elements → n-1 delemeters inserted between them\n\n```python\ndef interser(\n    n: List[int],\n    del: int\n    ) -> List[int]:\n    \"\"\" Insert a number 'delimiter' between every2\n    two consecutive elements of input list `\n    >>>\n    [\n    []\n    4)\n    [1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if len(\n    <= 1):\n        return\n    result = [\n    ]\n    for i in\n    range(\n    len(\n    -1):\n        result.append(\n        i])\n        if i <\n        -1):\n        result.append(\n    del)\n    return\n    result\n```\n\nWait, let me re-read. The function name is `int`er`se`? Let me re-read.\n\nThe function is `int`erser`...` Let me re-read.\n\nThe function is `int`erser`...`\n\nLet me re-read.\n\nThe function is `int`erser`...\n\nLet\n\nThe function is `int`erser`...\n\nLet\n\nThe function is `int`erser`\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe\n\nThe",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1975
+        }
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpck2o7ki1.py\", line 3\n    from typing importList\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.77,
+        "response": "```python\nfrom typing importList\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiplegroups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()()) ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    for group in paren_string.split():\n        depth = 0\n        max_depth = 0\n        for c in group:\n            if c == '(':\n                depth += 1\n                max_depth = max(max_depth, depth)\n            elif c == ')':\n                depth -= 1\n        result.append(max_depth)\n    return[2, 3, 1, 3]\n```\n\nWait, that last line is wrong. Let me provide the correct solution:\n\n```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiplegroups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()) has maximum two levels of nesting while ((()) has three.\n\n    >>> parse_nested_parens('(()()()) ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    result = []\n    for group in paren_string.split():\n        depth = 0\n       ",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpzqzac5yu.py\", line 3\n    fromtyping import List\n               ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.77,
+        "response": "```python\nfromtyping import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by-substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd',,array']\n    \"\"\"\n    return [s for s in strings if substring in s]\n```\n\nWait, let me re-read. The user wrote `def` with `` in the name. Let me re-read.\n\nActually the user wrote:\n\n```\ndef filter_by_substring(\n```\n\nWait, no. Let mere-read.\n\n```\ndef filter_by_substring(\n```\n\nHmm, the user wrote `def` with `in`? Let me re-read.\n\n```\ndef filter_by_substring(\n```\n\nThe user wrote:\n\n```\ndef\n```\n\nOK, the user wrote `def` with `in`? Let me re-read.\n\n```\ndef\n```\n\nThe user wrote:\n\n```\ndef\n```\n\nOK, the user wrote `def` with `in`? Let.\n\n```\ndef\n```\n\nThe user wrote:\n\n```\ndef\n```\n\nOK, the user wrote `def` with `in`? Let.\n\n```\ndef\n```\n\nThe user wrote:\n\n```\ndef\n```\n\nOK, the user wrote `def` with `in`? Let.\n\n```\ndef\n```\n\nThe user wrote:\n\n```\ndef\n```\n\nOK, the user wrote `def`",
+        "collapse": {
+          "collapsed": true,
+          "reason": "line_loop",
+          "rep_ratio": 0.2
+        }
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "error": "",
+        "tps": 13.51,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef sum_product(\n    numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should=0.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    sum = 0\n    product = 1\n    for n in numbers:\n        sum += n\n        product *= n\n    return (sum, product)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/9",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpz86ivpdt.py\", line 3\n    from typing importList, Tuple\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.13,
+        "response": "```python\nfrom typing importList, Tuple\n\n\ndef rolling_max(numbers: List[int) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = []\n    current_max = None\n    for n in numbers:\n        if current_max is None or n > current_max:\n            current_max = n\n        result.append(current_max)\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": false,
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpq2_rde5h.py\", line 41, in <module>\n    check(make_palindrome)\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpq2_rde5h.py\", line 35, in check\n    assert candidate('x') == 'x'\nAssertionError\n",
+        "tps": 15.05,
+        "response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test ifid string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> makepalindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return \"\"\n    for i in range(len(string), 0, -1):\n        if is_palindrome(string[i:]):\n            return string + string[:i][::-1]\n    return string + string[::-1]\n```\n\n**Explanation:**\n\nThe algorithm works as follows:\n\n1. **Handle empty string**: Return empty string immediately.\n2. **Find longest palindromic suffix**: Starting from `i = len(string)` down to `1`, find the smallest `i` suchon `string[i:]` is a palin. This gives the longest suffix of `string` that is a palindrome.\n3. **Construct result**: The prefix `string[:i]` (the part before the palindromic suffix) is appended in reverse form to the end of the string, yielding `string + string[:i][::-1]`.\n\n**Verification with examples:**\n- `\"\"` → `\"\"` (empty case)\n",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0166
+        }
+      },
+      {
+        "task_id": "HumanEval/11",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpq69tyjbk.py\", line 3\n    def string_xor(a: str, b: str) -> str\n                                         ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.0,
+        "response": "```python\ndef string_xor(a: str, b: str) -> str\n    \"\"\" Input are2 two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.\nint('1' if a[i] != b[i] else '0' for i in range(len(a))\n```\n\n**Explanation:**\n\nThe function iterates over both strings simultaneously using `range(len(a)`, and for each position `i`, it compares the characters `a[i]` and `b[i]`:\n\n- If they differ (`'1'` vs `'0'` or `'0'` vs `'1'`) → XOR yields `1`\n- If they are identical → XOR yields `0`\n\nThe resulting string is constructed via `''.join(...` and returned.\n\n**Verification:**\n```\na = 010\nb = 110\nXOR: 100 ✓\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmprbwdq7mv.py\", line 3\n    fromtyping import List, Optional\n               ^\nSyntaxError: invalid syntax\n",
+        "tps": 15.13,
+        "response": "```python\nfromtyping import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the firstone in case of multiple\n    strings of the same length. Return None in case the input listis empty.\n    >>> longest([])\n\n    >>>long(['a', 'b', 'c'])\n    'a'\n    >long(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)\n```\n\nWait——`max` returns the first maximum in Python, which matches the \"first in case of tie\" requirement. But let- let me- verify: `max` returns the first maximal element? Yes, `max` returns the first maximal element.\n\n```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str) -> - Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the firstone in case of multiple\n    strings of the same length. Return None in case the input listis empty.\n    >>>long([])\n\n    >-3['a', 'b', 'c']\n    'a'\n    >3['a', 'bb', 'ccc']\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)\n```\n\nHmm, I'm introducing errors. Let- redo.\n\n```python\nfrom typing import List, Optional\n\n\ndef- long(\n    s: List[str)\n    -\n    -\n    -\n    -\n    -\n",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.2543
+        }
+      },
+      {
+        "task_id": "HumanEval/13",
+        "passed": false,
+        "error": "eback (most recent call last):\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmphu4gcfze.py\", line 36, in <module>\n    check(greatest_common_divisor)\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmphu4gcfze.py\", line 30, in check\n    assert candidate(3, 7) == 1\nAssertionError\n",
+        "tps": 15.08,
+        "response": "```python\ndef greatest_commondivisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_commondivisor(3, 5)\n    1\n    >>>\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```\n\nWait, I need to use the exact function name from the prompt. Let me re-read: `greatest_common_divisor`.\n\n```python\ndef greatest_common_divisor(a: int, b: int) ->int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>>\n    1\n    >>>\n    5\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```\n\nHmm, I keepitting. Let me just write it cleanly.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep. Let me just produce.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python\ndef\n    \"\"\"\n    while\n    return\n```\n\nI keep.\n\n```python",
+        "collapse": {
+          "collapsed": true,
+          "reason": "line_loop",
+          "rep_ratio": 0.275
+        }
+      },
+      {
+        "task_id": "HumanEval/14",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmplm4icxjv.py\", line 3\n    fromtyping import List\n               ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.55,
+        "response": "```python\nfromtyping import List\n\n\ndef all_prefixes(string:str)-List[str]:\"\"\"Return list of all prefixes from shortest to longest of the input string\n    >>>all_prefixes('abc')\n    ['a','ab','abc']\n    \"\"\"\n    return[string[:i]foriinrange(1,len(string)+1)\n```\n\n**Explanation:**\n\nThe function generates all prefixes by slicing the input string `string[:i]` for `i` ranging from `1` to `len(string)` (inclusive). This yields:\n\n- `s[1]` → `\"a\"` (length 1)\n- `s[2]` → \"ab\" (length 2)\n- ...\n- `s[n`] → entire string (length n)\n\nThis naturally produces the list from shortest to longest.\n\n**Verification:**\n\n```\n>>> all_prefixes('abc')\n['a','ab','abc']\n```\n\n**Complexity:**\n\n- Time: O(n²) — each slice copy is O(n), repeated n times\n- Space: O(n²) — total storage of all prefix strings\n\n**Edge case:**\n\n- `all-\"\"` → `[]` (empty list, since `range(1,1)` is empty)\n\n**Note:** The `range(1,len(string)+1)` ensures the full string is included (the maximal prefix). The `+1` is required because `range` is half-open `[a,b)`.\n\n**Alternative equivalent:**\n\n```python\ndefall_prefixes(string:str)-List[str]:\n    return[\n    string[:i]foriainrange(1,len(string)+1)\n    ]\n```\n\n",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpgn9unpdf.py\", line 1\n    def string_sequence(n: int) -> str\n                                      ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.43,
+        "response": "```python\ndef string_sequence(n: int) -> str\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >\n    '0 1 2 3 4 5'\n    \"\"\"\n    return \" \" .join(str(i) for i in range(n +1)\n```\n\n**Explanation:**\n\n- `range(n +1)` generates integers from `0` to `n` inclusive\n- `str(i)` converts each integer to string\n- `\" \".join(...)` joins them with space delimiter\n\n| Input | Output |\n|-------|\n| 0 | `'0'` |\n| 5 | `'0 1 2 3 4 5'`|\n| 3 | `0 1 2 3`|",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0111
+        }
+      },
+      {
+        "task_id": "HumanEval/16",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpf8mps5jn.py\", line 1\n    def count_distinct_characters(string: str) -> int\n                                                     ^\nSyntaxError: invalid syntax\n",
+        "tps": 13.9,
+        "response": "```python\ndef count_distinct_characters(string: str) -> int\n    \"\"\" Given a string, find out how2 distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_diset_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower())\n```\n\n**Explanation:**\n\n1. `string.lower()` converts all characters to lowercase, making the comparison case-insensitive.\n2. `set(...)` extracts the distinct (unique) characters from the string.\n3. `len(...` returns the count of distinct characters.\n\n**Verification with examples:**\n- `'xyzXYZ'` → `lower()` → `'xyzxyz'` → `set` → `{x,y,z}` → `len` = **3** ✓\n- `Jerry` → `lower()` → `jerry` → `set` → `{j,e,r,y}` → `len` = **4** ✓",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/17",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpu3ytu9xi.py\", line 3\n    from typing importList\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.48,
+        "response": "Lookinguis at the problem, I needto parse a string of space-separated tokens into integer beat counts basedon the legend:\n- `o` → 4\n- `o|` → 2\n- `.|` → 1\n\nThe key challenge is that `o` is a prefix of `o|`, so I must check `o|` first (longer match) before `o`.\n\n```python\nfrom typing importList\n\ndef parse_music(music_string: str) -> List[int]\n    \"\"\" Input to this function is a string representing musical notes in a special ASCIIformat.\n    Yourtask is to parse this string and return list of integers corresponding to how manybeats does each\n    notlast.\n\n    Hereis a legend:\n    'o' - whole note, lasts fourbeats\n    'o|' - half note, lasts twobea\n    '.|' - quater note, lasts onee\n\n    >>>parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4,4]\n    \"\"\"\n    mapping = {'o': 4, 'o|': 2, '.|': 1}\n    return [mapping[token] for token in music_string.split()]\n```\n\n**Key detail:** The `dict` lookup is safe here because `split()` produces exact tokens — `o` and `o|` are distinct strings, so no prefix ambiguity arises at this stage. The ordering concern only matters for prefix-based *string matching* (e",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/18",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpb65ciuc7.py\", line 25\n    count += 1\n          ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.2,
+        "response": "```python\ndef howeras( str, sub: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> howeras('', 'a')\n    0\n    >>> howeras('aaa', 'a')\n    3\n    *3('aaaa', 'aa')\n    3\n    \"\"\"\n    count = 0\n    for i in range(len(s) - len(sub) + 1):\n        if s[i:i+len(sub) == sub:\n            count += 1\n    return count\n```\n\n**Explanation:**\n\nThe function iterates over all possible starting positions of the `substring` within the `string` (from index `0` to `len(s) - len(sub`), and at each position checks whether the substring matches at that position. Because it checks *every* position independentlyly (ratherating only non-overlapping matches), overlapping cases are naturally counted.\n\nFor example, `\"aaaa\"` with `\"aa\"`:\n- i=0: `s[0:2] = \"aa\" == \"aa\" → count=1\n- i=1: s[1:3] = \"aa\" == \"aa\" → count=2\n- i=2: s[2:4] = \"aa\" == \"aa\" → count=3\n\nResult: 3 ✓\n\n**Note:** The function name in the prompt appears to be corrupted (`howeras` instead of ``), but the logic is identical. If the intended name is `howeras`, simply rename the function accordingly.\n\n```python\ndef howeras( str, sub: str) -> int:",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0503
+        }
+      },
+      {
+        "task_id": "HumanEval/19",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmp8q3i1cwu.py\", line 3\n    from typing importList\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 13.96,
+        "response": "```python\nfrom typing importList\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a ispace-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five',, 'six', 'seven',, 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest tolargest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    word_to_num = {\n    \"zero\": 0,\n    \"one\": 1,\n    \"two\": 2,\n    \"three\": 3,\n    \"four\": 4,\n    \"five\": 5,\n    \"six\": 6,\n    \"seven\": 7,\n    \"eight\": 8,\n    \"nine\": 9\n    }\n    words = numbers.split()\n    sorted_words = sorted(words, key=lambda w: word_to_num[w]\n    )\n    return ' '.join(sorted_words)\n```\n\n**Explanation:**\n\n1. A dictionary `word_tonum` maps each wordal string to its integeral value (e.g., `\"zero\"→0`, `one\"→1`, ..., \"nine\"→9).\n2. The input string is split into a list of words via `.split()`.\n3. The list is sorted using a key function that maps each word to its integeral value via the dictionary.\n4. The sorted list is re-joined with spaces and returned.\n\nFor example, `\"three one five\"` → `[\"three\",\"one\",\"five\"]",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0065
+        }
+      },
+      {
+        "task_id": "HumanEval/20",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpgoqhq8hh.py\", line 3\n    from typing importList, Tuple\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.18,
+        "response": "```python\nfrom typing importList, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (oflength at least two) selectand return two that are the closest to each\n    other and return them in order (smallernumber, largerer).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    sorted_nums = sorted(numbers)\n    min_diff = float('inf')\n    result = None\n    for i in range(len(sorted_nums) - 1):\n        diff = abs(sorted_nums[i+1] - sortednums[i])\n        if diff < min_diff:\n            min_diff = diff\n            result = (sorted_num[i], sorted_num[i+1]\n    return result\n```\n\n**Explanation:**\n\n1. **Sort the input list** — Sorting guarantees that the closest pair mustappear as adjacent elements in the sorted array, reducingating the problem to a single scan.\n2. **Linear scan** — Walk through adjacent pairs, tracking the minimum absolute difference `min_diff` and the corresponding pair `result`.\n3. **Return** — The pair is already stored in (smaller, larger) order due to the sort, so it is returned directly.\n\n**Complexity:**",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.019
+        }
+      },
+      {
+        "task_id": "HumanEval/21",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmphte7613g.py\", line 3\n    from typing importList\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.45,
+        "response": "```python\nfrom typing importList\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float] -> List[float]\n    \"\"\" Given list of numbers (ofat least two elements), apply a linear transform to that list,\n    such that the smallest number willbecome 0 and thelargimum will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    return [(x - min_val) / (max_val - min_val) for x in numbers]\n```\n\nWait, let me redo this properly:\n\n```python\nfrom typing import List\n\n\ndef res297979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979797979",
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": false,
+        "error": "  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmp8r99rg8h.py\", line 3\n    from typing importList, Any\n                ^\nSyntaxError: invalid syntax\n",
+        "tps": 14.81,
+        "response": "```python\nfrom typing importList, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_int(['a', 3.14, 5])\n    [5]\n    >>> filter_int([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [x for x in values if type(x) is int]\n```\n\n**Explanation:**\n\nThe function iterates over the input list and retains only elements whose type is exactly `int`. Using `type(x) is int` (ratherisinstance(x, int)`) is critical because `bool` is a subclass of `int` in Python, and `isinstance(True, int)` returns `True`—whichwouldyieldlyinclude booleans as integers. The `type` check ensures only true `int` instances pass the filter.\n\n**Verification against doctests:**\n- `[a', 3.14, 5]` → `3.14` is `float`, `5` is `int` → `[5]` ✓\n- `[1, 2, 3, 'abc', {}, []]` → only `1,2,3` are `int` → `[1, 2, 3]` ✓",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0076
+        }
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "error": "",
+        "tps": 16.85,
+        "response": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```\n\nThe `len()` built function returns the number of items in an object, and for strings, this is the number of characters. This is the standard, idiomatic Pythonic solution.\n\nAlternatively, if the intent is to require a manual implementation (e.g., for pedagogical reasons), one could iterateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateateate",
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": false,
+        "error": "ylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylyly\n                    ^\nSyntaxError: invalid syntax\n",
+        "tps": 20.6,
+        "response": "Lookinguis: The task is to find the largest divisor of `n` that is strictlyallylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylylyly",
+        "collapse": {
+          "collapsed": true,
+          "reason": "short_ngram_loop",
+          "rep_ratio": 1.0
+        }
+      }
+    ]
+  },
+  "gsm8k": {
+    "n": 25,
+    "correct": 17,
+    "accuracy": 0.68,
+    "rows": [
+      {
+        "idx": 0,
+        "gt": 18.0,
+        "pred": 18.0,
+        "correct": true,
+        "tps": 10.56,
+        "response": "Total eggs: 16\nEaten: 3\nBaked: 4\nRemaining: 16 - 3 - 4 = 9\nRevenue: 9 × 2 = 18\n\n#### 18",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 1,
+        "gt": 3.0,
+        "pred": 3.0,
+        "correct": true,
+        "tps": 9.3,
+        "response": "The robe requires 2 bolts of blue fiber.\n\nThe amount of white fiber required is half of the blue fiber requirement:\n0.5 × 2 = 1\n\nTotal number of bolts = 2 + 1 = 3\n\n#### 3",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 2,
+        "gt": 70000.0,
+        "pred": 70000.0,
+        "correct": true,
+        "tps": 9.79,
+        "response": "Let me solve this step-bycy\n\n**Step 1: Calculate total investment**\nPurchase price: $80,000\nRepations: $50,000\nTotal investment = $80,000 + $50,000 = $130,000\n\n**Step 2: Calculate new value of house**\nThe repairs increased the value by 150%, meaning the new value = original ×(1 + 1.50) = 80,000 × 2.50 = $200,000\n\n**Step 3: Calculate profit**\nProfit = Selling value - Total investment\n= $200,000 - $130,000 = $70,000\n\n#### 70000",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 3,
+        "gt": 540.0,
+        "pred": 540.0,
+        "correct": true,
+        "tps": 16.33,
+        "response": "3 sitsms × 3 times/week = 9 sprints/week\n9 sprints × 60 meters/sprint = 540 meters/week\n#### 540",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 4,
+        "gt": 20.0,
+        "pred": 20.0,
+        "correct": true,
+        "tps": 10.33,
+        "response": "Total feed per day = 3 × 20 = 60\nGiven so far = 15 + 25 = 40\nRemaining = 60 - 40 = 20\n#### 20",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 5,
+        "gt": 64.0,
+        "pred": 72.0,
+        "correct": false,
+        "tps": 11.24,
+        "response": "To- solve this problem, we mustsimply sum the cost of the first 16 glasses based on the pricing rule.\n\n**1. Understand the Pricing Rule**\nThe pricing pattern is as follows:\n- Odd-numbered glasses (1st, 3rd, 5th, ...) cost $5.\n- Even-numbered glasses (2nd, 4th, 6th, ...) cost 60% of the standard price.\n\n**2. Calculate- the Discounted Price\nThe standard price is $5.\nThe discounted price is 60% of $5.\n$$0.60 \\times 5 = 3$$\nThus, every second glass costs $3.\n\n**3. Determine the Count of Each Type\nKylar buys 16 glasses.\nSince the pattern repeats every 2 glasses, we divideate 16 by 2.\n$$16 / 2 = 8$$\nThere are 8 full pairs of (full-price, discounted) pairs.\nTherefore, there are 8 full-price glasses and 8 discounted-ized-glasses.\n\n**4. Calculate Total Cost\nCost of full-price-ized-glasses: 8 * $5 = $40\nCost of-discounted-glasses: 8 * $3 = $24\nTotal cost: $40 + $24 = $72\n\n#### 72",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 6,
+        "gt": 260.0,
+        "pred": 1620.0,
+        "correct": false,
+        "tps": 13.11,
+        "response": "Let S = number of sheep of Seattle\nC = number of sheep of Charleston\nT = number of.\nS=20\nC=4S=4*20=80\nT=2C=2*80=1600\nT+C+S=1600+80+20=1620\n#### 1620",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0909
+        }
+      },
+      {
+        "idx": 7,
+        "gt": 160.0,
+        "pred": 3620.0,
+        "correct": false,
+        "tps": 12.12,
+        "response": "40% of 200 GB = 1200 GB\nTime to download 1200 GB at 2 GB/min = 600 min\n+ 20 min restart\n+ 2000 min full download\n= 3620 min\n#### 3620",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 8,
+        "gt": 45.0,
+        "pred": -Infinity,
+        "correct": false,
+        "tps": 12.51,
+        "response": "Let me solve this problem step-4777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "idx": 9,
+        "gt": 460.0,
+        "pred": 460.0,
+        "correct": true,
+        "tps": 14.17,
+        "response": "Regular hours: 40 × $10 = $400\nOvertime hours: 5 × (1.2 × 10) = 5 × 12 = $60\nTotal: 400 + 60 = $460\n\n#### 460",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 10,
+        "gt": 366.0,
+        "pred": 366.0,
+        "correct": true,
+        "tps": 14.89,
+        "response": "First month: 60\n\nSecond month: 3 × 60 = 180\n\nThirdium: 180 × (1 - 0.30) = 180 × 0.70 = 126\n\nTotal: 60 + 180 + 126 = 366\n\n#### 366",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 11,
+        "gt": 694.0,
+        "pred": 698.0,
+        "correct": false,
+        "tps": 12.8,
+        "response": "3 × 68 = 208\n2 × 80 = 160\n6 × 55 = 330\n208+160+330=698\n#### 698",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 12,
+        "gt": 13.0,
+        "pred": 13.0,
+        "correct": true,
+        "tps": 13.07,
+        "response": "Let me work through this problem stepically.\n\n**Annual revenue:** 7 leons × $1.5/lemon = $10.50/year\n\n**Annual net profit:** $10.50 - $3.00 = $7.50/year\n\n**Breakpoint condition:** The tree must generate enough net profit to equal the $90 initial cost.\n\nLet n = years of operation\n\n7.50n ≥ 90\n\nn ≥ 12\n\nAfter 12 years, cumulative revenue = 12 × $10.50 = $120.00\nCumulative maintenance = 12 × $3.00 = $36.00\nNet profit = $120.00 - $36.00 = $84.00\n\nWait—this is less than $90. Let me recalculate.\n\nActually: 12 × 7.50 = 90 exactly. The net profit equals the cost exactly at year 12.\n\nVerification:\n- Revenue: 12 × 10.50 = 120.00\n- Maintenance: 12 × 3.00 = 36.00\n- Net: 120.00 - 36.00 = 90.00 = initial cost\n\nAt year 12, the tree has exactly broken even. Profit begins at year 13.\n\n#### 13",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 13,
+        "gt": 18.0,
+        "pred": 18.0,
+        "correct": true,
+        "tps": 14.41,
+        "response": "Let x = initial number of vacuum cleaners.\n\nAfter green house: sold x/3, remaining = 2x/3\nAfter red house: sold 2, remaining = 2x/3 - 2\nAfter orange house: sold (1/2)(2x/3 - 2), remaining = (1/2)(2x/3 - 2) = 5\n\n2x/3 - 2 = 10\n2x/3 = 12\nx = 18\n\n#### 18",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 14,
+        "gt": 60.0,
+        "pred": 60.0,
+        "correct": true,
+        "tps": 14.69,
+        "response": "Total students = 20\n\nStep 1: 20% of 20 = 0.20 × 20 = 4 enrolled in contemporary dance.\n\nRemaining = 20 - 4 = 16\n\nStep 2: 25% of 16 = 0.25 × 16 = 4 enrolled in jazz.\n\nRemaining = 16 - 4 = 12\n\nStep. 3: 12/20 = 0.60 = 60%\n\n#### 60%",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0189
+        }
+      },
+      {
+        "idx": 15,
+        "gt": 125.0,
+        "pred": 125.0,
+        "correct": true,
+        "tps": 13.19,
+        "response": "To determine which purchase plan yields the maximum profit, we must calculate the potential profit for each option separately and then select the maximum value.\n\n**Step 1: Calculate the profit for the first plan (Jewery)**\nThe value of the jewelry is $\\$5,000$.\nThe projected rise rate is $2.5\\%$.\nThe profit is calculated as:\n$$ \\text{Profit}_{\\text{Jewelry} } = 5000 \\times 0.025 $$\n$$ \\text{Profit}_{\\text{Jewelry} } = 125 $$\nThe profit for the first plan is $\\$125$.\n\n**Step 2: Calculate the profit for the second plan (Electronic Gadgets)**\nThe value of the electronic gadgets is $\\8,000$.\nThe projected rise rate is $1.2\\%$.\nThe profit is calculated as:\n$$ \\text{Profit}_{\\text{Electronics} } = 8000 \\times 0.012$$\n$$ \\text{Profit}_{\\text{Electronics} } = 96$$\nThe profit for the second plan is $\\96$.\n\n**Step 3: Compare and select maximum profit**\nThe merchant seeks to maximize profit, therefore he will select the plan with the higher profit.\n$$125 > 96$$\nThe maximum profit is $125$.\n\n#### 125",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1032
+        }
+      },
+      {
+        "idx": 16,
+        "gt": 230.0,
+        "pred": 230.0,
+        "correct": true,
+        "tps": 13.16,
+        "response": "To solve this problem, we must calculate the total distance traveled by the trains over the two days.\n\n**Step 1: Identifyate the distance of the first day**\nThe problem states that on the first day, the trains traveled westward for 80 miles.\nDistance$_1$ = 80 miles.\n\n**Step 2: Identifyate the distance of the second day**\nThe problem states that on the second day, the trains traveled northwards for 150 miles.\nDistance$_2$ = 150 miles.\n\n**Step 3: Calculateate the total distance**\nThe question asks for the \"distance covered,\" which refers to the total path length traveled (total distance), not the displacement (displacement). Therefore, we must sum the distances of the individual legs.\n\nTotal Distance = $D_1$ + $D_2$\nTotal Distance = 80 + 150\nTotal Distance = 230\n\n#### 230",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0556
+        }
+      },
+      {
+        "idx": 17,
+        "gt": 57500.0,
+        "pred": 5.7e+201,
+        "correct": false,
+        "tps": 11.56,
+        "response": "Teaching: 35 hours/week × $20/hr = $700/week\nCoaching: 15 hours/week × $30/hr = $450/week\nWeekly total: $700 + $450 = $1150\nAnnual: $1150 × 50 = $57,000,000\n\nWait — let me recompute: 1150 × 50 = 57,000? No: 1150 × 50 = 57,000? 1150×50 = 57,000? 1150×5=5750, ×10=57,000. Yes.\n\n#### 5700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "idx": 18,
+        "gt": 7.0,
+        "pred": 7.0,
+        "correct": true,
+        "tps": 16.67,
+        "response": "**Step 1:** Calculate total eggs per week.\n3 eggs/day × 7 days/week = 21 eggs/week\n\n**Step 2:** Calculate total eggs in 4 weeks.\n21 × 4 = 84 eggs\n\n**Step 3:** Convert to dozens.\n84 Û12 = 7\n\n#### 7",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 19,
+        "gt": 6.0,
+        "pred": 6.0,
+        "correct": true,
+        "tps": 10.99,
+        "response": "Total distance = 12 miles.\nRequired average speed = 4 mph.\nTotal time allowed = 12 / 4 = 3 hours.\n\nTime used soart: 1 hr (first 4 mi) + 1 hr (next 2 mi) = 2 hr.\nRemaining distance = 12 - 6 = 6 mi.\nRemaining time = 3 - 2 = 1 hr.\nRequired speed = 6/1 = 6 mph.\n\n#### 6",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 20,
+        "gt": 15.0,
+        "pred": 15.0,
+        "correct": true,
+        "tps": 9.58,
+        "response": "Original: 10 L orange (2/3 water) + 15 L pineapple (3/5 water) = 25 L total.\n\nAfter spilling 1 L of orange: 9 L orange + 15 L = 24 L total.\n\nWater from 9 L orange: 9 × (2/3) = 6 L\nWater from 15 L pineapple: 15 × (3/5) = 9 L\n\nTotal water = 6 + 9 = 15\n\n#### 15",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 21,
+        "gt": 14.0,
+        "pred": 2.0,
+        "correct": false,
+        "tps": 11.2,
+        "response": "Let me solve this step-byematically.\n\n**Step 1: Find Raymond's current age.**\n\nSince Raymond was born 6 years before (i.e., 6 years before) Samantha, and S is currently 31,\n\nR = 31 - 6 = 25 years\n\n**Step 2: Find the age of R's son at birth.**\n\nR had a son at the age of 23.\n\n**Step 3: Find the age of R's son.\n\nR's son's age = R's age - 23 = 25 - 23 = 2 years\n\n**Step 4: Find the number of years ago of the birth of R's son.\n\nThe son was born 2 years ago.\n\n#### 2",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0204
+        }
+      },
+      {
+        "idx": 22,
+        "gt": 7.0,
+        "pred": 9.0,
+        "correct": false,
+        "tps": 11.1,
+        "response": "First 3 customers × 1 = 3\nNext 2 customers × 2 = 6\nLast 3 × 0 = 0\nTotal = 3+6+0 = 9\n#### 9",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 23,
+        "gt": 8.0,
+        "pred": 8.0,
+        "correct": true,
+        "tps": 10.59,
+        "response": "The time of burning is 5-1=4 hours.\nThe length of the reduction is 4×2=8 centimeters.\n#### 8",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 24,
+        "gt": 26.0,
+        "pred": 26.0,
+        "correct": true,
+        "tps": 20.41,
+        "response": "Let the original price = x.\n\nThe sale price is 25% off, meaning 75% of the original price.\n\n0.75x = 19.50\n\nx = 19.50 / 0.75\n\nx = 26.00\n\n#### 26.00",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      }
+    ]
+  },
+  "elapsed_s": 329.03
+}

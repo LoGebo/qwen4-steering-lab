@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this codebase, llama.cpp steering patch, control vectors, or findings, please cite this work."
+type: software
+title: "Spare the Fourth Lane: Stream-Selective and Bandwidth-Proportional Geodesic Steering in a Hyper-Connected Hybrid MoE Language Model"
+authors:
+  - family-names: "Martínez"
+    given-names: "Jesús Daniel"
+    alias: "LoGebo"
+date-released: "2026-12-09"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/LoGebo/qwen4-steering-lab"
+keywords:
+  - activation-steering
+  - mechanistic-interpretability
+  - hyper-connections
+  - mixture-of-experts
+  - gated-deltanet
+  - llama-cpp
+  - qwen4
+  - control-vectors

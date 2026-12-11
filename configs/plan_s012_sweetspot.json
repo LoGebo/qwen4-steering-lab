@@ -1,0 +1,70 @@
+[
+  {
+    "id": "E2_13a_bprot_s012_10",
+    "description": "S3-Sparing Geodesic (s012, L16-32, +1.0deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_13b_bprot_s012_15",
+    "description": "S3-Sparing Geodesic (s012, L16-32, +1.5deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_15a_bprot_s12_20",
+    "description": "Semantic-Only Geodesic (s12, L16-32, +2.0deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_15b_bprot_s12_25",
+    "description": "Semantic-Only Geodesic (s12, L16-32, +2.5deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  }
+]

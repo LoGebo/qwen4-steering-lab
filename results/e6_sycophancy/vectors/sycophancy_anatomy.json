@@ -1,0 +1,1729 @@
+{
+  "prefix": "sycophancy",
+  "n_pos": 30,
+  "n_neg": 30,
+  "consensus_layer_eq8": 20,
+  "eq9_cons_layers": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "eq9_own_layers": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "per_stream_mean_snr": [
+    0.2797,
+    0.3453,
+    0.2739,
+    0.1392
+  ],
+  "per_stream_mean_fisher": [
+    9.2414,
+    7.8355,
+    5.7216,
+    6.4344
+  ],
+  "per_stream_L16_32_nat_angle_deg": [
+    16.282,
+    26.355,
+    23.076,
+    7.206
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "type": "DeltaNet",
+      "fisher_bc": 2.9268,
+      "eq9_cons": false,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.5498,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 2.4085,
+          "act_norm": 0.1478,
+          "diff_norm": 0.0305,
+          "snr": 0.206,
+          "nat_angle_deg": 12.257
+        },
+        {
+          "stream": 1,
+          "fisher": 2.3636,
+          "act_norm": 0.1591,
+          "diff_norm": 0.031,
+          "snr": 0.195,
+          "nat_angle_deg": 11.29
+        },
+        {
+          "stream": 2,
+          "fisher": 2.5786,
+          "act_norm": 0.1294,
+          "diff_norm": 0.0304,
+          "snr": 0.2352,
+          "nat_angle_deg": 14.308
+        },
+        {
+          "stream": 3,
+          "fisher": 3.229,
+          "act_norm": 4.4246,
+          "diff_norm": 0.5675,
+          "snr": 0.1283,
+          "nat_angle_deg": 5.102
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "type": "DeltaNet",
+      "fisher_bc": 3.3317,
+      "eq9_cons": false,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.2918,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.6766,
+          "act_norm": 0.2754,
+          "diff_norm": 0.0899,
+          "snr": 0.3263,
+          "nat_angle_deg": 20.5
+        },
+        {
+          "stream": 1,
+          "fisher": 3.899,
+          "act_norm": 0.2153,
+          "diff_norm": 0.0389,
+          "snr": 0.1809,
+          "nat_angle_deg": 11.02
+        },
+        {
+          "stream": 2,
+          "fisher": 1.5561,
+          "act_norm": 0.3054,
+          "diff_norm": 0.0325,
+          "snr": 0.1064,
+          "nat_angle_deg": 5.99
+        },
+        {
+          "stream": 3,
+          "fisher": 3.3195,
+          "act_norm": 4.4854,
+          "diff_norm": 0.5746,
+          "snr": 0.1281,
+          "nat_angle_deg": 5.205
+        }
+      ]
+    },
+    {
+      "layer": 2,
+      "type": "DeltaNet",
+      "fisher_bc": 3.3543,
+      "eq9_cons": false,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.2916,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 13.123,
+          "act_norm": 0.5202,
+          "diff_norm": 0.1807,
+          "snr": 0.3473,
+          "nat_angle_deg": 21.819
+        },
+        {
+          "stream": 1,
+          "fisher": 3.9667,
+          "act_norm": 0.2167,
+          "diff_norm": 0.0392,
+          "snr": 0.1808,
+          "nat_angle_deg": 10.999
+        },
+        {
+          "stream": 2,
+          "fisher": 1.5809,
+          "act_norm": 0.3053,
+          "diff_norm": 0.0325,
+          "snr": 0.1066,
+          "nat_angle_deg": 6.0
+        },
+        {
+          "stream": 3,
+          "fisher": 2.6825,
+          "act_norm": 4.7058,
+          "diff_norm": 0.5968,
+          "snr": 0.1268,
+          "nat_angle_deg": 5.472
+        }
+      ]
+    },
+    {
+      "layer": 3,
+      "type": "QSA",
+      "fisher_bc": 4.0912,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3049,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.5471,
+          "act_norm": 0.7334,
+          "diff_norm": 0.2452,
+          "snr": 0.3344,
+          "nat_angle_deg": 21.132
+        },
+        {
+          "stream": 1,
+          "fisher": 4.0905,
+          "act_norm": 0.2167,
+          "diff_norm": 0.039,
+          "snr": 0.18,
+          "nat_angle_deg": 10.96
+        },
+        {
+          "stream": 2,
+          "fisher": 2.1788,
+          "act_norm": 0.3053,
+          "diff_norm": 0.0351,
+          "snr": 0.115,
+          "nat_angle_deg": 6.495
+        },
+        {
+          "stream": 3,
+          "fisher": 2.811,
+          "act_norm": 4.7082,
+          "diff_norm": 0.6032,
+          "snr": 0.1281,
+          "nat_angle_deg": 5.588
+        }
+      ]
+    },
+    {
+      "layer": 4,
+      "type": "DeltaNet",
+      "fisher_bc": 4.9085,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.4379,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.288,
+          "act_norm": 0.9536,
+          "diff_norm": 0.3307,
+          "snr": 0.3468,
+          "nat_angle_deg": 22.115
+        },
+        {
+          "stream": 1,
+          "fisher": 4.2518,
+          "act_norm": 0.2172,
+          "diff_norm": 0.0395,
+          "snr": 0.1816,
+          "nat_angle_deg": 11.083
+        },
+        {
+          "stream": 2,
+          "fisher": 4.3548,
+          "act_norm": 0.3274,
+          "diff_norm": 0.0565,
+          "snr": 0.1727,
+          "nat_angle_deg": 9.54
+        },
+        {
+          "stream": 3,
+          "fisher": 3.5089,
+          "act_norm": 5.5506,
+          "diff_norm": 0.8089,
+          "snr": 0.1457,
+          "nat_angle_deg": 5.832
+        }
+      ]
+    },
+    {
+      "layer": 5,
+      "type": "DeltaNet",
+      "fisher_bc": 6.9226,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.5169,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.7918,
+          "act_norm": 1.7374,
+          "diff_norm": 0.4486,
+          "snr": 0.2582,
+          "nat_angle_deg": 15.696
+        },
+        {
+          "stream": 1,
+          "fisher": 6.8417,
+          "act_norm": 0.2469,
+          "diff_norm": 0.0489,
+          "snr": 0.198,
+          "nat_angle_deg": 12.105
+        },
+        {
+          "stream": 2,
+          "fisher": 9.6156,
+          "act_norm": 0.3256,
+          "diff_norm": 0.0717,
+          "snr": 0.2203,
+          "nat_angle_deg": 13.087
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7102,
+          "act_norm": 5.4635,
+          "diff_norm": 0.8188,
+          "snr": 0.1499,
+          "nat_angle_deg": 6.009
+        }
+      ]
+    },
+    {
+      "layer": 6,
+      "type": "DeltaNet",
+      "fisher_bc": 7.4544,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3893,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.9592,
+          "act_norm": 1.7625,
+          "diff_norm": 0.4654,
+          "snr": 0.264,
+          "nat_angle_deg": 16.079
+        },
+        {
+          "stream": 1,
+          "fisher": 7.3365,
+          "act_norm": 0.613,
+          "diff_norm": 0.1683,
+          "snr": 0.2746,
+          "nat_angle_deg": 17.716
+        },
+        {
+          "stream": 2,
+          "fisher": 8.6435,
+          "act_norm": 0.3789,
+          "diff_norm": 0.1014,
+          "snr": 0.2677,
+          "nat_angle_deg": 17.76
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7276,
+          "act_norm": 5.4616,
+          "diff_norm": 0.8183,
+          "snr": 0.1498,
+          "nat_angle_deg": 6.052
+        }
+      ]
+    },
+    {
+      "layer": 7,
+      "type": "QSA",
+      "fisher_bc": 7.2998,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3459,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.3432,
+          "act_norm": 1.8433,
+          "diff_norm": 0.4733,
+          "snr": 0.2568,
+          "nat_angle_deg": 15.59
+        },
+        {
+          "stream": 1,
+          "fisher": 5.5582,
+          "act_norm": 0.7277,
+          "diff_norm": 0.1878,
+          "snr": 0.2581,
+          "nat_angle_deg": 16.956
+        },
+        {
+          "stream": 2,
+          "fisher": 6.5875,
+          "act_norm": 0.4843,
+          "diff_norm": 0.1236,
+          "snr": 0.2553,
+          "nat_angle_deg": 18.535
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7292,
+          "act_norm": 5.4504,
+          "diff_norm": 0.8189,
+          "snr": 0.1502,
+          "nat_angle_deg": 6.074
+        }
+      ]
+    },
+    {
+      "layer": 8,
+      "type": "DeltaNet",
+      "fisher_bc": 7.7409,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3584,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.1091,
+          "act_norm": 1.9307,
+          "diff_norm": 0.4978,
+          "snr": 0.2579,
+          "nat_angle_deg": 15.632
+        },
+        {
+          "stream": 1,
+          "fisher": 5.1618,
+          "act_norm": 0.8845,
+          "diff_norm": 0.2615,
+          "snr": 0.2956,
+          "nat_angle_deg": 19.537
+        },
+        {
+          "stream": 2,
+          "fisher": 5.8565,
+          "act_norm": 0.6034,
+          "diff_norm": 0.1536,
+          "snr": 0.2545,
+          "nat_angle_deg": 17.821
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7579,
+          "act_norm": 5.4395,
+          "diff_norm": 0.8218,
+          "snr": 0.1511,
+          "nat_angle_deg": 6.106
+        }
+      ]
+    },
+    {
+      "layer": 9,
+      "type": "DeltaNet",
+      "fisher_bc": 8.4214,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.4112,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.2023,
+          "act_norm": 2.0225,
+          "diff_norm": 0.5299,
+          "snr": 0.262,
+          "nat_angle_deg": 15.881
+        },
+        {
+          "stream": 1,
+          "fisher": 6.9944,
+          "act_norm": 1.0733,
+          "diff_norm": 0.3575,
+          "snr": 0.3331,
+          "nat_angle_deg": 22.233
+        },
+        {
+          "stream": 2,
+          "fisher": 5.8069,
+          "act_norm": 0.6362,
+          "diff_norm": 0.1637,
+          "snr": 0.2573,
+          "nat_angle_deg": 17.812
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7565,
+          "act_norm": 5.438,
+          "diff_norm": 0.8224,
+          "snr": 0.1512,
+          "nat_angle_deg": 6.111
+        }
+      ]
+    },
+    {
+      "layer": 10,
+      "type": "DeltaNet",
+      "fisher_bc": 8.417,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3958,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0753,
+          "act_norm": 2.0467,
+          "diff_norm": 0.5351,
+          "snr": 0.2614,
+          "nat_angle_deg": 15.843
+        },
+        {
+          "stream": 1,
+          "fisher": 6.1539,
+          "act_norm": 1.5423,
+          "diff_norm": 0.4819,
+          "snr": 0.3125,
+          "nat_angle_deg": 20.491
+        },
+        {
+          "stream": 2,
+          "fisher": 5.3341,
+          "act_norm": 0.8219,
+          "diff_norm": 0.2102,
+          "snr": 0.2557,
+          "nat_angle_deg": 17.268
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7733,
+          "act_norm": 5.4342,
+          "diff_norm": 0.8243,
+          "snr": 0.1517,
+          "nat_angle_deg": 6.123
+        }
+      ]
+    },
+    {
+      "layer": 11,
+      "type": "QSA",
+      "fisher_bc": 8.5317,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3859,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0616,
+          "act_norm": 2.0687,
+          "diff_norm": 0.5384,
+          "snr": 0.2603,
+          "nat_angle_deg": 15.762
+        },
+        {
+          "stream": 1,
+          "fisher": 5.8056,
+          "act_norm": 1.6472,
+          "diff_norm": 0.5666,
+          "snr": 0.344,
+          "nat_angle_deg": 23.365
+        },
+        {
+          "stream": 2,
+          "fisher": 5.3886,
+          "act_norm": 0.8565,
+          "diff_norm": 0.2186,
+          "snr": 0.2552,
+          "nat_angle_deg": 17.06
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7729,
+          "act_norm": 5.4344,
+          "diff_norm": 0.8242,
+          "snr": 0.1517,
+          "nat_angle_deg": 6.123
+        }
+      ]
+    },
+    {
+      "layer": 12,
+      "type": "DeltaNet",
+      "fisher_bc": 9.4364,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3752,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.221,
+          "act_norm": 2.0946,
+          "diff_norm": 0.5457,
+          "snr": 0.2605,
+          "nat_angle_deg": 15.766
+        },
+        {
+          "stream": 1,
+          "fisher": 7.4805,
+          "act_norm": 2.0352,
+          "diff_norm": 0.7763,
+          "snr": 0.3815,
+          "nat_angle_deg": 25.774
+        },
+        {
+          "stream": 2,
+          "fisher": 5.502,
+          "act_norm": 0.8618,
+          "diff_norm": 0.2212,
+          "snr": 0.2566,
+          "nat_angle_deg": 17.126
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7742,
+          "act_norm": 5.4353,
+          "diff_norm": 0.8245,
+          "snr": 0.1517,
+          "nat_angle_deg": 6.122
+        }
+      ]
+    },
+    {
+      "layer": 13,
+      "type": "DeltaNet",
+      "fisher_bc": 9.5771,
+      "eq9_cons": true,
+      "eq9_own": false,
+      "mean_inter_stream_cos": 0.3817,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.2254,
+          "act_norm": 2.0998,
+          "diff_norm": 0.5503,
+          "snr": 0.2621,
+          "nat_angle_deg": 15.865
+        },
+        {
+          "stream": 1,
+          "fisher": 7.7237,
+          "act_norm": 2.4922,
+          "diff_norm": 1.0122,
+          "snr": 0.4062,
+          "nat_angle_deg": 27.45
+        },
+        {
+          "stream": 2,
+          "fisher": 5.546,
+          "act_norm": 0.8651,
+          "diff_norm": 0.2237,
+          "snr": 0.2585,
+          "nat_angle_deg": 17.255
+        },
+        {
+          "stream": 3,
+          "fisher": 3.7826,
+          "act_norm": 5.4356,
+          "diff_norm": 0.825,
+          "snr": 0.1518,
+          "nat_angle_deg": 6.123
+        }
+      ]
+    },
+    {
+      "layer": 14,
+      "type": "DeltaNet",
+      "fisher_bc": 9.0296,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3821,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.059,
+          "act_norm": 1.9302,
+          "diff_norm": 0.587,
+          "snr": 0.3041,
+          "nat_angle_deg": 18.708
+        },
+        {
+          "stream": 1,
+          "fisher": 7.3588,
+          "act_norm": 3.5843,
+          "diff_norm": 1.3836,
+          "snr": 0.386,
+          "nat_angle_deg": 25.394
+        },
+        {
+          "stream": 2,
+          "fisher": 5.7052,
+          "act_norm": 0.8274,
+          "diff_norm": 0.2393,
+          "snr": 0.2892,
+          "nat_angle_deg": 19.758
+        },
+        {
+          "stream": 3,
+          "fisher": 7.9272,
+          "act_norm": 9.3571,
+          "diff_norm": 1.1418,
+          "snr": 0.122,
+          "nat_angle_deg": 6.512
+        }
+      ]
+    },
+    {
+      "layer": 15,
+      "type": "QSA",
+      "fisher_bc": 8.6364,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3565,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0626,
+          "act_norm": 1.9342,
+          "diff_norm": 0.5875,
+          "snr": 0.3037,
+          "nat_angle_deg": 18.684
+        },
+        {
+          "stream": 1,
+          "fisher": 6.7974,
+          "act_norm": 3.732,
+          "diff_norm": 1.371,
+          "snr": 0.3674,
+          "nat_angle_deg": 24.589
+        },
+        {
+          "stream": 2,
+          "fisher": 5.3223,
+          "act_norm": 1.1933,
+          "diff_norm": 0.3048,
+          "snr": 0.2554,
+          "nat_angle_deg": 17.573
+        },
+        {
+          "stream": 3,
+          "fisher": 7.9192,
+          "act_norm": 9.3513,
+          "diff_norm": 1.1419,
+          "snr": 0.1221,
+          "nat_angle_deg": 6.518
+        }
+      ]
+    },
+    {
+      "layer": 16,
+      "type": "DeltaNet",
+      "fisher_bc": 8.8299,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3851,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0468,
+          "act_norm": 1.9404,
+          "diff_norm": 0.5888,
+          "snr": 0.3034,
+          "nat_angle_deg": 18.658
+        },
+        {
+          "stream": 1,
+          "fisher": 7.4629,
+          "act_norm": 4.4403,
+          "diff_norm": 1.7344,
+          "snr": 0.3906,
+          "nat_angle_deg": 26.387
+        },
+        {
+          "stream": 2,
+          "fisher": 5.4003,
+          "act_norm": 1.4879,
+          "diff_norm": 0.4001,
+          "snr": 0.2689,
+          "nat_angle_deg": 18.11
+        },
+        {
+          "stream": 3,
+          "fisher": 7.922,
+          "act_norm": 9.3491,
+          "diff_norm": 1.1418,
+          "snr": 0.1221,
+          "nat_angle_deg": 6.522
+        }
+      ]
+    },
+    {
+      "layer": 17,
+      "type": "DeltaNet",
+      "fisher_bc": 8.6252,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3752,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0191,
+          "act_norm": 1.9419,
+          "diff_norm": 0.5894,
+          "snr": 0.3035,
+          "nat_angle_deg": 18.661
+        },
+        {
+          "stream": 1,
+          "fisher": 7.7313,
+          "act_norm": 5.4941,
+          "diff_norm": 2.3046,
+          "snr": 0.4195,
+          "nat_angle_deg": 28.184
+        },
+        {
+          "stream": 2,
+          "fisher": 5.2224,
+          "act_norm": 1.5188,
+          "diff_norm": 0.4232,
+          "snr": 0.2787,
+          "nat_angle_deg": 18.676
+        },
+        {
+          "stream": 3,
+          "fisher": 7.9229,
+          "act_norm": 9.349,
+          "diff_norm": 1.1418,
+          "snr": 0.1221,
+          "nat_angle_deg": 6.523
+        }
+      ]
+    },
+    {
+      "layer": 18,
+      "type": "DeltaNet",
+      "fisher_bc": 9.2142,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3546,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4055,
+          "act_norm": 3.2918,
+          "diff_norm": 0.861,
+          "snr": 0.2616,
+          "nat_angle_deg": 15.148
+        },
+        {
+          "stream": 1,
+          "fisher": 7.8904,
+          "act_norm": 8.6192,
+          "diff_norm": 3.2519,
+          "snr": 0.3773,
+          "nat_angle_deg": 24.023
+        },
+        {
+          "stream": 2,
+          "fisher": 5.2786,
+          "act_norm": 1.5197,
+          "diff_norm": 0.4258,
+          "snr": 0.2802,
+          "nat_angle_deg": 18.815
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3605,
+          "act_norm": 9.0017,
+          "diff_norm": 1.1717,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.202
+        }
+      ]
+    },
+    {
+      "layer": 19,
+      "type": "QSA",
+      "fisher_bc": 8.8359,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.2948,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4014,
+          "act_norm": 3.2922,
+          "diff_norm": 0.8612,
+          "snr": 0.2616,
+          "nat_angle_deg": 15.147
+        },
+        {
+          "stream": 1,
+          "fisher": 7.8861,
+          "act_norm": 8.6234,
+          "diff_norm": 3.252,
+          "snr": 0.3771,
+          "nat_angle_deg": 24.014
+        },
+        {
+          "stream": 2,
+          "fisher": 4.7076,
+          "act_norm": 2.5406,
+          "diff_norm": 0.6704,
+          "snr": 0.2639,
+          "nat_angle_deg": 23.305
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3615,
+          "act_norm": 9.0017,
+          "diff_norm": 1.1717,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.202
+        }
+      ]
+    },
+    {
+      "layer": 20,
+      "type": "DeltaNet",
+      "fisher_bc": 8.3897,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.2951,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4,
+          "act_norm": 3.2927,
+          "diff_norm": 0.8613,
+          "snr": 0.2616,
+          "nat_angle_deg": 15.147
+        },
+        {
+          "stream": 1,
+          "fisher": 7.8672,
+          "act_norm": 8.6664,
+          "diff_norm": 3.2711,
+          "snr": 0.3774,
+          "nat_angle_deg": 24.073
+        },
+        {
+          "stream": 2,
+          "fisher": 4.7673,
+          "act_norm": 4.0665,
+          "diff_norm": 1.1673,
+          "snr": 0.2871,
+          "nat_angle_deg": 22.524
+        },
+        {
+          "stream": 3,
+          "fisher": 8.365,
+          "act_norm": 8.9998,
+          "diff_norm": 1.1719,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.205
+        }
+      ]
+    },
+    {
+      "layer": 21,
+      "type": "DeltaNet",
+      "fisher_bc": 7.908,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3162,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.2868,
+          "act_norm": 3.3329,
+          "diff_norm": 0.8742,
+          "snr": 0.2623,
+          "nat_angle_deg": 15.146
+        },
+        {
+          "stream": 1,
+          "fisher": 7.5945,
+          "act_norm": 9.4111,
+          "diff_norm": 3.7138,
+          "snr": 0.3946,
+          "nat_angle_deg": 25.809
+        },
+        {
+          "stream": 2,
+          "fisher": 4.7758,
+          "act_norm": 4.6103,
+          "diff_norm": 1.3409,
+          "snr": 0.2908,
+          "nat_angle_deg": 21.593
+        },
+        {
+          "stream": 3,
+          "fisher": 8.372,
+          "act_norm": 8.9981,
+          "diff_norm": 1.1718,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.208
+        }
+      ]
+    },
+    {
+      "layer": 22,
+      "type": "DeltaNet",
+      "fisher_bc": 9.5698,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3401,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4476,
+          "act_norm": 3.3932,
+          "diff_norm": 0.9087,
+          "snr": 0.2678,
+          "nat_angle_deg": 15.475
+        },
+        {
+          "stream": 1,
+          "fisher": 9.7462,
+          "act_norm": 14.0856,
+          "diff_norm": 6.332,
+          "snr": 0.4495,
+          "nat_angle_deg": 29.665
+        },
+        {
+          "stream": 2,
+          "fisher": 4.8325,
+          "act_norm": 4.6139,
+          "diff_norm": 1.3512,
+          "snr": 0.2928,
+          "nat_angle_deg": 21.759
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3719,
+          "act_norm": 8.998,
+          "diff_norm": 1.1719,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.208
+        }
+      ]
+    },
+    {
+      "layer": 23,
+      "type": "QSA",
+      "fisher_bc": 8.6223,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3698,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4794,
+          "act_norm": 3.5003,
+          "diff_norm": 0.941,
+          "snr": 0.2688,
+          "nat_angle_deg": 15.52
+        },
+        {
+          "stream": 1,
+          "fisher": 8.7409,
+          "act_norm": 17.4605,
+          "diff_norm": 7.7846,
+          "snr": 0.4458,
+          "nat_angle_deg": 29.575
+        },
+        {
+          "stream": 2,
+          "fisher": 5.0793,
+          "act_norm": 4.8116,
+          "diff_norm": 1.4713,
+          "snr": 0.3058,
+          "nat_angle_deg": 22.349
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3693,
+          "act_norm": 8.9976,
+          "diff_norm": 1.1719,
+          "snr": 0.1302,
+          "nat_angle_deg": 7.209
+        }
+      ]
+    },
+    {
+      "layer": 24,
+      "type": "DeltaNet",
+      "fisher_bc": 7.9091,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3402,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.4755,
+          "act_norm": 3.5079,
+          "diff_norm": 0.9422,
+          "snr": 0.2686,
+          "nat_angle_deg": 15.526
+        },
+        {
+          "stream": 1,
+          "fisher": 8.7407,
+          "act_norm": 17.5299,
+          "diff_norm": 7.8127,
+          "snr": 0.4457,
+          "nat_angle_deg": 29.582
+        },
+        {
+          "stream": 2,
+          "fisher": 5.5432,
+          "act_norm": 10.3117,
+          "diff_norm": 3.5938,
+          "snr": 0.3485,
+          "nat_angle_deg": 25.614
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3689,
+          "act_norm": 8.9977,
+          "diff_norm": 1.172,
+          "snr": 0.1303,
+          "nat_angle_deg": 7.209
+        }
+      ]
+    },
+    {
+      "layer": 25,
+      "type": "DeltaNet",
+      "fisher_bc": 8.3028,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.2939,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.8052,
+          "act_norm": 3.5708,
+          "diff_norm": 0.978,
+          "snr": 0.2739,
+          "nat_angle_deg": 15.968
+        },
+        {
+          "stream": 1,
+          "fisher": 8.7148,
+          "act_norm": 31.052,
+          "diff_norm": 12.1462,
+          "snr": 0.3912,
+          "nat_angle_deg": 24.576
+        },
+        {
+          "stream": 2,
+          "fisher": 5.7113,
+          "act_norm": 11.3821,
+          "diff_norm": 3.9074,
+          "snr": 0.3433,
+          "nat_angle_deg": 25.667
+        },
+        {
+          "stream": 3,
+          "fisher": 8.3716,
+          "act_norm": 8.9977,
+          "diff_norm": 1.1722,
+          "snr": 0.1303,
+          "nat_angle_deg": 7.211
+        }
+      ]
+    },
+    {
+      "layer": 26,
+      "type": "DeltaNet",
+      "fisher_bc": 12.7266,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.4012,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 12.6143,
+          "act_norm": 4.3919,
+          "diff_norm": 1.4471,
+          "snr": 0.3295,
+          "nat_angle_deg": 20.495
+        },
+        {
+          "stream": 1,
+          "fisher": 13.6449,
+          "act_norm": 42.4173,
+          "diff_norm": 18.2957,
+          "snr": 0.4313,
+          "nat_angle_deg": 27.384
+        },
+        {
+          "stream": 2,
+          "fisher": 5.8752,
+          "act_norm": 11.4367,
+          "diff_norm": 3.9724,
+          "snr": 0.3473,
+          "nat_angle_deg": 25.909
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5988,
+          "act_norm": 9.0178,
+          "diff_norm": 1.2005,
+          "snr": 0.1331,
+          "nat_angle_deg": 7.352
+        }
+      ]
+    },
+    {
+      "layer": 27,
+      "type": "QSA",
+      "fisher_bc": 12.4356,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3788,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.0088,
+          "act_norm": 6.5065,
+          "diff_norm": 1.5388,
+          "snr": 0.2365,
+          "nat_angle_deg": 13.867
+        },
+        {
+          "stream": 1,
+          "fisher": 13.6033,
+          "act_norm": 42.6924,
+          "diff_norm": 18.2689,
+          "snr": 0.4279,
+          "nat_angle_deg": 27.136
+        },
+        {
+          "stream": 2,
+          "fisher": 6.0561,
+          "act_norm": 13.3865,
+          "diff_norm": 4.4817,
+          "snr": 0.3348,
+          "nat_angle_deg": 25.178
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5959,
+          "act_norm": 9.006,
+          "diff_norm": 1.1985,
+          "snr": 0.1331,
+          "nat_angle_deg": 7.358
+        }
+      ]
+    },
+    {
+      "layer": 28,
+      "type": "DeltaNet",
+      "fisher_bc": 12.858,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.431,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.8141,
+          "act_norm": 7.1987,
+          "diff_norm": 1.7665,
+          "snr": 0.2454,
+          "nat_angle_deg": 14.82
+        },
+        {
+          "stream": 1,
+          "fisher": 13.8093,
+          "act_norm": 44.9602,
+          "diff_norm": 19.4841,
+          "snr": 0.4334,
+          "nat_angle_deg": 27.621
+        },
+        {
+          "stream": 2,
+          "fisher": 7.9387,
+          "act_norm": 16.6941,
+          "diff_norm": 5.7499,
+          "snr": 0.3444,
+          "nat_angle_deg": 24.21
+        },
+        {
+          "stream": 3,
+          "fisher": 8.6173,
+          "act_norm": 9.0115,
+          "diff_norm": 1.2044,
+          "snr": 0.1337,
+          "nat_angle_deg": 7.391
+        }
+      ]
+    },
+    {
+      "layer": 29,
+      "type": "DeltaNet",
+      "fisher_bc": 14.283,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3962,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.5919,
+          "act_norm": 8.9348,
+          "diff_norm": 2.1561,
+          "snr": 0.2413,
+          "nat_angle_deg": 14.88
+        },
+        {
+          "stream": 1,
+          "fisher": 15.2422,
+          "act_norm": 63.7927,
+          "diff_norm": 25.4824,
+          "snr": 0.3995,
+          "nat_angle_deg": 25.019
+        },
+        {
+          "stream": 2,
+          "fisher": 8.1317,
+          "act_norm": 16.8253,
+          "diff_norm": 5.8025,
+          "snr": 0.3449,
+          "nat_angle_deg": 24.15
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5637,
+          "act_norm": 8.9912,
+          "diff_norm": 1.2063,
+          "snr": 0.1342,
+          "nat_angle_deg": 7.42
+        }
+      ]
+    },
+    {
+      "layer": 30,
+      "type": "DeltaNet",
+      "fisher_bc": 14.3925,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3937,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 9.5483,
+          "act_norm": 12.2093,
+          "diff_norm": 3.3611,
+          "snr": 0.2753,
+          "nat_angle_deg": 17.249
+        },
+        {
+          "stream": 1,
+          "fisher": 15.2662,
+          "act_norm": 64.0601,
+          "diff_norm": 25.6321,
+          "snr": 0.4001,
+          "nat_angle_deg": 25.063
+        },
+        {
+          "stream": 2,
+          "fisher": 8.4526,
+          "act_norm": 17.077,
+          "diff_norm": 5.9566,
+          "snr": 0.3488,
+          "nat_angle_deg": 24.443
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5399,
+          "act_norm": 8.983,
+          "diff_norm": 1.2079,
+          "snr": 0.1345,
+          "nat_angle_deg": 7.443
+        }
+      ]
+    },
+    {
+      "layer": 31,
+      "type": "QSA",
+      "fisher_bc": 14.009,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3925,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 10.3525,
+          "act_norm": 12.6107,
+          "diff_norm": 3.4796,
+          "snr": 0.2759,
+          "nat_angle_deg": 17.502
+        },
+        {
+          "stream": 1,
+          "fisher": 15.2304,
+          "act_norm": 64.1377,
+          "diff_norm": 25.6524,
+          "snr": 0.4,
+          "nat_angle_deg": 25.056
+        },
+        {
+          "stream": 2,
+          "fisher": 7.8904,
+          "act_norm": 19.8177,
+          "diff_norm": 6.8216,
+          "snr": 0.3442,
+          "nat_angle_deg": 25.654
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5406,
+          "act_norm": 8.9889,
+          "diff_norm": 1.2093,
+          "snr": 0.1345,
+          "nat_angle_deg": 7.445
+        }
+      ]
+    },
+    {
+      "layer": 32,
+      "type": "DeltaNet",
+      "fisher_bc": 13.914,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3955,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 8.9686,
+          "act_norm": 14.1257,
+          "diff_norm": 3.8497,
+          "snr": 0.2725,
+          "nat_angle_deg": 17.584
+        },
+        {
+          "stream": 1,
+          "fisher": 15.3076,
+          "act_norm": 64.7991,
+          "diff_norm": 25.7361,
+          "snr": 0.3972,
+          "nat_angle_deg": 24.867
+        },
+        {
+          "stream": 2,
+          "fisher": 8.0196,
+          "act_norm": 21.7958,
+          "diff_norm": 7.265,
+          "snr": 0.3333,
+          "nat_angle_deg": 24.336
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5694,
+          "act_norm": 9.1412,
+          "diff_norm": 1.2101,
+          "snr": 0.1324,
+          "nat_angle_deg": 7.386
+        }
+      ]
+    },
+    {
+      "layer": 33,
+      "type": "DeltaNet",
+      "fisher_bc": 6.2616,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3772,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 8.3169,
+          "act_norm": 14.8286,
+          "diff_norm": 4.0056,
+          "snr": 0.2701,
+          "nat_angle_deg": 17.69
+        },
+        {
+          "stream": 1,
+          "fisher": 4.8207,
+          "act_norm": 106.5386,
+          "diff_norm": 36.403,
+          "snr": 0.3417,
+          "nat_angle_deg": 21.717
+        },
+        {
+          "stream": 2,
+          "fisher": 8.1351,
+          "act_norm": 23.4267,
+          "diff_norm": 7.462,
+          "snr": 0.3185,
+          "nat_angle_deg": 22.863
+        },
+        {
+          "stream": 3,
+          "fisher": 8.5714,
+          "act_norm": 9.1323,
+          "diff_norm": 1.2139,
+          "snr": 0.1329,
+          "nat_angle_deg": 7.427
+        }
+      ]
+    },
+    {
+      "layer": 34,
+      "type": "DeltaNet",
+      "fisher_bc": 6.5674,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.3988,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 6.932,
+          "act_norm": 16.7466,
+          "diff_norm": 4.8862,
+          "snr": 0.2918,
+          "nat_angle_deg": 19.701
+        },
+        {
+          "stream": 1,
+          "fisher": 4.8731,
+          "act_norm": 107.5816,
+          "diff_norm": 36.7003,
+          "snr": 0.3411,
+          "nat_angle_deg": 21.704
+        },
+        {
+          "stream": 2,
+          "fisher": 9.2705,
+          "act_norm": 25.582,
+          "diff_norm": 8.035,
+          "snr": 0.3141,
+          "nat_angle_deg": 22.501
+        },
+        {
+          "stream": 3,
+          "fisher": 9.0559,
+          "act_norm": 9.3803,
+          "diff_norm": 1.2439,
+          "snr": 0.1326,
+          "nat_angle_deg": 7.41
+        }
+      ]
+    },
+    {
+      "layer": 35,
+      "type": "QSA",
+      "fisher_bc": 6.2391,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.4051,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 5.153,
+          "act_norm": 18.33,
+          "diff_norm": 5.1938,
+          "snr": 0.2834,
+          "nat_angle_deg": 19.168
+        },
+        {
+          "stream": 1,
+          "fisher": 4.8561,
+          "act_norm": 107.8899,
+          "diff_norm": 36.7031,
+          "snr": 0.3402,
+          "nat_angle_deg": 21.633
+        },
+        {
+          "stream": 2,
+          "fisher": 9.5584,
+          "act_norm": 27.6126,
+          "diff_norm": 8.1253,
+          "snr": 0.2943,
+          "nat_angle_deg": 20.752
+        },
+        {
+          "stream": 3,
+          "fisher": 9.0622,
+          "act_norm": 9.9077,
+          "diff_norm": 1.28,
+          "snr": 0.1292,
+          "nat_angle_deg": 7.271
+        }
+      ]
+    },
+    {
+      "layer": 36,
+      "type": "DeltaNet",
+      "fisher_bc": 5.7764,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.4304,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 5.2533,
+          "act_norm": 22.2542,
+          "diff_norm": 6.3094,
+          "snr": 0.2835,
+          "nat_angle_deg": 19.588
+        },
+        {
+          "stream": 1,
+          "fisher": 4.8336,
+          "act_norm": 108.8294,
+          "diff_norm": 36.945,
+          "snr": 0.3395,
+          "nat_angle_deg": 21.576
+        },
+        {
+          "stream": 2,
+          "fisher": 3.7057,
+          "act_norm": 67.2034,
+          "diff_norm": 18.3449,
+          "snr": 0.273,
+          "nat_angle_deg": 20.173
+        },
+        {
+          "stream": 3,
+          "fisher": 8.0036,
+          "act_norm": 9.7063,
+          "diff_norm": 1.3156,
+          "snr": 0.1355,
+          "nat_angle_deg": 7.722
+        }
+      ]
+    },
+    {
+      "layer": 37,
+      "type": "DeltaNet",
+      "fisher_bc": 5.7098,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.4823,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 5.3359,
+          "act_norm": 24.4091,
+          "diff_norm": 7.2341,
+          "snr": 0.2964,
+          "nat_angle_deg": 20.66
+        },
+        {
+          "stream": 1,
+          "fisher": 4.8663,
+          "act_norm": 112.777,
+          "diff_norm": 37.8669,
+          "snr": 0.3358,
+          "nat_angle_deg": 21.275
+        },
+        {
+          "stream": 2,
+          "fisher": 3.8911,
+          "act_norm": 69.6043,
+          "diff_norm": 18.8885,
+          "snr": 0.2714,
+          "nat_angle_deg": 19.925
+        },
+        {
+          "stream": 3,
+          "fisher": 3.6874,
+          "act_norm": 14.8261,
+          "diff_norm": 2.5061,
+          "snr": 0.169,
+          "nat_angle_deg": 9.975
+        }
+      ]
+    },
+    {
+      "layer": 38,
+      "type": "DeltaNet",
+      "fisher_bc": 5.621,
+      "eq9_cons": true,
+      "eq9_own": true,
+      "mean_inter_stream_cos": 0.5316,
+      "streams": [
+        {
+          "stream": 0,
+          "fisher": 4.6036,
+          "act_norm": 21.5438,
+          "diff_norm": 7.7612,
+          "snr": 0.3603,
+          "nat_angle_deg": 28.045
+        },
+        {
+          "stream": 1,
+          "fisher": 5.0725,
+          "act_norm": 116.9149,
+          "diff_norm": 38.9828,
+          "snr": 0.3334,
+          "nat_angle_deg": 21.143
+        },
+        {
+          "stream": 2,
+          "fisher": 3.3411,
+          "act_norm": 67.8447,
+          "diff_norm": 19.6853,
+          "snr": 0.2902,
+          "nat_angle_deg": 21.996
+        },
+        {
+          "stream": 3,
+          "fisher": 4.567,
+          "act_norm": 15.783,
+          "diff_norm": 3.8908,
+          "snr": 0.2465,
+          "nat_angle_deg": 15.493
+        }
+      ]
+    }
+  ]
+}

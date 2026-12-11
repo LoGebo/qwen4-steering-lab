@@ -1,0 +1,36 @@
+# Raw activation tensor dumps (73–122 MB each; regenerate via patches/qwen4_extract.cpp)
+results/e1_raw/
+results/ultron_v2/raw/
+results/e6_sycophancy/e6_raw/
+*.activations.bin
+activations.bin
+*.gguf
+*.bin
+
+# Binary control vectors & GGUF artifacts (hosted in companion Hugging Face release bundle)
+results/e1/vectors/*.bin
+results/e1/vectors/*.gguf
+results/ultron_v2/vectors/*.bin
+results/ultron_v2/vectors/*.gguf
+results/e6_sycophancy/vectors/*.bin
+results/e6_sycophancy/vectors/*.gguf
+
+# Hugging Face staging directory (packaged separately for HF Hub upload)
+hf_release/
+
+# Local caches & OS artifacts
+results/*.cache.json
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+.venv/
+venv/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc

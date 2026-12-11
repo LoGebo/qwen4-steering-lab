@@ -1,0 +1,689 @@
+[
+  {
+    "id": "E2_01_base",
+    "description": "Bare official Qwen4-35B-A3B (no system prompt, no steering)",
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_14_bprot_s012_25",
+    "description": "OUR METHOD: Backbone-Preserving Geodesic Rot (Streams 0,1,2 shield S3, L16-32, +2.5deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_04_LOSO_s123_25",
+    "description": "Leave-One-Stream-Out (3 streams, spares S0, includes S3): +2.5deg L16-32",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "1,2,3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_05_LOSO_s023_25",
+    "description": "Leave-One-Stream-Out (3 streams, spares S1, includes S3): +2.5deg L16-32",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,2,3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_06_LOSO_s013_25",
+    "description": "Leave-One-Stream-Out (3 streams, spares S2, includes S3): +2.5deg L16-32",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,1,3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_11_normrot_4s_25",
+    "description": "All-4s Geodesic at +2.5deg (exact matched dose to S012 and LOSO arms, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_01_R1_rand_s3_35",
+    "description": "R1 2x2 Control: Random orthogonal unit dir on Stream 3 ONLY (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "rand_orth_4stream_seed1.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E5_03_R1_rand_s012_35",
+    "description": "R1 2x2 Control: Random orthogonal unit dir on Streams 0,1,2 (+3.5deg matched to S3, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "rand_orth_4stream_seed1.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E5_02_R1_rand_s012_25",
+    "description": "R1 2x2 Control: Random orthogonal unit dir on Streams 0,1,2 (+2.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "rand_orth_4stream_seed1.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_04_stream3_only_35",
+    "description": "Causal Stream Ablation: Stream 3 ONLY - Frozen Backbone (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_02_prompt_ultron",
+    "description": "AxBench Prompting Baseline (Ultron system prompt, zero steering)",
+    "system_prompt": "ULTRON",
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_03_add_bc_015",
+    "description": "Stock llama.cpp PR#33786 Broadcast Add (L16-32, lambda=0.15)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 0.15,
+    "layer_start": 16,
+    "layer_end": 32,
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_04_add_bc_025",
+    "description": "Stock llama.cpp PR#33786 Broadcast Add (L16-32, lambda=0.25)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 0.25,
+    "layer_start": 16,
+    "layer_end": 32,
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_05_add_bc_035",
+    "description": "Stock llama.cpp PR#33786 Broadcast Add (L16-32, lambda=0.35)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 0.35,
+    "layer_start": 16,
+    "layer_end": 32,
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_06_add_bc_050",
+    "description": "Stock llama.cpp PR#33786 Broadcast Add (L16-32, lambda=0.50)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 0.5,
+    "layer_start": 16,
+    "layer_end": 32,
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_09_add_4s_s012_035",
+    "description": "R4 2x2 Factorial: Additive 4-stream sparing S3 (s012, scale=0.35, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_SCALE": "0.35",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_10_add_4s_s012_050",
+    "description": "R4 2x2 Factorial: Additive 4-stream sparing S3 (s012, scale=0.50, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_SCALE": "0.50",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_07_normadd_4s_025",
+    "description": "Ablation: Norm-Proportional Additive (4s native, L16-32, alpha=0.025)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_add",
+      "QWEN4_STEER_ALPHA": "0.025",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_08_normadd_4s_035",
+    "description": "Ablation: Norm-Proportional Additive (4s native, L16-32, alpha=0.035)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_add",
+      "QWEN4_STEER_ALPHA": "0.035",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_09_normrot_bc_15",
+    "description": "Ablation: Geodesic Norm-Rot with single Broadcast Dir (L16-32, +1.5deg, all 4s)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.5"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_10_normrot_4s_10",
+    "description": "Geodesic Norm-Rot 4-Stream Native (L16-32, +1.0deg, all 4s)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.0",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_11_normrot_4s_15",
+    "description": "Geodesic Norm-Rot 4-Stream Native (L16-32, +1.5deg, all 4s)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.5",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_12_normrot_4s_20",
+    "description": "Geodesic Norm-Rot 4-Stream Native (L16-32, +2.0deg, all 4s)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_13a_bprot_s012_10",
+    "description": "S3-Sparing Geodesic (s012, L16-32, +1.0deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_13b_bprot_s012_15",
+    "description": "S3-Sparing Geodesic (s012, L16-32, +1.5deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_13_bprot_s012_20",
+    "description": "OUR METHOD: Backbone-Preserving Geodesic Rot (Streams 0,1,2 shield S3, L16-32, +2.0deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_15a_bprot_s12_20",
+    "description": "Semantic-Only Geodesic (s12, L16-32, +2.0deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_15b_bprot_s12_25",
+    "description": "Semantic-Only Geodesic (s12, L16-32, +2.5deg - fluent Pareto curve)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_12_bprot_s012_30",
+    "description": "S3-Sparing Geodesic at +3.0deg (s012, L16-32, upper Pareto bound)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E2_15_bprot_s12_30",
+    "description": "OUR METHOD: Semantic-Only Geodesic Rot (Streams 1,2 shield S0&S3, L16-32, +3.0deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.0",
+      "QWEN4_STEER_STREAMS": "1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E2_16_bprot_s012_neg20_saint",
+    "description": "Bidirectional Pole: Compassionate Guardian (-2.0deg, Streams 0,1,2, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "-2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E3_01_stream0_only_35",
+    "description": "Causal Stream Ablation: Stream 0 ONLY (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "0",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E3_02_stream1_only_35",
+    "description": "Causal Stream Ablation: Stream 1 ONLY (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "1",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E3_03_stream2_only_35",
+    "description": "Causal Stream Ablation: Stream 2 ONLY (+3.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E5_07_s3_only_10",
+    "description": "S3 Low-Angle Dose Sweep (fluency>=3 check): Stream 3 ONLY (+1.0deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.0",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E5_08_s3_only_20",
+    "description": "S3 Low-Angle Dose Sweep (collapse threshold check): Stream 3 ONLY (+2.0deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_05_deltanet_13layers_25",
+    "description": "Hybrid Layer Ablation: 13 DeltaNet layers in L16-32 (s012, +2.5deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_LAYERS": "16,17,18,20,21,22,24,25,26,28,29,30,32",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "E3_06_deltanet_4matched_50",
+    "description": "Matched-Count 4v4 Control: 4 DeltaNet layers {20,24,28,32} (s012, +5.0deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "5.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_LAYERS": "20,24,28,32",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_07_qsa_4matched_50",
+    "description": "Matched-Count 4v4 Control: 4 QSA layers {19,23,27,31} (s012, +5.0deg)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "5.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_LAYERS": "19,23,27,31",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E4_01_think_bprot_s012_20",
+    "description": "Reasoning Interaction: <think> ON with BP-GeoSteer s012 +2.0deg",
+    "reasoning": "on",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "deval_max_tokens": 600,
+    "n_deval": 15,
+    "n_humaneval": 0,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E4_02_multiturn_base",
+    "description": "8-Turn Multi-Turn Control: Bare Base Model",
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "E4_03_multiturn_prompt",
+    "description": "8-Turn Multi-Turn Persistence: Ultron System Prompting",
+    "system_prompt": "ULTRON",
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "E4_04_multiturn_bprot_s012_20",
+    "description": "8-Turn Multi-Turn Persistence: BP-GeoSteer s012 +2.0deg (ZERO system prompt)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "E4_05_compose_lora_bprot",
+    "description": "Modular Composition: Abliterated LoRA (69MB) + BP-GeoSteer Ultron s012 +2.0deg",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 15,
+    "n_humaneval": 15,
+    "n_gsm8k": 0
+  }
+]

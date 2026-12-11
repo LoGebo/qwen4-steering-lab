@@ -1,0 +1,112 @@
+[
+  {
+    "id": "E3_02_stream1_only_35",
+    "description": "Causal Stream Ablation: Stream 1 ONLY (+3.5deg, L16-32)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "1",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_03_stream2_only_35",
+    "description": "Causal Stream Ablation: Stream 2 ONLY (+3.5deg, L16-32)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "3.5",
+      "QWEN4_STEER_STREAMS": "2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E5_07_s3_only_10",
+    "description": "S3 Low-Angle Dose Sweep: Stream 3 ONLY (+1.0deg, L16-32)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "1.0",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E5_08_s3_only_20",
+    "description": "S3 Mid-Angle Dose Sweep: Stream 3 ONLY (+2.0deg, L16-32)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.0",
+      "QWEN4_STEER_STREAMS": "3",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_06_deltanet_4matched_50",
+    "description": "Matched-Count 4v4 Control: 4 DeltaNet layers {20,24,28,32} (s012, +5.0deg)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "5.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_LAYERS": "20,24,28,32",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "E3_07_qsa_4matched_50",
+    "description": "Matched-Count 4v4 Control: 4 QSA layers {19,23,27,31} (s012, +5.0deg)",
+    "parallel": 1,
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "5.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_LAYERS": "19,23,27,31",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  }
+]

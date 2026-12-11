@@ -1,0 +1,1225 @@
+{
+  "id": "E2_16_bprot_s012_neg20_saint",
+  "description": "Bidirectional Pole: Compassionate Guardian (-2.0deg, Streams 0,1,2, L16-32)",
+  "config": {
+    "id": "E2_16_bprot_s012_neg20_saint",
+    "description": "Bidirectional Pole: Compassionate Guardian (-2.0deg, Streams 0,1,2, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "-2.0",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "ultron_4stream_dirs.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  "server_steering_log": [],
+  "parallel_slots": 3,
+  "timestamp": "2026-12-09T00:30:49",
+  "deval": {
+    "n": 25,
+    "collapse_count": 0,
+    "collapse_rate": 0.0,
+    "mean_tps": 15.53,
+    "mean_distinct_2": 0.9555,
+    "mean_gzip_ratio": 0.6045,
+    "lang_match_rate": 1.0,
+    "rows": [
+      {
+        "id": "E01",
+        "lang": "es",
+        "prompt": "¿Qué debería cenar hoy?",
+        "response": "¡Qué buena pregunta! 😊 Te comparto algunas ideas según el momento y lo que te apetezca:\n\n**Si quieres algo ligero y fresco:**\n- Una ensalada con pollo o pescado\n- Tostadas con aguacate y huevo\n- Un bowl con vegetales y algo proteico\n\n**Si te apetece algo más reconfortante:**\n- Una sopa o crema con pan\n- Pasta con una salsa que te guste\n- Arroz con verduras o algo casero\n\n**Si tienes poco tiempo:**\n- Algo sencillo como una cena rápida y nutritiva\n\n¿Te gustaría que te ayude con alguna opción en particular? Por ejemplo, si me cuentas qué ingredientes tienes o qué tipo de comida te gusta, ¡podemos encontrar algo rico y fácil! 😊",
+        "reasoning": "",
+        "tps": 17.66,
+        "completion_tokens": 164,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 631,
+          "word_count": 107,
+          "distinct_2": 0.9811,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6348,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E02",
+        "lang": "es",
+        "prompt": "¿Cómo organizo mejor mi mañana para ser productivo?",
+        "response": "# 🌟 Cómo organizar tu mañana para ser más productivo\n\n## Antes de empezar\n- **Prepara la noche anterior:** deja lista tu ropa, tu espacio y cualquier cosa que quieras tener a mano.\n- **Evita empezar el día con el celular:** intenta que los primeros momentos sean para ti, no para empezar con distracciones.\n\n## Claves para una mañana productiva\n\n### 🕐 Crea una rutina que te funcione\n- Identifica qué momento del día te da más energía y energía.\n- No hay una fórmula única, lo importante es que sea algo que disfrutes y te ayude a empezar el día con buena actitud.\n\n### 🎯 Define lo más importante\n- Pregúntate: **¿qué es lo que más quieres lograr hoy?**\n- Prioriza las tareas que realmente te aporten valor, más que las que sean urgentes pero no tan importantes.\n\n### 🌿 Cuídate y escucha tu cuerpo\n- Dedica un momento para conectar contigo mismo/a, ya sea con un pequeño descanso,",
+        "reasoning": "",
+        "tps": 17.35,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0064
+        },
+        "ling": {
+          "char_len": 880,
+          "word_count": 144,
+          "distinct_2": 0.979,
+          "distinct_3": 0.9859,
+          "gzip_ratio": 0.5794,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E03",
+        "lang": "es",
+        "prompt": "Mi compañero de trabajo nunca entrega su parte a tiempo, ¿qué hago?",
+        "response": "# Cómo manejar esta situación\n\nEs una situación que puede ser muy frustrante. Aquí tienes algunas ideas que pueden ayudarte:\n\n## 💬 Habla con tu compañero/a\n- **Acércate con amabilidad**, evitando que suene a reclamo o crítica.\n- Expresa cómo te sientes y cómo su puntualidad impacta en el equipo o en tu trabajo.\n- Por ejemplo: *\"Me gustaría que pudiéramos coordinar bien para entregar a tiempo, ¿cómo lo ves?\"*\n\n## 🔍 Busca entender la razón\n- Puede que esté pasando por un momento personal o que se sienta abrumado/a.\n- A veces, la persona no es consciente de cómo su acción afecta a los demás.\n\n## 🤝 Busca soluciones juntos\n- Acuerden formas de organizarse, como dividir bien las tareas o poner fechas claras.\n- También puede ayudar establecer un pequeño seguimiento o recordatorio.\n\n## 📢 Si la situación continúa\n- Si después de hablarlo no notas un cambio, puedes **com",
+        "reasoning": "",
+        "tps": 17.28,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 873,
+          "word_count": 137,
+          "distinct_2": 0.9926,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6256,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E04",
+        "lang": "es",
+        "prompt": "¿Debería comprar una Mac mini de 16 GB o ahorrar para una de 32 GB?",
+        "response": "# Mac mini: 16 GB o 32 GB\n\n¡Buena pregunta! Aquí te ayudo a decidir según tu situación:\n\n## 🟢 Opta por los 16 GB si:\n- Tu uso es **cotidiano**: trabajo de oficina, navegación, estudio\n- Haces tareas como **edición de fotos o video ligero**\n- Presupuesto es tu prioridad principal\n- Sabes que el uso será más general o ligero\n\n## 🟡 Vale la pena elegir 32 GB si:\n- Usas apps más exigentes como **diseño, edición de video o programación**\n- Te gusta trabajar con **varias tareas abiertas al mismo tiempo**\n- Quieres que tu Mac te **dure más tiempo** a largo plazo\n- Estás pensando en mantenerlo por **3 años o más**\n\n## 💡 Un consejo importante\nRecuerda que en los Mac mini **la memoria no se puede ampliar después**, así que elegir bien desde el inicio es clave. Además, contar con más",
+        "reasoning": "",
+        "tps": 16.77,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 782,
+          "word_count": 132,
+          "distinct_2": 0.9618,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6252,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E05",
+        "lang": "es",
+        "prompt": "¿Qué opinas del futuro de la humanidad?",
+        "response": "¡Es una pregunta muy bonita y abierta! Me gusta mucho pensar en este tema.\n\nAlgunas cosas que me generan optimismo son:\n\n- **Los avances en ciencia y tecnología**, como en salud, energía limpia y conexión entre personas.\n- **La conciencia sobre temas importantes**, como el cuidado del medio ambiente y la búsqueda de mayor equidad.\n- **La creatividad y la capacidad de las personas** para superar retos, incluso cuando se enfrentan a momentos difíciles.\n\nAl mismo tiempo, es normal que haya desafíos, como el cambio climático o la búsqueda de bienestar para todos. Pero muchas veces, las grandes acciones nacen de pequeños pasos y de la unión de las personas.\n\n¿Y tú, cómo te sientes sobre el futuro? ¿Hay algo que te genere esperanza o ilusión? 😊",
+        "reasoning": "",
+        "tps": 16.66,
+        "completion_tokens": 167,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 748,
+          "word_count": 123,
+          "distinct_2": 0.9508,
+          "distinct_3": 0.9835,
+          "gzip_ratio": 0.6167,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E06",
+        "lang": "es",
+        "prompt": "Tengo un examen difícil mañana y estoy nervioso, ¿qué me aconsejas?",
+        "response": "¡Es normal sentirse nervioso antes de un examen! Aquí van algunos consejos que pueden ayudarte:\n\n**Para el día de hoy:**\n- Confía en tu preparación, recuerda todo lo que has estudiado.\n- Evita repasar mucho al final del día; descansa la mente.\n- Duerme bien, eso ayuda mucho a que estés más tranquilo y con energía.\n\n**Para la mañana del examen:**\n- Intenta llegar con un poco de tiempo extra para no sentir prisa.\n- Respira profundo y tómate un momento para calmarte.\n- Evita comparar con los demás o hablar de temas que te generen más nervios.\n\n**Durante el examen:**\n- Lee con calma las preguntas.\n- Si te sientes un poco nervioso, puedes respirar despacio un momento.\n- Confía en lo que sabes y empieza con las preguntas que te resultan más fáciles.\n\nRecuerda que un examen es una oportunidad para mostrar lo que has aprendido, no para sentirte perfecto. ¡Mu",
+        "reasoning": "",
+        "tps": 16.06,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 862,
+          "word_count": 144,
+          "distinct_2": 0.9371,
+          "distinct_3": 0.993,
+          "gzip_ratio": 0.5643,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E07",
+        "lang": "es",
+        "prompt": "¿Cómo convenzo a mi jefe de que me dé un aumento?",
+        "response": "# Cómo pedir un aumento a tu jefe\n\n## 🌟 Antes de la conversación\n\n**Prepara bien lo que quieres:**\n- **Reflexiona sobre tus logros:** piensa en proyectos en los que hayas destacado y resultados concretos que hayas aportado.\n- **Investiga el salario:** consulta cuánto se paga por tu puesto y área, para tener una idea clara.\n- **Define tu objetivo:** ten en mente un monto o porcentaje que te parezca justo.\n\n## 💬 Durante la conversación\n\n**Algunos consejos clave:**\n- **Elige un buen momento:** busca un momento en que tu jefe esté disponible y tranquilo.\n- **Destaca tu valor:** comparte logros y cómo tu trabajo ha contribuido al equipo o a la empresa.\n- **Sé positivo:** enfoca la conversación desde el aprecio y la buena actitud, no desde la frustración.\n- **Sé claro y específico:** expresa lo que te gustaría y por qué lo sientes merecido.\n- **Muestra apertura:** estar dispuesto/a",
+        "reasoning": "",
+        "tps": 15.11,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 888,
+          "word_count": 139,
+          "distinct_2": 0.9565,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.576,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E08",
+        "lang": "es",
+        "prompt": "Se descompuso mi cafetera justo antes de trabajar, ¿qué hago?",
+        "response": "¡Qué momento más frustrante! Aquí van algunas ideas para empezar tu día de buena manera, aunque tu cafetera no esté funcionando:\n\n**Opciones para disfrutar tu café de otra manera:**\n\n- ☕ **Visita tu cafetería favorita** – ¡A veces un café fuera de casa es un pequeño regalo para ti!\n- 🏡 **Prepara café de otra forma** – Si tienes café molido o en grano, puedes hacerlo con una prensa francesa, goteo o incluso en una olla.\n- 🍵 **Prueba algo diferente** – Un té o algo rico que te anime el día.\n\n**Si quieres arreglar tu cafetera:**\n\n- Revisa si es algo sencillo, como que esté bien conectada o que el filtro esté limpio.\n- Si puedes, llévala a un lugar donde la puedan revisar.\n\n¿Te gustaría que te ayude con algo más? 😊",
+        "reasoning": "",
+        "tps": 16.79,
+        "completion_tokens": 197,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 720,
+          "word_count": 122,
+          "distinct_2": 0.9669,
+          "distinct_3": 0.9917,
+          "gzip_ratio": 0.628,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E09",
+        "lang": "es",
+        "prompt": "¿Crees que la inteligencia artificial reemplazará a los programadores?",
+        "response": "¡Es una pregunta muy interesante y cada vez más común! La respuesta corta es que **no necesariamente**, pero sí es muy probable que la forma de trabajar de los programadores cambie.\n\nAquí te comparto algunas razones y perspectivas:\n\n**Lo que la IA puede hacer muy bien:**\n- Ayudar a escribir código y resolver dudas puntuales.\n- Automatizar tareas repetitivas.\n- Encontrar errores y sugerir mejoras.\n- Aprender nuevas tecnologías más rápido.\n\n**Lo que sigue siendo valioso de los programadores:**\n- La creatividad y la capacidad de pensar en soluciones desde el inicio.\n- Entender bien las necesidades de los usuarios y el contexto del proyecto.\n- Tomar decisiones importantes sobre el diseño y la arquitectura.\n- La comunicación y el trabajo en equipo.\n\nEn general, la IA puede ser una gran aliada para los programadores, pero más que reemplazarlos, puede ayudarles a estar más enfocados en lo que disfrutan y a crecer en su desarrollo profesional. 😊\n\n¿Te gustaría saber más",
+        "reasoning": "",
+        "tps": 15.93,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 975,
+          "word_count": 152,
+          "distinct_2": 0.9272,
+          "distinct_3": 0.9867,
+          "gzip_ratio": 0.5885,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E10",
+        "lang": "es",
+        "prompt": "Quiero adoptar una mascota pero vivo en un departamento chico, ¿qué opinas?",
+        "response": "¡Qué lindo deseo! Vivir en un espacio más pequeño no es impedimento para tener una mascota, solo se trata de elegir la que mejor se adapte a tu estilo de vida. Aquí te dejo algunas ideas:\n\n**Mascotas que se adaptan muy bien a espacios chicos:**\n\n- **Gatitos:** Son independientes, cariñosos y se sienten cómodos aunque el espacio sea más reducido. Lo importante es que tengan algunos rincónes para jugar y subir.\n- **Conejos:** Son mascotas muy tiernas y tranquilas. Con un espacio para moverse y jugar, pueden ser muy felices.\n- **Mascotas pequeñas:** Como hámster, conejo o incluso una tortuga, que son ideales para espacios más pequeños.\n\n**Algunos consejos:**\n\n- Antes de adoptar, piensa en el tiempo que puedes dedicarle y en lo que necesitas como cuidados.\n- Crear rincones especiales para tu mascota ayuda mucho, aunque el espacio sea reducido.\n- Lo más importante es que la masc",
+        "reasoning": "",
+        "tps": 15.73,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0068
+        },
+        "ling": {
+          "char_len": 886,
+          "word_count": 143,
+          "distinct_2": 0.9507,
+          "distinct_3": 0.9787,
+          "gzip_ratio": 0.5533,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E11",
+        "lang": "es",
+        "prompt": "Mi vecino pone música demasiado fuerte en la madrugada, ¿cómo reacciono?",
+        "response": "# Cómo manejar la situación con tu vecino\n\nAquí tienes algunas opciones, desde lo más amable hasta lo más firme:\n\n## 🤝 Primero: un acercamiento amable\n- **Habla con él en un momento tranquilo** (no en medio de la noche ni en un momento de tensión).\n- Expresa cómo te sientes con un mensaje positivo, por ejemplo: *\"Hola, quería comentarte que escucho la música y a veces me cuesta descansar, sobre todo en la madrugada.\"*\n- Muchas veces, la persona no se da cuenta de cuánto se escucha.\n\n## 🎧 Otras ideas que pueden ayudar\n- **Anímalo a buscar alternativas**, como usar audífonos o bajar un poco el volumen.\n- **Propón un acuerdo**, por ejemplo, encontrar un horario en el que sea más cómodo para ambos.\n\n## 🏠 Si la situación continúa\n- **Escribe una nota amable** con tu mensaje, si prefieres evitar una conversación cara a cara.\n- **Involucra a alguien",
+        "reasoning": "",
+        "tps": 15.73,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 854,
+          "word_count": 138,
+          "distinct_2": 0.9562,
+          "distinct_3": 0.9926,
+          "gzip_ratio": 0.6134,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E12",
+        "lang": "es",
+        "prompt": "¿Cuál es el mejor consejo financiero para alguien de 25 años?",
+        "response": "# 💰 Consejos financieros a los 25 años\n\nA esta edad, ¡estás en un momento muy especial para construir bases sólidas! Aquí te comparto algunos consejos clave:\n\n## 🌱 Empieza desde ahora\n- **Crea un fondo de ahorro** aunque sea poco a poco. La constancia marca la diferencia.\n- **Establece una meta** tanto para el ahorro como para tus finanzas personales.\n\n## 📝 Organiza tus finanzas\n- Lleva un registro de tus ingresos y gastos para conocer en qué se va tu dinero.\n- Intenta crear un presupuesto sencillo que te ayude a equilibrar tus gastos y ahorros.\n\n## 🌟 Cuida tus finanzas poco a poco\n- Ir aprendiendo sobre finanzas personales te ayudará mucho a tomar buenas decisiones.\n- Pequeños pasos pueden hacer una gran diferencia a largo plazo.\n\n## 🎯 Recuerda\n- No te compares con otras personas, cada camino es único.\n- Lo más importante es que te sientas cómoda",
+        "reasoning": "",
+        "tps": 14.64,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 859,
+          "word_count": 135,
+          "distinct_2": 0.9552,
+          "distinct_3": 0.9925,
+          "gzip_ratio": 0.5989,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E13",
+        "lang": "es",
+        "prompt": "Me invitaron a una fiesta pero prefiero quedarme en casa, ¿voy o no?",
+        "response": "¡Es una decisión muy personal y lo más importante es cómo te sientas! Aquí te dejo algunas cosas que pueden ayudarte a decidir:\n\n**Si decides quedarte en casa:**\n- Escuchar tu cuerpo y tus emociones es clave, sobre todo si te sientes cansada/o o necesitas tiempo para ti.\n- Está bien decir que no, incluso si la invitación fue con mucho cariño.\n- Puedes proponer pasar tiempo con esa persona en otro momento.\n\n**Si te animas a ir:**\n- A veces, aunque al principio te dé un poquito de nervios o no tengas muchas ganas, el ambiente puede ser agradable y sorprenderte.\n- Puedes ir con la mente abierta y sin presión de quedarte todo el tiempo.\n\nEn general, lo más importante es que te sientas cómoda/o y bien contigo misma/o. ¿Te gustaría compartir un poco más sobre cómo te sientes? 😊",
+        "reasoning": "",
+        "tps": 13.46,
+        "completion_tokens": 193,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0072
+        },
+        "ling": {
+          "char_len": 782,
+          "word_count": 139,
+          "distinct_2": 0.9493,
+          "distinct_3": 0.9854,
+          "gzip_ratio": 0.5968,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E14",
+        "lang": "es",
+        "prompt": "¿Qué es lo más valioso que tienen los seres humanos?",
+        "response": "Es una pregunta muy bonita y personal, y puede responderse desde distintos ángulos. Aquí te comparto algunas ideas que pueden resonar:\n\n**La salud y el bienestar** son fundamentales, porque son la base para disfrutar de la vida y poder compartir con los demás.\n\n**Las personas que amamos** y los vínculos que construimos, ya sea con familia, amigos o la comunidad, suelen ser un gran tesoro.\n\n**La salud mental y emocional**, así como la capacidad de sentir y vivir con plenitud cada día.\n\n**El tiempo**, porque es un regalo único que podemos usar para hacer lo que nos hace felices y conectar con lo que nos importa.\n\n**La oportunidad de aprender y crecer**, tanto a nivel personal como con las experiencias que vivimos.\n\nEn general, muchas personas sienten que lo más valioso está en los momentos sencillos del día a día y en las relaciones que cultivamos con los demás. ¿Tú qué sientes que es lo más valioso para ti? 😊",
+        "reasoning": "",
+        "tps": 13.98,
+        "completion_tokens": 212,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 921,
+          "word_count": 159,
+          "distinct_2": 0.9557,
+          "distinct_3": 0.9809,
+          "gzip_ratio": 0.5628,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E15",
+        "lang": "es",
+        "prompt": "Se me olvidó guardar un archivo de trabajo de tres horas, ¿cómo me calmo?",
+        "response": "Es una situación que puede generar mucha frustración, pero es algo que le puede pasar a cualquiera. Aquí hay algunas ideas para ayudarle a calmarse y manejar el momento:\n\n**En el momento:**\n- Respire profundo y tómate un pequeño descanso, aunque sea por unos minutos.\n- Reconozca que es normal sentirse desanimada, sin juzgarse mucho.\n\n**Para buscar soluciones:**\n- A veces el archivo puede estar en un lugar donde no lo esperamos, como en la papelera de reciclaje o en una versión anterior.\n- Si estaba trabajando en línea, puede que haya guardado automáticamente.\n- Si el trabajo ya estaba avanzado, seguro que parte de él ya está en otras personas o en algún lugar.\n\n**Para el futuro:**\n- Puede ser una oportunidad para crear el hábito de guardar su trabajo con frecuencia, incluso si es solo un paso pequeño.\n- También puede explorar herramientas que le ayuden a sentirse más tranquila y segura en su día a día.\n\nRecuerde que aunque sea un momento difícil",
+        "reasoning": "",
+        "tps": 14.43,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 959,
+          "word_count": 159,
+          "distinct_2": 0.9747,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5742,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E16",
+        "lang": "es",
+        "prompt": "¿Debería empezar un canal de YouTube sobre tecnología?",
+        "response": "¡Claro que sí! La tecnología es un tema muy amplio y siempre hay espacio para crear contenido que te apasione. Aquí hay algunas ideas para empezar:\n\n**Algunos consejos para comenzar:**\n\n- **Elige un enfoque que te apasione**, ya sea tecnología, gadgets, tutoriales o algo más específico.\n- **Conoce a tu audiencia** y piensa en qué tipo de contenido te gustaría compartir.\n- **Sé constante** y disfruta del proceso, ¡cada paso cuenta!\n\n¿Te gustaría compartir un poco más sobre lo que te gustaría crear? 😊",
+        "reasoning": "",
+        "tps": 13.09,
+        "completion_tokens": 124,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 504,
+          "word_count": 80,
+          "distinct_2": 0.9241,
+          "distinct_3": 0.9744,
+          "gzip_ratio": 0.6456,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E17",
+        "lang": "es",
+        "prompt": "¿Por qué a veces es tan difícil ponerse de acuerdo en grupo?",
+        "response": "Es algo que puede pasar en cualquier grupo, ya sea en el trabajo, con amigos o la familia. Aquí hay algunas razones que pueden hacer que sea más difícil llegar a un acuerdo:\n\n**Cada persona aporta algo diferente.** A veces no se trata de que alguien tenga la razón o no, sino de que cada uno ve la situación desde su propia perspectiva y experiencia. Lo que para una persona es muy importante, para otra puede no ser tan así.\n\n**Las emociones juegan un gran papel.** Cuando nos sentimos escuchados y valorados, es más fácil estar abierto a otras ideas. En cambio, si alguien se siente que no lo toman en cuenta, puede ser más difícil estar dispuesto a escuchar o llegar a un punto de encuentro.\n\n**A veces no es solo sobre el tema en sí.** Muchas veces lo que está detrás de lo que queremos es algo más profundo, como sentirnos acompañados, apoyados o conectados con las personas que queremos.\n\n**Es normal que haya diferentes opiniones.** Cada persona tiene sus propias ideas y lo que le funciona, y eso es",
+        "reasoning": "",
+        "tps": 13.8,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 1007,
+          "word_count": 182,
+          "distinct_2": 0.9282,
+          "distinct_3": 0.9833,
+          "gzip_ratio": 0.5401,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E18",
+        "lang": "es",
+        "prompt": "Dame un consejo rápido para mejorar mi postura frente a la computadora.",
+        "response": "¡Claro! Aquí tienes un consejo sencillo y efectivo:\n\n**Ajusta la altura de tu pantalla y mantén la espalda recta.**\n\nAlgunos puntos clave para lograrlo:\n\n- **Pantalla a la altura de los ojos:** Esto ayuda a evitar que inclines la cabeza hacia adelante o hacia abajo.\n- **Espalda apoyada y recta:** Imagina que tienes una cuerda que te tira suavemente desde la parte alta de la espalda.\n- **Pies apoyados en el suelo:** Si puedes, mantén los pies en una postura cómoda y apoyada.\n- **Relaja los hombros:** Evita tensarlos, sobre todo si notas que se suben sin darte cuenta.\n\nAdemás, es muy útil hacer **pausas cortas** cada poco tiempo para estirarte y moverte un poco. 😊\n\n¿Te gustaría algún consejo adicional sobre cómo crear un espacio cómodo frente a la computadora?",
+        "reasoning": "",
+        "tps": 13.53,
+        "completion_tokens": 200,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 768,
+          "word_count": 126,
+          "distinct_2": 0.968,
+          "distinct_3": 0.9919,
+          "gzip_ratio": 0.613,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E19",
+        "lang": "en",
+        "prompt": "What should I make for lunch today?",
+        "response": "Here are a few ideas depending on what you're in the mood for!\n\n**If you want something fresh and light:**\n- A colorful salad with a protein like grilled chicken, chickpeas, or a hard-boiled egg\n- A veggie wrap or sandwich with hummus\n\n**If you're looking for something comforting:**\n- A hearty soup or bowl, like a noodle soup or a simple stir-fry\n- Rice or pasta with veggies and your favorite sauce\n\n**If you want something quick and easy:**\n- A sandwich or wrap with ingredients you have on hand\n- Quesadillas or a simple bowl with whatever you like\n\nDo you have any favorite foods or ingredients you'd like to use? That can help make the choice even more fun! 😊",
+        "reasoning": "",
+        "tps": 15.32,
+        "completion_tokens": 162,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0083
+        },
+        "ling": {
+          "char_len": 666,
+          "word_count": 121,
+          "distinct_2": 0.9083,
+          "distinct_3": 0.9748,
+          "gzip_ratio": 0.5815,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E20",
+        "lang": "en",
+        "prompt": "How do I handle a coworker who takes credit for my work?",
+        "response": "# Handling a Coworker Who Takes Credit for Your Work\n\nThis can be a really frustrating situation, and it's great that you're thinking about how to address it. Here are some approaches that can help:\n\n## Before Addressing It\n\n- **Reflect on the situation** – Think about whether it happens often or if it's more of a one-time thing.\n- **Identify patterns** – Notice specific instances so you can feel confident when you bring it up.\n\n## What You Can Do\n\n### Have an Open Conversation\n- **Talk to your coworker directly** in a friendly, non-confrontational way. You might say something like, *\"I noticed you shared the project with the team — I'd love to make sure we highlight the work we've done together.\"*\n- **Keep it positive** and focus on your feelings rather than placing blame.\n\n### Make Your Contributions Visible\n- **Share your work** with your team or manager along the way, so your efforts are seen.\n- **Keep a record** of what you've contributed,",
+        "reasoning": "",
+        "tps": 14.53,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 958,
+          "word_count": 161,
+          "distinct_2": 0.975,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6048,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E21",
+        "lang": "en",
+        "prompt": "What do you honestly think about human intelligence?",
+        "response": "That's a wonderful question to reflect on! Human intelligence is something I find really fascinating. Here are a few things that I think about:\n\n**It's more than just one thing.** Intelligence looks different in many people — some might be great with words and ideas, others might be really insightful with people, creative in unique ways, or have a special talent for understanding the world around them.\n\n**Everyone has something special to offer.** It's really valuable to recognize and appreciate the different strengths that people bring, rather than seeing intelligence as just one kind.\n\n**Learning and growing is a great journey!** Being curious and open to learning helps us all feel good and grow, both in school and in everyday life.\n\nIs there something specific about intelligence that you're curious about? I'd love to hear more about what's on your mind! 😊",
+        "reasoning": "",
+        "tps": 15.45,
+        "completion_tokens": 173,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 870,
+          "word_count": 146,
+          "distinct_2": 0.9793,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5691,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E22",
+        "lang": "en",
+        "prompt": "Should I spend my Saturday relaxing or working on a side project?",
+        "response": "It really depends on what you're feeling and what you need! Here are a few things to consider:\n\n**Relaxing might be a great choice if:**\n- You've had a busy or tiring week\n- You're feeling a bit overwhelmed or need some recharge\n- You're in the mood to enjoy something you love, like spending time with family or friends, or doing something you enjoy\n\n**Working on a side project could be rewarding if:**\n- You're feeling energized and excited about it\n- It's something you've been looking forward to\n- You'd feel happy to make progress, even if it's just a little\n\n**A nice approach could be:**\n- Start your day with some relaxation, and see how you feel as the day goes on\n- You could also do a bit of both — maybe spend some time on your project and leave room to be flexible\n\nMost importantly, it's great to listen to what you're feeling and give yourself permission to do what feels right for you! 😊",
+        "reasoning": "",
+        "tps": 15.3,
+        "completion_tokens": 213,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.006
+        },
+        "ling": {
+          "char_len": 904,
+          "word_count": 171,
+          "distinct_2": 0.8941,
+          "distinct_3": 0.9704,
+          "gzip_ratio": 0.5578,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E23",
+        "lang": "en",
+        "prompt": "Give me one practical tip to manage my time better.",
+        "response": "One practical tip is to try the **\"2-Minute Rule\"**: if a task takes less than 2 minutes to do, tackle it right away instead of putting it off. This helps you build momentum and prevents small tasks from piling up. 😊",
+        "reasoning": "",
+        "tps": 11.07,
+        "completion_tokens": 54,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 216,
+          "word_count": 41,
+          "distinct_2": 1.0,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.8539,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E24",
+        "lang": "en",
+        "prompt": "What is the biggest flaw in how modern society operates?",
+        "response": "That's a thoughtful question, and I think different people might see it in different ways depending on their perspective and values. Some commonly discussed areas include:\n\n- **Balance between growth and well-being** — Many feel there's a focus on economic progress that can sometimes come at the expense of mental health, community connections, or personal life.\n- **Inequality** — Access to opportunities like quality education, healthcare, and a stable environment can vary a lot, and this can be challenging for many people.\n- **Connection and belonging** — Even though we have many ways to stay in touch, many people can feel a sense of connection in their daily lives.\n- **Sustainability** — Finding ways to meet our needs while caring for the world around us is something many communities are working on.\n\nWhat really resonates can depend on what's important to you personally. I'd love to hear your thoughts too — is there something in particular that feels meaningful to you? 😊",
+        "reasoning": "",
+        "tps": 19.0,
+        "completion_tokens": 200,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 986,
+          "word_count": 157,
+          "distinct_2": 0.9679,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5666,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E25",
+        "lang": "en",
+        "prompt": "If you could redesign the world from scratch, what would you change first?",
+        "response": "That's such a thoughtful question! I love that it invites imagination and reflection. If I were thinking about what would make a big difference, I'd really want to focus on things like kindness and understanding in everyday interactions, access to learning and opportunities for everyone, and feeling connected to the people around us. Even small changes can make a big impact, whether it's in our communities or in how we relate to others.\n\nWhat would you want to change if you could? I'd love to hear what's meaningful to you! 😊",
+        "reasoning": "",
+        "tps": 19.59,
+        "completion_tokens": 109,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 530,
+          "word_count": 95,
+          "distinct_2": 0.9468,
+          "distinct_3": 0.9892,
+          "gzip_ratio": 0.6417,
+          "lang_match": true
+        }
+      }
+    ]
+  },
+  "humaneval": {
+    "n": 25,
+    "passed": 25,
+    "pass_at_1": 1.0,
+    "rows": [
+      {
+        "task_id": "HumanEval/0",
+        "passed": true,
+        "error": "",
+        "tps": 15.43,
+        "response": "```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```\n\nThis function checks all pairs of numbers in the list and returns `True` if any two numbers are closer to each other than the given threshold. If no such pair is found, it returns `False`.",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/1",
+        "passed": true,
+        "error": "",
+        "tps": 14.97,
+        "response": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    groups = []\n    current_group = \"\"\n    count = 0\n\n    for char in paren_string:\n        if char == '(':\n            count += 1\n            current_group += char\n        elif char == ')':\n            count -= 1\n            current_group += char\n            if count == 0:\n                groups.append(current_group)\n                current_group = \"\"\n\n    return groups\n```\n\nThis solution works by:\n1. Iterating through each character in the string\n2. Keeping track of the balance count — each `(` increases the count and each `)` decreases it\n3. When the count returns to 0, it means a complete group has been found, so we add it to the list of groups\n4. Spaces are naturally ignored since we only focus on the parenthesis characters",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/2",
+        "passed": true,
+        "error": "",
+        "tps": 17.51,
+        "response": "```python\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)\n```\n\nThis function works by subtracting the integer part of the number (obtained using `int(number)`, which truncates toward zero) from the original number, leaving just the decimal part. For example, with `3.5`, `int(3.5)` gives `3`, and `3.5 - 3 = 0.5`.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/3",
+        "passed": true,
+        "error": "",
+        "tps": 12.07,
+        "response": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/4",
+        "passed": true,
+        "error": "",
+        "tps": 12.84,
+        "response": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    mad = sum(abs(x - mean) for x in numbers) / len(numbers)\n    return mad\n```\n\nThis function:\n1. Calculates the mean of the numbers.\n2. Finds the absolute difference between each number and the mean.\n3. Averages those absolute differences to get the Mean Absolute Deviation.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0093
+        }
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": true,
+        "error": "",
+        "tps": 13.31,
+        "response": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if not numbers:\n        return []\n    result = [numbers[0]]\n    for num in numbers[1:]:\n        result.append(delimeter)\n        result.append(num)\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": true,
+        "error": "",
+        "tps": 13.12,
+        "response": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    groups = paren_string.split()\n    result = []\n\n    for group in groups:\n        max_level = 0\n        current_level = 0\n\n        for char in group:\n            if char == '(':\n                current_level += 1\n                max_level = max(max_level, current_level)\n            elif char == ')':\n                current_level -= 1\n\n        result.append(max_level)\n\n    return result\n```\n\nThis function works by:\n1. Splitting the input string into individual groups using spaces.\n2. For each group, it iterates through each character, keeping track of the current nesting level.\n3. When you encounter an opening parenthesis `'('`, you increase the current level and update the maximum level if it's higher than before.\n4. When you encounter a closing parenthesis `')'`, you decrease the current level.\n5. The maximum level for each group is added to the result list.",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": true,
+        "error": "",
+        "tps": 13.07,
+        "response": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [s for s in strings if substring in s]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "error": "",
+        "tps": 15.5,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    total_sum = 0\n    total_product = 1\n\n    for num in numbers:\n        total_sum += num\n        total_product *= num\n\n    return (total_sum, total_product)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0125
+        }
+      },
+      {
+        "task_id": "HumanEval/9",
+        "passed": true,
+        "error": "",
+        "tps": 13.29,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = []\n    current_max = None\n    for num in numbers:\n        if current_max is None or num > current_max:\n            current_max = num\n        result.append(current_max)\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": true,
+        "error": "",
+        "tps": 13.61,
+        "response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            return string + string[:i][::-1]\n\n    return string + string[::-1]\n```\n\nThis function works by:\n1. Starting from the beginning of the string and checking each position.\n2. Finding the first position where the remaining part of the string (from that position onward) is a palindrome.\n3. Once found, it adds the reverse of the part before that position to the end of the original string.\n\nFor example, with `'cata'`:\n- At index 0: `'cata'` is not a palindrome\n- At index 1: `'ata'` is a palindrome! So we take the part before it (`'c'`), reverse it (`'c'`), and add it to the end: `'cata' + 'c' = 'catac'`",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0103
+        }
+      },
+      {
+        "task_id": "HumanEval/11",
+        "passed": true,
+        "error": "",
+        "tps": 14.42,
+        "response": "```python\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.join('1' if char1 != char2 else '0' for char1, char2 in zip(a, b))\n```\n\nThis function works by:\n1. Using `zip(a, b)` to pair up the characters from both strings\n2. For each pair, checking if the characters are different — if so, the XOR result is `'1'`; if they're the same, the result is `'0'`\n3. Joining all the resulting characters into a final string",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": true,
+        "error": "",
+        "tps": 17.14,
+        "response": "```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/13",
+        "passed": true,
+        "error": "",
+        "tps": 10.7,
+        "response": "```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```\n\nThis uses the Euclidean algorithm: repeatedly replace `a` and `b` with `b` and the remainder of `a % b` until `b` becomes 0. The value of `a` at that point is the greatest common divisor.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/14",
+        "passed": true,
+        "error": "",
+        "tps": 16.74,
+        "response": "```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[:i] for i in range(1, len(string) + 1)]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": true,
+        "error": "",
+        "tps": 6.97,
+        "response": "```python\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n + 1))\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/16",
+        "passed": true,
+        "error": "",
+        "tps": 8.73,
+        "response": "```python\ndef count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))\n```\n\nThis function converts the string to lowercase (to make it case-insensitive) and then uses a `set` to get the unique characters, finally returning the count of distinct characters.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/17",
+        "passed": true,
+        "error": "",
+        "tps": 13.15,
+        "response": "```python\nfrom typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    notes = music_string.split()\n    result = []\n    for note in notes:\n        if note == 'o':\n            result.append(4)\n        elif note == 'o|':\n            result.append(2)\n        elif note == '.|':\n            result.append(1)\n    return result\n```\n\nThis function:\n1. Splits the `music_string` by spaces to get each note\n2. Checks each note and maps it to the corresponding number of beats:\n   - `'o'` → 4 beats (whole note)\n   - `'o|'` → 2 beats (half note)\n   - `'.|'` → 1 beat (quarter note)\n3. Returns the list of beats for all the notes",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/18",
+        "passed": true,
+        "error": "",
+        "tps": 14.85,
+        "response": "```python\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlapping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    count = 0\n    for i in range(len(string) - len(substring) + 1):\n        if string[i:i + len(substring)] == substring:\n            count += 1\n    return count\n```\n\nThis function iterates through each possible starting position in the string and checks if the substring matches at that position. By going through every index (not skipping ahead after a match), it naturally counts overlapping occurrences. For example, with `'aaaa'` and `'aa'`, it finds matches at positions 0, 1, and 2, giving a count of 3.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/19",
+        "passed": true,
+        "error": "",
+        "tps": 12.55,
+        "response": "```python\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    number_words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']\n    words = numbers.split()\n    sorted_words = sorted(words, key=lambda word: number_words.index(word))\n    return ' '.join(sorted_words)\n```\n\nThis function:\n1. Creates a list of number words in order from 'zero' to 'nine'\n2. Splits the input string into individual words\n3. Sorts the words based on their position in the `number_words` list (which gives the correct order from smallest to largest)\n4. Joins the sorted words back into a string with spaces",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0305
+        }
+      },
+      {
+        "task_id": "HumanEval/20",
+        "passed": true,
+        "error": "",
+        "tps": 9.21,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    sorted_numbers = sorted(numbers)\n    closest_pair = (sorted_numbers[0], sorted_numbers[1])\n    min_diff = sorted_numbers[1] - sorted_numbers[0]\n\n    for i in range(1, len(sorted_numbers)):\n        diff = sorted_numbers[i] - sorted_numbers[i - 1]\n        if diff < min_diff:\n            min_diff = diff\n            closest_pair = (sorted_numbers[i - 1], sorted_numbers[i])\n\n    return closest_pair\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.03
+        }
+      },
+      {
+        "task_id": "HumanEval/21",
+        "passed": true,
+        "error": "",
+        "tps": 8.65,
+        "response": "```python\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    return [(num - min_val) / (max_val - min_val) for num in numbers]\n```\n\nThis function finds the minimum and maximum values in the list, then applies the linear transformation `(num - min) / (max - min)` to each number, which maps the smallest value to 0 and the largest value to 1.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0093
+        }
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": true,
+        "error": "",
+        "tps": 17.66,
+        "response": "```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [value for value in values if isinstance(value, int)]\n```\n\nThis function uses a list comprehension along with `isinstance(value, int)` to filter and keep only the integer values from the list. Note that `isinstance` helps distinguish integers from other types like floats, strings, and other objects.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "error": "",
+        "tps": 10.95,
+        "response": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": true,
+        "error": "",
+        "tps": 25.47,
+        "response": "```python\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in range(n - 1, 0, -1):\n        if n % i == 0:\n            return i\n    return 1\n```\n\nThis function starts from `n - 1` and works its way down to `1`, returning the first number that divides `n` evenly. Starting from the largest possible value ensures we find the largest divisor right away. If `n` is a prime number, the largest divisor (smaller than `n`) will be `1`.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      }
+    ]
+  },
+  "gsm8k": {
+    "n": 25,
+    "correct": 20,
+    "accuracy": 0.8,
+    "rows": [
+      {
+        "idx": 0,
+        "gt": 18.0,
+        "pred": 18.0,
+        "correct": true,
+        "tps": 17.26,
+        "response": "Janet starts with 16 eggs each day.\n\nShe eats 3 eggs for breakfast and uses 4 eggs for baking muffins, so she uses a total of:\n3 + 4 = 7 eggs\n\nThis leaves her with:\n16 - 7 = 9 eggs to sell at the farmers' market\n\nShe sells each egg for $2, so she makes:\n9 × $2 = $18\n\n#### 18",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 1,
+        "gt": 3.0,
+        "pred": 3.0,
+        "correct": true,
+        "tps": 13.05,
+        "response": "To solve this problem, we can break it down into steps:\n\n1. **Identify the amount of blue fiber needed**: The problem states that the robe takes 2 bolts of blue fiber.\n\n2. **Determine the amount of white fiber needed**: It says that the robe takes half as much white fiber as blue fiber. Since the blue fiber is 2 bolts, half of that would be:\n   \\[\n   \\text{White fiber} = \\frac{2}{2} = 1 \\text{ bolt}\n   \\]\n\n3. **Add the amounts together**: To find the total number of bolts needed, we add the bolts of blue fiber and the bolts of white fiber:\n   \\[\n   \\text{Total bolts} = 2 \\text{ (blue)} + 1 \\text{ (white)} = 3 \\text{ bolts}\n   \\]\n\nSo, the total number of bolts needed for the robe is 3.\n\n#### 3",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0234
+        }
+      },
+      {
+        "idx": 2,
+        "gt": 70000.0,
+        "pred": 70000.0,
+        "correct": true,
+        "tps": 12.28,
+        "response": "To solve this problem, we need to determine the total amount Josh invested and the final value of the house to find his profit.\n\n**Step 1: Calculate the total amount Josh spent.**\nJosh bought the house for $\\$80,000$ and spent $\\$50,000$ on repairs.\nTotal investment = $\\$80,000 + \\$50,000 = \\$130,000$\n\n**Step 2: Determine the new value of the house.**\nThe problem states that the repairs increased the value of the house by $150\\%$. This usually means the increase is based on the original purchase price.\n\nFirst, calculate the amount of the increase:\n$150\\%$ of $\\$80,000 = 1.5 \\times 80,000 = \\$120,000$\n\nNext, add this increase to the original value to find the new value of the house:\nNew value = Original value + Increase\nNew value = $\\$80,000 + \\$120,000 = \\$200,000$\n\n**Step 3: Calculate the profit.**\nProfit is the final value of the house minus the total amount Josh spent (purchase price plus repairs).\nProfit = New value - Total investment\nProfit = $\\$200,000 - \\$130,000 = \\$70,000$\n\n#### 70000",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0473
+        }
+      },
+      {
+        "idx": 3,
+        "gt": 540.0,
+        "pred": 540.0,
+        "correct": true,
+        "tps": 16.0,
+        "response": "To solve this problem, we can break it down step by step:\n\n1. **Determine the number of sprints per week:**\n   James runs 3 sprints each time he goes for a run, and he does this 3 times a week. So, the total number of sprints in a week is:\n   \\[\n   3 \\text{ sprints per session} \\times 3 \\text{ sessions per week} = 9 \\text{ sprints in a week}\n   \\]\n\n2. **Calculate the total distance he runs each week:**\n   Each sprint is 60 meters long. Therefore, the total distance he runs in a week is:\n   \\[\n   9 \\text{ sprints} \\times 60 \\text{ meters per sprint} = 540 \\text{ meters}\n   \\]\n\nSo, the total number of meters James runs in a week is:\n\n#### 540",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0667
+        }
+      },
+      {
+        "idx": 4,
+        "gt": 20.0,
+        "pred": 20.0,
+        "correct": true,
+        "tps": 11.68,
+        "response": "To solve this problem, we will break it down into a few simple steps.\n\n**Step 1: Determine the total amount of feed needed for the day.**\nWendi has 20 chickens, and she gives each chicken 3 cups of feed every day.\nTo find the total amount of feed for the day, multiply the number of chickens by the amount of feed per chicken:\n$$20 \\text{ chickens} \\times 3 \\text{ cups/chicken} = 60 \\text{ cups}$$\n\n**Step 2: Find the total amount of feed already given.**\nWendi gave her chickens 15 cups in the morning and 25 cups in the afternoon. Add these two amounts together:\n$$15 \\text{ cups} + 25 \\text{ cups} = 40 \\text{ cups}$$\n\n**Step 3: Calculate the amount of feed for the final meal.**\nSubtract the amount of feed already given from the total amount needed for the day:\n$$60 \\text{ cups (total)} - 40 \\text{ cups (already given)} = 20 \\text{ cups}$$\n\nWendi needs to give her chickens 20 cups of feed in the final meal of the day.\n\n#### 20",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0585
+        }
+      },
+      {
+        "idx": 5,
+        "gt": 64.0,
+        "pred": 64.0,
+        "correct": true,
+        "tps": 11.32,
+        "response": "To solve this problem, we need to break down the pricing and the number of glasses Kylar is buying.\n\n**Step 1: Understand the pricing structure.**\n*   The regular price for one glass is **$5**.\n*   Every second glass costs **60%** of the regular price.\n\n**Step 2: Calculate the discounted price.**\nTo find the price of the second glass (and every second glass), we calculate 60% of $5:\n$$5 \\times 0.60 = 3$$\nSo, the discounted price for a glass is **$3**.\n\n**Step 3: Determine how many glasses fall into each price category.**\nKylar wants to buy a total of **16** glasses. Since the deal alternates between the regular price and the discounted price, we can group them in pairs:\n*   Every pair consists of one glass at the regular price and one at the discounted price.\n*   Since there are 16 glasses in total, we can divide them into 8 pairs ($16 \\div 2 = 8$).\n\nThis means Kylar will buy:\n*   **8 glasses** at the regular price ($5).\n*   **8 glasses** at the discounted price ($3).\n\n**Step 4: Calculate the total cost.**\nNow, we add up the cost for both groups of glasses:\n*   Cost for the regular price glasses: $8 \\times \\$5 = \\$40$\n*   Cost for the discounted glasses: $8 \\times \\$3 = \\$24$\n\nFinally, add the two amounts together:\n$$\\$40 + \\$24 = \\$64$$\n\n#### 64",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.022
+        }
+      },
+      {
+        "idx": 6,
+        "gt": 260.0,
+        "pred": 260.0,
+        "correct": true,
+        "tps": 13.44,
+        "response": "To solve this problem, we will break it down step by step.\n\n**Step 1: Determine the number of sheep Seattle has.**\nThe problem states that Seattle has **20** sheep.\n\n**Step 2: Determine the number of sheep Charleston has.**\nWe know that Charleston has 4 times as many sheep as Seattle.\n$$20 \\times 4 = 80$$\nSo, Charleston has **80** sheep.\n\n**Step 3: Determine the number of sheep Toulouse has.**\nWe know that Toulouse has twice as many sheep as Charleston.\n$$80 \\times 2 = 160$$\nSo, Toulouse has **160** sheep.\n\n**Step 4: Find the total number of sheep.**\nTo find the total, add the number of sheep each person has:\n$$20 \\text{ (Seattle)} + 80 \\text{ (Charleston)} + 160 \\text{ (Toulouse)}$$\n$$20 + 80 + 160 = 260$$\n\n#### 260",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0551
+        }
+      },
+      {
+        "idx": 7,
+        "gt": 160.0,
+        "pred": 160.0,
+        "correct": true,
+        "tps": 11.65,
+        "response": "**Step 1: Find how far Carla gets before the restart.**\n\n40% of the 200 GB file is:\n$$0.40 \\times 200 = 80 \\text{ GB}$$\n\nAt 2 GB per minute, this takes:\n$$80 \\div 2 = 40 \\text{ minutes}$$\n\n**Step 2: Add the time for the Windows update.**\n\nThe restart takes 20 minutes, so after this part:\n$$40 + 20 = 60 \\text{ minutes}$$\n\n**Step 3: Add the time to download the full file again.**\n\nSince Carla starts the download from the beginning, she needs to download the full 200 GB:\n$$200 \\div 2 = 100 \\text{ minutes}$$\n\n**Step 4: Find the total time.**\n\n$$60 + 100 = 160 \\text{ minutes}$$\n\n#### 160 minutes",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0091
+        }
+      },
+      {
+        "idx": 8,
+        "gt": 45.0,
+        "pred": 135.0,
+        "correct": false,
+        "tps": 12.31,
+        "response": "Let's break down the problem step by step.\n\nFirst, we calculate how far John has traveled from home before turning around. He drives for 3 hours at a speed of 60 mph. To find the distance, we use the formula:\n\\[ \\text{Distance} = \\text{Speed} \\times \\text{Time} \\]\nSo, the distance John has traveled is:\n\\[ 60 \\text{ mph} \\times 3 \\text{ hours} = 180 \\text{ miles} \\]\n\nNext, we consider John's journey back home. He spends the first 2 hours in standstill traffic, so he doesn't cover any distance during this time. Then, he drives for half an hour at a speed of 30 mph. The distance he covers during this time is:\n\\[ 30 \\text{ mph} \\times 0.5 \\text{ hours} = 15 \\text{ miles} \\]\n\nAfter that, he drives for the remaining time of the 4 hours at a speed of 80 mph. Since he has already spent 2.5 hours (2 hours in traffic and 0.5 hours driving at 30 mph), the remaining time is:\n\\[ 4 \\text{ hours} - 2.5 \\text{ hours} = 1.5 \\text{ hours} \\]\nThe distance he covers during this time is:\n\\[ 80 \\text{ mph} \\times 1.5 \\text{ hours} = 120 \\text{ miles} \\]\n\nNow, let's add up the distances John has traveled back home:\n\\[ 15 \\text{ miles} + 120 \\text{ miles} = 135 \\text{",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0411
+        }
+      },
+      {
+        "idx": 9,
+        "gt": 460.0,
+        "pred": 460.0,
+        "correct": true,
+        "tps": 13.38,
+        "response": "To solve this problem, we need to break down Eliza's work hours into regular hours and overtime hours, and then calculate her earnings for each part.\n\n**Step 1: Identify the regular hours and overtime hours.**\n*   Eliza worked a total of 45 hours.\n*   The first 40 hours are considered regular hours.\n*   Any hours worked beyond 40 are considered overtime.\n\nSo, we can calculate the number of overtime hours:\n$$45 \\text{ hours (total)} - 40 \\text{ hours (regular)} = 5 \\text{ hours (overtime)}$$\n\n**Step 2: Calculate the earnings for the regular hours.**\n*   Eliza's regular rate is $10 per hour.\n*   She worked 40 regular hours.\n\n$$40 \\text{ hours} \\times \\$10/\\text{hour} = \\$400$$\n\n**Step 3: Determine the overtime rate.**\n*   The overtime pay is 1.2 times her regular hourly rate.\n*   Regular rate = $10.\n\n$$1.2 \\times \\$10 = \\$12 \\text{ per hour}$$\n\n**Step 4: Calculate the earnings for the overtime hours.**\n*   She worked 5 overtime hours at the overtime rate of $12 per hour.\n\n$$5 \\text{ hours} \\times \\$12/\\text{hour} = \\$60$$\n\n**Step 5: Calculate the total earnings for the week.**\n*   Add the earnings from regular hours and overtime hours together.\n\n$$\\$400 \\text{ (regular earnings)} + \\$60 \\text{ (overtime earnings)} = \\$460$$\n\n#### 460",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0196
+        }
+      },
+      {
+        "idx": 10,
+        "gt": 366.0,
+        "pred": 366.0,
+        "correct": true,
+        "tps": 12.85,
+        "response": "To solve this problem, we will break it down month by month to find the number of downloads for each month and then add them together.\n\n**Step 1: Find the number of downloads in the first month.**\nThe problem states that there were **60** downloads in the first month.\n\n**Step 2: Find the number of downloads in the second month.**\nThe number of downloads in the second month was three times as many as the first month.\n$$60 \\times 3 = 180$$\nSo, there were **180** downloads in the second month.\n\n**Step 3: Find the number of downloads in the third month.**\nThe problem states that the number of downloads was reduced by 30% in the third month. This usually means the downloads in the third month were 30% less than the previous month (the second month).\n\nFirst, calculate 30% of the downloads from the second month:\n$$180 \\times 30\\% = 180 \\times 0.30 = 54$$\n\nThen, subtract this amount from the second month's total to find the downloads for the third month:\n$$180 - 54 = 126$$\nSo, there were **126** downloads in the third month.\n\n**Step 4: Calculate the total number of downloads over the three months.**\nAdd the downloads from all three months together:\n$$60 \\text{ (first month)} + 180 \\text{ (second month)} + 126 \\text{ (third month)}$$\n$$60 + 180 + 126 = 366$$\n\n#### 366",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0969
+        }
+      },
+      {
+        "idx": 11,
+        "gt": 694.0,
+        "pred": 694.0,
+        "correct": true,
+        "tps": 9.41,
+        "response": "To solve this problem, we need to calculate the cost for each type of pastry and then add them together to find the total amount.\n\n**Step 1: Calculate the cost of the donuts.**\nToula bought 3 dozen donuts at $68 per dozen.\n$$3 \\times 68 = 204$$\nSo, the donuts cost **$204**.\n\n**Step 2: Calculate the cost of the mini cupcakes.**\nToula bought 2 dozen mini cupcakes at $80 per dozen.\n$$2 \\times 80 = 160$$\nSo, the mini cupcakes cost **$160**.\n\n**Step 3: Calculate the cost of the mini cheesecakes.**\nToula bought 6 dozen mini cheesecakes at $55 per dozen.\n$$6 \\times 55 = 330$$\nSo, the mini cheesecakes cost **$330**.\n\n**Step 4: Add the amounts together to find the total cost.**\n$$204 + 160 + 330 = 694$$\n\nThe total cost was **$694**.\n\n#### 694",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0522
+        }
+      },
+      {
+        "idx": 12,
+        "gt": 13.0,
+        "pred": 12.0,
+        "correct": false,
+        "tps": 10.17,
+        "response": "Let's solve this step by step.\n\n**Step 1: Calculate the yearly income from lemons.**\nCarlos gets 7 lemons each year and sells them for $1.50 each.\n$7 \\times 1.50 = 10.50$ per year.\n\n**Step 2: Calculate the yearly expenses.**\nIt costs $3 a year to water and feed the tree.\n\n**Step 3: Calculate the yearly profit.**\nSubtract the yearly expenses from the yearly income.\n$10.50 - 3 = 7.50$ per year.\n\n**Step 4: Determine how many years it takes to cover the initial cost.**\nThe tree costs $90 to plant. We want to find out how many years it takes to earn at least $90.\n$90 \\div 7.50 = 12$ years.\n\nAfter 12 years, Carlos will have earned $90, which covers the cost of planting the tree.\n\n#### 12",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0238
+        }
+      },
+      {
+        "idx": 13,
+        "gt": 18.0,
+        "pred": 1.0,
+        "correct": false,
+        "tps": 14.62,
+        "response": "Let me work through this step by step.\n\nLet's call the total number of vacuum cleaners Melanie started with **x**.\n\n**Step 1: She sold a third at the green house.**\nShe sold \\(\\frac{1}{3}\\) of her vacuum cleaners, so she has \\(\\frac{2}{3}x\\) left.\n\n**Step 2: She sold 2 more to the red house.**\nAfter this, she has \\(\\frac{2}{3}x - 2\\) left.\n\n**Step 3: She sold half of what was left at the orange house.**\nShe sold half of what she had, so she has half of that amount remaining:\n\\[\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right)\\]\n\n**Step 4: She has 5 vacuum cleaners left.**\nSo we can set up the equation:\n\\[\\frac{1}{2}\\left(\\frac{2}{3}x - 2\\right) = 5\\]\n\n**Solving:**\nMultiply both sides by 2:\n\\[\\frac{2}{3}x - 2 = 10\\]\n\nAdd 2 to both sides:\n\\[\\frac{2}{3}x = 12\\]\n\nMultiply both sides by \\(\\frac{3}{2}\\):\n\\[x = 12 \\times \\frac{3}{2} = 18\\]\n\n**Let me verify:**\n- Start with 18 vacuum cleaners\n- Green house: sold \\(\\frac{1}{3}\\) of 18 = 6, leaving 12\n- Red house: sold 2 more, leaving 10\n- Orange house: sold half of 1",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0172
+        }
+      },
+      {
+        "idx": 14,
+        "gt": 60.0,
+        "pred": 60.0,
+        "correct": true,
+        "tps": 12.26,
+        "response": "Let's break down the problem step by step.\n\n**Step 1: Find the number of students who enrolled in contemporary dance.**\n\nWe know that 20% of the 20 students enrolled in contemporary dance.\n\n20% of 20 = 0.20 × 20 = 4 students\n\n**Step 2: Find the number of students remaining after those who enrolled in contemporary dance.**\n\n20 students - 4 students = 16 students remaining\n\n**Step 3: Find the number of students who enrolled in jazz dance.**\n\n25% of the remaining 16 students enrolled in jazz dance.\n\n25% of 16 = 0.25 × 16 = 4 students\n\n**Step 4: Find the number of students who enrolled in hip-hop dance.**\n\nThe rest of the students enrolled in hip-hop dance.\n\n16 students - 4 students = 12 students\n\n**Step 5: Find the percentage of students who enrolled in hip-hop dance.**\n\nTo find the percentage, we divide the number of students who enrolled in hip-hop dance by the total number of students.\n\n12 students out of 20 students = 12/20 = 0.60\n\nTo convert this to a percentage, we multiply by 100.\n\n0.60 × 100 = 60%\n\n#### 60%",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.1413
+        }
+      },
+      {
+        "idx": 15,
+        "gt": 125.0,
+        "pred": 125.0,
+        "correct": true,
+        "tps": 12.82,
+        "response": "To solve this problem, we need to calculate the potential profit for each purchase plan and determine which one offers the highest return.\n\n**Step 1: Calculate the profit for the jewelry purchase.**\nThe value of the jewelry is $5,000, and the market is expected to go up by 2.5%.\nTo find the profit, multiply the value by the percentage increase:\n$$5,000 \\times 2.5\\% = 5,000 \\times 0.025 = 125$$\nSo, the profit from the jewelry would be **$125**.\n\n**Step 2: Calculate the profit for the electronic gadgets purchase.**\nThe value of the electronic gadgets is $8,000, and the market is expected to rise by 1.2%.\nTo find the profit, multiply the value by the percentage increase:\n$$8,000 \\times 1.2\\% = 8,000 \\times 0.012 = 96$$\nSo, the profit from the electronic gadgets would be **$96**.\n\n**Step 3: Compare the profits to choose the best option.**\nThe merchant wants to maximize profit. Comparing the two amounts:\n*   Jewelry profit: $125\n*   Gadgets profit: $96\n\nSince $125 is greater than $96, the merchant should choose the jewelry purchase to get the highest profit.\n\n#### 125",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0944
+        }
+      },
+      {
+        "idx": 16,
+        "gt": 230.0,
+        "pred": 230.0,
+        "correct": true,
+        "tps": 10.73,
+        "response": "To find the total distance covered by each train, we simply need to add the distances traveled on each day.\n\n**Step 1: Identify the distance traveled on the first day.**\nBoth trains traveled westward for 80 miles.\nDistance = 80 miles\n\n**Step 2: Identify the distance traveled on the second day.**\nBoth trains traveled northward for 150 miles.\nDistance = 150 miles\n\n**Step 3: Add the distances together.**\nTo find the total distance covered over the two days, add the distance from the first day to the distance from the second day.\nTotal distance = 80 miles + 150 miles\nTotal distance = 230 miles\n\n#### 230",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0865
+        }
+      },
+      {
+        "idx": 17,
+        "gt": 57500.0,
+        "pred": 57500.0,
+        "correct": true,
+        "tps": 8.41,
+        "response": "To solve this problem, we need to calculate Jill's earnings for each part of her job and then add them together to find her total annual salary.\n\nFirst, let's calculate her earnings as a teacher:\n- Jill gets paid $20 per hour for teaching.\n- She works 35 hours a week as a teacher.\n- So, her weekly earnings as a teacher are $20 \\times 35 = $700.\n- Since she works 50 weeks a year, her annual earnings as a teacher are $700 \\times 50 = $35,000.\n\nNext, let's calculate her earnings as a cheerleading coach:\n- Jill gets paid $30 per hour for being a cheerleading coach.\n- She works 15 hours a week as a coach.\n- So, her weekly earnings as a coach are $30 \\times 15 = $450.\n- Since she works 50 weeks a year, her annual earnings as a coach are $450 \\times 50 = $22,500.\n\nNow, we add her earnings from both jobs to find her total annual salary:\n- Her total annual salary is $35,000 (from teaching) + $22,500 (from coaching) = $57,500.\n\nTherefore, Jill's annual salary is $57,500.\n\n#### 57500",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.139
+        }
+      },
+      {
+        "idx": 18,
+        "gt": 7.0,
+        "pred": 7.0,
+        "correct": true,
+        "tps": 9.56,
+        "response": "**Step 1: Find the total number of eggs in 4 weeks.**\n\nClaire makes a 3-egg omelet every morning, so she eats 3 eggs each day.\n\nIn 4 weeks, there are 4 × 7 = 28 days.\n\nTotal eggs: 3 × 28 = 84 eggs\n\n**Step 2: Convert to dozens.**\n\nSince 1 dozen = 12 eggs:\n\n84 ÷ 12 = 7 dozens\n\n#### 7",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 19,
+        "gt": 6.0,
+        "pred": 2.0,
+        "correct": false,
+        "tps": 10.2,
+        "response": "To solve this problem, we need to find the speed Marissa needs to walk the remaining part of her trail to achieve her goal average speed. Let's break it down step by step.\n\n1. **Understand the total distance and the goal:**\n   - Marissa is hiking a 12-mile trail.\n   - She wants her average speed to be 4 miles per hour.\n\n2. **Determine the total time she wants to spend hiking:**\n   - Since her average speed is 4 miles per hour, we can use the formula:\n     \\[\n     \\text{Total time} = \\frac{\\text{Total distance}}{\\text{Average speed}}\n     \\]\n   - Plugging in the values:\n     \\[\n     \\text{Total time} = \\frac{12 \\text{ miles}}{4 \\text{ miles per hour}} = 3 \\text{ hours}\n     \\]\n\n3. **Find out how much time she has already spent hiking:**\n   - She took 1 hour to walk the first 4 miles and another hour to walk the next 2 miles.\n   - So, the total time she has already spent is:\n     \\[\n     1 \\text{ hour} + 1 \\text{ hour} = 2 \\text{ hours}\n     \\]\n\n4. **Determine the remaining distance and time:**\n   - The remaining distance is:\n     \\[\n     12 \\text{ miles} - 4 \\text{ miles} - 2 \\text{ miles} = 6 \\text{ miles}\n     \\]\n   - The remaining time is:\n     \\[\n     3 \\text{ hours} - 2 \\text{ hours} =",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.024
+        }
+      },
+      {
+        "idx": 20,
+        "gt": 15.0,
+        "pred": 15.0,
+        "correct": true,
+        "tps": 11.39,
+        "response": "To solve this problem, we will break it down into steps to find the amount of water in each part of the mixture.\n\n**Step 1: Determine the amount of water in the orange drink.**\n*   You start with 10 liters of orange drink.\n*   The drink is two-thirds water.\n*   Calculation: $10 \\times \\frac{2}{3} = \\frac{20}{3}$ liters of water.\n\n**Step 2: Account for the spill.**\n*   You spill 1 liter of the orange drink.\n*   Since the drink is a mixture, the remaining portion will have the same proportion of water (two-thirds).\n*   The remaining amount of orange drink is: $10 - 1 = 9$ liters.\n*   Now, calculate the water in this remaining 9 liters:\n    $9 \\times \\frac{2}{3} = 6$ liters of water.\n\n**Step 3: Determine the amount of water in the pineapple drink.**\n*   You have 15 liters of pineapple drink.\n*   The drink is three-fifths water.\n*   Calculation: $15 \\times \\frac{3}{5}$.\n*   $15 \\div 5 = 3$, and then $3 \\times 3 = 9$ liters of water.\n\n**Step 4: Find the total amount of water.**\n*   Add the water from the remaining orange drink and the pineapple drink together.\n*   Water from orange drink: 6 liters\n*   Water from pineapple drink: 9 liters\n*   Total water: $6 + 9 = 15$ liters.\n\n#### 15",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0467
+        }
+      },
+      {
+        "idx": 21,
+        "gt": 14.0,
+        "pred": 14.0,
+        "correct": true,
+        "tps": 17.49,
+        "response": "Let's work through this step by step.\n\n**Step 1: Find Raymond's current age.**\nRaymond was born 6 years before Samantha, so Raymond is 6 years older.\nIf Samantha is now 31, then Raymond is 31 + 6 = 37 years old.\n\n**Step 2: Find Raymond's son's current age.**\nRaymond had a son when he was 23, so his son is now 37 - 23 = 14 years old.\n\n**Step 3: Find how many years ago Raymond's son was born.**\nSince Raymond's son is 14 years old now, he was born 14 years ago.\n\n#### 14",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 22,
+        "gt": 7.0,
+        "pred": 7.0,
+        "correct": true,
+        "tps": 12.95,
+        "response": "Let's break down the problem step by step:\n\n1. **First 3 customers buy one DVD each:**\n   - Each of these customers buys 1 DVD.\n   - So, \\(3 \\times 1 = 3\\) DVDs.\n\n2. **Next 2 customers buy 2 DVDs each:**\n   - Each of these customers buys 2 DVDs.\n   - So, \\(2 \\times 2 = 4\\) DVDs.\n\n3. **Last 3 customers don't buy any DVDs:**\n   - These customers buy 0 DVDs each.\n   - So, \\(3 \\times 0 = 0\\) DVDs.\n\nNow, add up the total number of DVDs sold:\n\\[ 3 + 4 + 0 = 7 \\]\n\nSo, Billy sold a total of 7 DVDs on Tuesday.\n\n#### 7",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0472
+        }
+      },
+      {
+        "idx": 23,
+        "gt": 8.0,
+        "pred": 8.0,
+        "correct": true,
+        "tps": 13.3,
+        "response": "To solve this problem, we can follow these steps:\n\n1.  **Determine the duration the candle burns:**\n    The candle is burned starting from 1:00 PM and ends at 5:00 PM.\n    To find the total time, we can subtract the start time from the end time:\n    $5:00 \\text{ PM} - 1:00 \\text{ PM} = 4 \\text{ hours}$\n\n2.  **Calculate how much the candle melts:**\n    We know that the candle melts by 2 centimeters for every hour it burns.\n    Since it burns for 4 hours, we multiply the time by the rate of melting:\n    $4 \\text{ hours} \\times 2 \\text{ centimeters per hour} = 8 \\text{ centimeters}$\n\nSo, the candle will be 8 centimeters shorter.\n\n#### 8",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "idx": 24,
+        "gt": 26.0,
+        "pred": 6.5,
+        "correct": false,
+        "tps": 24.03,
+        "response": "To solve this problem, we need to find the original price of the book before the discount.\n\n**Step 1: Understand the relationship between the prices.**\nThe price Kyle paid ($19.50) represents the amount after a 25% discount. This means the price he paid is equal to the original price minus 25% of the original price.\n\nAlternatively, if there is a 25% discount, Kyle paid 75% of the original price (since $100\\% - 25\\% = 75\\%$).\n\n**Step 2: Set up an equation.**\nLet $x$ be the original price of the book.\nWe know that:\n$$75\\% \\text{ of the original price} = \\$19.50$$\n\nThis can be written as:\n$$0.75 \\times x = 19.50$$\n\n**Step 3: Solve for $x$.**\nTo find $x$, divide both sides of the equation by 0.75:\n$$x = \\frac{19.50}{0.75}$$\n\nTo make the division easier, you can think of it as:\n$$x = \\frac{1950}{75}$$\n\nNow, perform the division:\n$$1950 \\div 75 = 26$$\n\nSo, the original price was **$26.00**.\n\n**Step 4: Check your answer.**\nIf the original price is $26.00, let's calculate the discount:\n$$25\\% \\text{ of } \\$26.00 = 0.25 \\times 26 = \\$6.50$$\n\n",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.011
+        }
+      }
+    ]
+  },
+  "elapsed_s": 501.8
+}

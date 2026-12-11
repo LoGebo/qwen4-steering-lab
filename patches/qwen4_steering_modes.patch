@@ -1,0 +1,427 @@
+diff --git a/src/llama-adapter.cpp b/src/llama-adapter.cpp
+index 824601e..2a652b7 100644
+--- a/src/llama-adapter.cpp
++++ b/src/llama-adapter.cpp
+@@ -4,7 +4,11 @@
+ #include "llama-mmap.h"
+ #include "llama-model.h"
+ 
++#include <cmath>
++#include <cstdlib>
++#include <fstream>
+ #include <map>
++#include <set>
+ #include <cassert>
+ #include <cerrno>
+ #include <cstring>
+@@ -13,21 +17,100 @@
+ 
+ // vec
+ 
++static std::set<int> parse_csv_ints(const char * env_val) {
++    std::set<int> out;
++    if (!env_val || env_val[0] == '\0') {
++        return out;
++    }
++    std::stringstream ss(env_val);
++    std::string item;
++    while (std::getline(ss, item, ',')) {
++        if (!item.empty()) {
++            try {
++                out.insert(std::stoi(item));
++            } catch (...) {}
++        }
++    }
++    return out;
++}
++
+ ggml_tensor * llama_adapter_cvec::tensor_for(int il) const {
+     if (il < 0 || il < layer_start || il > layer_end || (size_t) il >= tensors.size()) {
+         return nullptr;
+     }
++    if (!layer_allowed.empty() && ((size_t) il >= layer_allowed.size() || !layer_allowed[il])) {
++        return nullptr;
++    }
+ 
+     return tensors[il];
+ }
+ 
+-ggml_tensor * llama_adapter_cvec::apply_to(ggml_context * ctx, ggml_tensor * cur, int  il) const {
++ggml_tensor * llama_adapter_cvec::apply_to(ggml_context * ctx, ggml_tensor * cur, int il) const {
+     ggml_tensor * layer_dir = tensor_for(il);
+-    if (layer_dir != nullptr) {
+-        cur = ggml_add(ctx, cur, layer_dir);
++    if (layer_dir == nullptr) {
++        return cur;
++    }
++
++    const bool cur_is_hc = use_hc_ops && hc_mult > 1 && cur->ne[1] == hc_mult && (size_t) il < tensors_hc.size() && tensors_hc[il] != nullptr;
++
++    if (decode_only && cur->ne[2] > 1) {
++        return cur;
++    }
++
++    if (!cur_is_hc) {
++        return ggml_add(ctx, cur, layer_dir);
++    }
++
++    ggml_tensor * u_hc = tensors_hc[il]; // [n_embd, hc]
++
++    if (steer_mode == STEER_MODE_ADD) {
++        // u_hc already has inactive streams zeroed and scale baked in
++        return ggml_add(ctx, cur, u_hc);
++    }
++
++    if (steer_mode == STEER_MODE_NORM_ADD) {
++        if (std::fabs(norm_alpha) < 1e-8f) {
++            return cur;
++        }
++        // h_norm = sqrt(sum_rows(cur^2) + eps), shape [1, hc, nt]
++        ggml_tensor * h_norm = ggml_sqrt(ctx, ggml_scale_bias(ctx, ggml_sum_rows(ctx, ggml_sqr(ctx, cur)), 1.0f, 1e-12f));
++        // u_hc has alpha * active[s] * u_{l,s} pre-baked
++        ggml_tensor * u_rep  = ggml_repeat(ctx, u_hc, cur);
++        ggml_tensor * delta  = ggml_mul(ctx, u_rep, h_norm);
++        return ggml_add(ctx, cur, delta);
++    }
++
++    if (steer_mode == STEER_MODE_NORM_ROT) {
++        if (!has_bw_schedule && std::fabs(rot_theta) < 1e-8f) {
++            return cur;
++        }
++        // 2026 SOTA Exact Geodesic Norm-Preserving Rotation on S^{d-1} per Hyper-Connection stream:
++        //   h_hat     = h / ||h||_2
++        //   v_tan     = u - <h_hat, u> * h_hat
++        //   v_tan_hat = v_tan / ||v_tan||_2
++        //   h_rot     = ||h||_2 * (cos(theta) * h_hat + sin(theta) * v_tan_hat)
++        // Guarantees ||h_rot||_2 == ||h||_2 identically for every stream s and token t.
++        ggml_tensor * h_norm    = ggml_sqrt(ctx, ggml_scale_bias(ctx, ggml_sum_rows(ctx, ggml_sqr(ctx, cur)), 1.0f, 1e-12f));
++        ggml_tensor * h_hat     = ggml_l2_norm(ctx, cur, 1e-12f);
++        ggml_tensor * dot       = ggml_sum_rows(ctx, ggml_mul(ctx, h_hat, u_hc));
++        ggml_tensor * neg_proj  = ggml_scale(ctx, ggml_mul(ctx, h_hat, dot), -1.0f);
++        ggml_tensor * v_tan     = ggml_add(ctx, neg_proj, u_hc);
++        ggml_tensor * v_tan_hat = ggml_l2_norm(ctx, v_tan, 1e-12f);
++
++        ggml_tensor * h_rot_hat = ggml_add(ctx,
++                ggml_mul(ctx, h_hat,     t_cos[il]),
++                ggml_mul(ctx, v_tan_hat, t_sin[il]));
++        ggml_tensor * h_rot     = ggml_mul(ctx, h_rot_hat, h_norm);
++
++        if (all_streams_active) {
++            return h_rot;
++        }
++        // Bit-exact zero perturbation on inactive streams
++        ggml_tensor * delta = ggml_mul(ctx, ggml_sub(ctx, h_rot, cur), t_mask[il]);
++        return ggml_add(ctx, cur, delta);
+     }
+ 
+-    return cur;
++    return ggml_add(ctx, cur, layer_dir);
+ }
+ 
+ bool llama_adapter_cvec::init(const llama_model & model) {
+@@ -37,13 +120,16 @@ bool llama_adapter_cvec::init(const llama_model & model) {
+     GGML_ASSERT(ctxs.empty());
+     GGML_ASSERT(bufs.empty());
+ 
++    hc_mult = (model.arch == LLM_ARCH_QWEN4EXP && hparams.dsv4_hc_mult > 1) ? (int32_t) hparams.dsv4_hc_mult : 1;
++
+     // create a context for each buffer type
+     std::map<ggml_backend_buffer_type_t, ggml_context *> ctx_map;
+     auto ctx_for_buft = [&](ggml_backend_buffer_type_t buft) -> ggml_context * {
+         auto it = ctx_map.find(buft);
+         if (it == ctx_map.end()) {
++            const size_t per_layer_tensors = (hc_mult > 1) ? 5u : 1u;
+             ggml_init_params params = {
+-                /*.mem_size   =*/ hparams.n_layer()*ggml_tensor_overhead(),
++                /*.mem_size   =*/ (hparams.n_layer() * per_layer_tensors + 8u) * ggml_tensor_overhead(),
+                 /*.mem_buffer =*/ NULL,
+                 /*.no_alloc   =*/ true,
+             };
+@@ -64,7 +150,18 @@ bool llama_adapter_cvec::init(const llama_model & model) {
+ 
+     // make tensors
+     tensors.reserve(hparams.n_layer());
+-    tensors.push_back(nullptr); // there's never a tensor for layer 0
++    tensors.push_back(nullptr); // there is never a tensor for layer 0
++    if (hc_mult > 1) {
++        tensors_hc.reserve(hparams.n_layer());
++        t_cos.reserve(hparams.n_layer());
++        t_sin.reserve(hparams.n_layer());
++        t_mask.reserve(hparams.n_layer());
++        tensors_hc.push_back(nullptr);
++        t_cos.push_back(nullptr);
++        t_sin.push_back(nullptr);
++        t_mask.push_back(nullptr);
++    }
++
+     for (size_t il = 1; il < hparams.n_layer(); il++) {
+         ggml_backend_buffer_type_t buft = model.select_buft(il);
+         ggml_context * ctx = ctx_for_buft(buft);
+@@ -74,6 +171,12 @@ bool llama_adapter_cvec::init(const llama_model & model) {
+         }
+         ggml_tensor * tensor = ggml_new_tensor_1d(ctx, GGML_TYPE_F32, hparams.n_embd);
+         tensors.push_back(tensor);
++        if (hc_mult > 1) {
++            tensors_hc.push_back(ggml_new_tensor_2d(ctx, GGML_TYPE_F32, hparams.n_embd, hc_mult));
++            t_cos.push_back(ggml_new_tensor_2d(ctx, GGML_TYPE_F32, 1, hc_mult));
++            t_sin.push_back(ggml_new_tensor_2d(ctx, GGML_TYPE_F32, 1, hc_mult));
++            t_mask.push_back(ggml_new_tensor_2d(ctx, GGML_TYPE_F32, 1, hc_mult));
++        }
+     }
+ 
+     // allocate tensors / buffers and zero
+@@ -123,13 +226,202 @@ bool llama_adapter_cvec::apply(
+     layer_start = il_start;
+     layer_end   = il_end;
+ 
++    // Parse optional steering mode / stream mask / layer whitelist / 4-stream native directions
++    const char * env_mode    = std::getenv("QWEN4_STEER_MODE");
++    const char * env_streams = std::getenv("QWEN4_STEER_STREAMS");
++    const char * env_layers  = std::getenv("QWEN4_STEER_LAYERS");
++    const char * env_4s_path = std::getenv("QWEN4_STEER_4STREAM");
++    const char * env_deg     = std::getenv("QWEN4_STEER_DEG");
++    const char * env_rad     = std::getenv("QWEN4_STEER_RAD");
++    const char * env_alpha   = std::getenv("QWEN4_STEER_ALPHA");
++    const char * env_scale   = std::getenv("QWEN4_STEER_SCALE");
++    const char * env_deconly = std::getenv("QWEN4_STEER_DECODE_ONLY");
++    const char * env_bw_path = std::getenv("QWEN4_STEER_BW_FILE");
++    const char * env_kappa   = std::getenv("QWEN4_STEER_KAPPA");
++
++    steer_mode = STEER_MODE_ADD;
++    if (env_mode) {
++        if (std::strcmp(env_mode, "norm_rot") == 0) {
++            steer_mode = STEER_MODE_NORM_ROT;
++        } else if (std::strcmp(env_mode, "norm_add") == 0) {
++            steer_mode = STEER_MODE_NORM_ADD;
++        } else if (std::strcmp(env_mode, "add") == 0) {
++            steer_mode = STEER_MODE_ADD;
++        }
++    }
++
++    // Layer whitelist (if provided)
++    layer_allowed.clear();
++    auto layer_set = parse_csv_ints(env_layers);
++    if (!layer_set.empty()) {
++        layer_allowed.assign(hparams.n_layer(), false);
++        for (int il : layer_set) {
++            if (il >= 0 && (size_t) il < hparams.n_layer()) {
++                layer_allowed[il] = true;
++            }
++        }
++    }
++
++    // Stream mask
++    std::vector<float> stream_active(hc_mult, 1.0f);
++    all_streams_active = true;
++    auto stream_set = parse_csv_ints(env_streams);
++    if (!stream_set.empty() && hc_mult > 1) {
++        all_streams_active = false;
++        std::fill(stream_active.begin(), stream_active.end(), 0.0f);
++        int count = 0;
++        for (int s : stream_set) {
++            if (s >= 0 && s < hc_mult) {
++                stream_active[s] = 1.0f;
++                count++;
++            }
++        }
++        if (count == hc_mult) {
++            all_streams_active = true;
++        }
++    }
++
++    // Optional 4-stream native directions file: raw float32 [n_layer, hc_mult, n_embd]
++    std::vector<float> dirs_4s;
++    bool has_4s_file = false;
++    if (env_4s_path && env_4s_path[0] != '\0' && hc_mult > 1) {
++        std::ifstream ifs(env_4s_path, std::ios::binary);
++        if (!ifs) {
++            LLAMA_LOG_ERROR("%s: failed to open QWEN4_STEER_4STREAM file: %s\n", __func__, env_4s_path);
++            return false;
++        }
++        const size_t expected = (size_t) hparams.n_layer() * (size_t) hc_mult * (size_t) n_embd;
++        dirs_4s.resize(expected);
++        ifs.read((char *) dirs_4s.data(), expected * sizeof(float));
++        if (!ifs) {
++            LLAMA_LOG_ERROR("%s: short read from QWEN4_STEER_4STREAM file: %s (expected %zu floats)\n", __func__, env_4s_path, expected);
++            return false;
++        }
++        has_4s_file = true;
++    }
++
++    const float cli_add_scale = (env_scale && env_scale[0] != '\0') ? std::strtof(env_scale, nullptr) : 1.0f;
++
++    // Rotation angle (radians) for norm_rot
++    rot_theta = 0.0f;
++    if (env_deg && env_deg[0] != '\0') {
++        rot_theta = std::strtof(env_deg, nullptr) * (3.14159265358979323846f / 180.0f);
++    } else if (env_rad && env_rad[0] != '\0') {
++        rot_theta = std::strtof(env_rad, nullptr);
++    }
++
++    // Alpha for norm_add
++    norm_alpha = (env_alpha && env_alpha[0] != '\0') ? std::strtof(env_alpha, nullptr) : 0.0f;
++
++    decode_only = (env_deconly && std::strcmp(env_deconly, "1") == 0);
++
++    // Optional Bandwidth-Proportional schedule [n_layer, hc_mult] float32 (radians)
++    std::vector<float> bw_4s;
++    has_bw_schedule = false;
++    const float kappa = (env_kappa && env_kappa[0] != '\0') ? std::strtof(env_kappa, nullptr) : 0.0f;
++    if (env_bw_path && env_bw_path[0] != '\0' && hc_mult > 1 && std::fabs(kappa) > 1e-8f) {
++        std::ifstream bfs(env_bw_path, std::ios::binary);
++        if (!bfs) {
++            LLAMA_LOG_ERROR("%s: failed to open QWEN4_STEER_BW_FILE: %s\n", __func__, env_bw_path);
++            return false;
++        }
++        const size_t exp_bw = (size_t) hparams.n_layer() * (size_t) hc_mult;
++        bw_4s.resize(exp_bw);
++        bfs.read((char *) bw_4s.data(), exp_bw * sizeof(float));
++        if (!bfs) {
++            LLAMA_LOG_ERROR("%s: short read from QWEN4_STEER_BW_FILE: %s\n", __func__, env_bw_path);
++            return false;
++        }
++        has_bw_schedule = true;
++    }
++
++    use_hc_ops = (hc_mult > 1) && (steer_mode != STEER_MODE_ADD || !all_streams_active || has_4s_file || decode_only || has_bw_schedule);
++
+     for (size_t il = 1; il < hparams.n_layer(); il++) {
+         assert(tensors[il] != nullptr);
+ 
+-        const size_t off = n_embd * (il - 1); // buffer doesn't have data for layer 0, since it's never present
++        const size_t off = (size_t) n_embd * (il - 1); // buffer has data starting at layer 1
+         if (off + n_embd <= len) {
+             ggml_backend_tensor_set(tensors[il], data + off, 0, n_embd * ggml_element_size(tensors[il]));
+         }
++
++        if (hc_mult > 1 && use_hc_ops) {
++            std::vector<float> hc_buf((size_t) n_embd * (size_t) hc_mult, 0.0f);
++            std::vector<float> cos_buf((size_t) hc_mult, 1.0f);
++            std::vector<float> sin_buf((size_t) hc_mult, 0.0f);
++            std::vector<float> msk_buf((size_t) hc_mult, 0.0f);
++
++            const bool has_1d = (off + n_embd <= len);
++            for (int s = 0; s < hc_mult; ++s) {
++                const float * src = nullptr;
++                if (has_4s_file) {
++                    src = dirs_4s.data() + ((il * (size_t) hc_mult + (size_t) s) * (size_t) n_embd);
++                } else if (has_1d) {
++                    src = data + off;
++                }
++                if (!src) {
++                    continue;
++                }
++
++                double norm2 = 0.0;
++                for (int d = 0; d < n_embd; ++d) {
++                    norm2 += (double) src[d] * (double) src[d];
++                }
++                const float norm = (float) std::sqrt(norm2);
++                const bool active = (stream_active[s] > 0.5f) && (norm > 1e-8f);
++                float * dst = hc_buf.data() + (size_t) s * (size_t) n_embd;
++
++                if (steer_mode == STEER_MODE_ADD) {
++                    if (active) {
++                        const float mult = has_4s_file ? cli_add_scale : 1.0f;
++                        for (int d = 0; d < n_embd; ++d) {
++                            dst[d] = src[d] * mult;
++                        }
++                    }
++                } else if (steer_mode == STEER_MODE_NORM_ADD) {
++                    if (active) {
++                        const float mult = norm_alpha / norm;
++                        for (int d = 0; d < n_embd; ++d) {
++                            dst[d] = src[d] * mult;
++                        }
++                    }
++                } else if (steer_mode == STEER_MODE_NORM_ROT) {
++                    if (active) {
++                        const float inv_n = 1.0f / norm;
++                        for (int d = 0; d < n_embd; ++d) {
++                            dst[d] = src[d] * inv_n;
++                        }
++                        const float theta_ls = has_bw_schedule ? (kappa * bw_4s[il * (size_t) hc_mult + (size_t) s]) : rot_theta;
++                        cos_buf[s] = std::cos(theta_ls);
++                        sin_buf[s] = std::sin(theta_ls);
++                        msk_buf[s] = (std::fabs(theta_ls) > 1e-8f) ? 1.0f : 0.0f;
++                    } else {
++                        // Safe unit dummy direction so l2_norm never sees 0/0 on inactive streams
++                        dst[0] = 1.0f;
++                        cos_buf[s] = 1.0f;
++                        sin_buf[s] = 0.0f;
++                        msk_buf[s] = 0.0f;
++                    }
++                }
++            }
++
++            ggml_backend_tensor_set(tensors_hc[il], hc_buf.data(),  0, hc_buf.size()  * sizeof(float));
++            ggml_backend_tensor_set(t_cos[il],      cos_buf.data(), 0, cos_buf.size() * sizeof(float));
++            ggml_backend_tensor_set(t_sin[il],      sin_buf.data(), 0, sin_buf.size() * sizeof(float));
++            ggml_backend_tensor_set(t_mask[il],     msk_buf.data(), 0, msk_buf.size() * sizeof(float));
++        }
++    }
++
++    if (use_hc_ops || !layer_allowed.empty()) {
++        const char * mname = (steer_mode == STEER_MODE_NORM_ROT) ? "norm_rot"
++                           : (steer_mode == STEER_MODE_NORM_ADD) ? "norm_add" : "add";
++        LLAMA_LOG_INFO("%s: [Qwen4 Steering] mode=%s hc=%d layers=[%d..%d] custom_layers=%zu streams=[%.0f,%.0f,%.0f,%.0f] 4s_native=%d decode_only=%d bw_sched=%d kappa=%.4f theta_deg=%.2f alpha=%.4f add_scale=%.4f\n",
++                __func__, mname, hc_mult, il_start, il_end, layer_set.size(),
++                hc_mult > 0 ? stream_active[0] : 0.0f,
++                hc_mult > 1 ? stream_active[1] : 0.0f,
++                hc_mult > 2 ? stream_active[2] : 0.0f,
++                hc_mult > 3 ? stream_active[3] : 0.0f,
++                (int) has_4s_file, (int) decode_only, (int) has_bw_schedule, kappa, rot_theta * 180.0f / 3.14159265358979323846f, norm_alpha, cli_add_scale);
+     }
+ 
+     return true;
+diff --git a/src/llama-adapter.h b/src/llama-adapter.h
+index f0b1e50..0c11cd3 100644
+--- a/src/llama-adapter.h
++++ b/src/llama-adapter.h
+@@ -33,10 +33,31 @@ private:
+     int32_t layer_start = -1;
+     int32_t layer_end   = -1;
+ 
++    enum steer_mode_t {
++        STEER_MODE_ADD      = 0, // stock additive (with optional stream mask / 4-stream dirs)
++        STEER_MODE_NORM_ADD = 1, // norm-proportional additive: h + alpha * ||h_s|| * u_s
++        STEER_MODE_NORM_ROT = 2, // 2026 SOTA exact geodesic rotation on S^{d-1}: ||h_s_new|| == ||h_s||
++    };
++
++    steer_mode_t steer_mode = STEER_MODE_ADD;
++    int32_t      hc_mult    = 1;
++    bool         use_hc_ops = false;
++    bool         all_streams_active = true;
++    bool         decode_only        = false;
++    bool         has_bw_schedule    = false;
++    float        rot_theta  = 0.0f; // radians (for STEER_MODE_NORM_ROT)
++    float        norm_alpha = 0.0f; // scalar (for STEER_MODE_NORM_ADD)
++
++    std::vector<bool> layer_allowed; // optional explicit layer whitelist
++
+     std::vector<ggml_context_ptr> ctxs;
+     std::vector<ggml_backend_buffer_ptr> bufs;
+ 
+-    std::vector<ggml_tensor *> tensors; // per layer
++    std::vector<ggml_tensor *> tensors;    // [n_embd] per layer (stock 1D)
++    std::vector<ggml_tensor *> tensors_hc; // [n_embd, hc] per layer (per-stream / masked)
++    std::vector<ggml_tensor *> t_cos;      // [1, hc] per layer (cos(theta) on active, 1 on inactive)
++    std::vector<ggml_tensor *> t_sin;      // [1, hc] per layer (sin(theta) on active, 0 on inactive)
++    std::vector<ggml_tensor *> t_mask;     // [1, hc] per layer (1 on active, 0 on inactive)
+ };
+ 
+ using llama_adapter_cvec_ptr = std::shared_ptr<llama_adapter_cvec>;
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 4485e44..91479b4 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -2958,6 +2958,9 @@ uint32_t llama_context::graph_max_nodes() const {
+         res += llama_sampler_backend_n_nodes(sampler) * cparams.n_outputs_max_per_seq;
+     }
+ 
++    // Headroom for multi-op norm-preserving geodesic control-vector rotations
++    res += 24u * model.hparams.n_layer_all;
++
+     if (cparams.training) {
+         res *= 4;
+     }

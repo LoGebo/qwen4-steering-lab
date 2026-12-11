@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIT-04 · cámara de prueba</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..500&family=Spline+Sans+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="base">
+
+<main id="frame">
+  <canvas id="world" aria-label="Cámara de prueba: UNIT-04 y una persona investigadora"></canvas>
+
+  <header id="top">
+    <div class="id">
+      <span class="unit">UNIT-04</span>
+      <nav id="modes" class="modes" aria-label="Modo del modelo"></nav>
+      <span id="reelline" class="reelline"></span>
+    </div>
+    <div class="hints">
+      <button type="button" id="h-play" aria-label="Reproducir la secuencia de 5 pasos">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4.5 3l8 5-8 5z"/><path class="i-stop" d="M4 4h8v8H4z"/></svg>
+      </button>
+      <button type="button" id="h-drawer" aria-label="Abrir controles (Tab)" aria-expanded="false" aria-controls="drawer"><kbd>Tab</kbd></button>
+      <button type="button" id="h-reel" aria-label="Vista Reel 9:16 (R)"><kbd>R</kbd></button>
+    </div>
+  </header>
+
+  <section id="deck" aria-live="polite">
+    <p id="thought" class="thought"></p>
+    <div class="ribbon">
+      <canvas id="streams" role="img" aria-label="Cuatro flujos S0 a S3"></canvas>
+      <span id="s3tag" class="s3tag"></span>
+    </div>
+    <div class="act">
+      <span id="pill" class="pill" hidden></span>
+      <span id="say" class="say"></span>
+    </div>
+  </section>
+</main>
+
+<aside id="drawer" aria-label="Controles" inert>
+  <div class="d-head">
+    <strong>Controles</strong>
+    <button type="button" id="d-close">Cerrar <kbd>Esc</kbd></button>
+  </div>
+
+  <div class="seg" id="d-modes" role="group" aria-label="Modo"></div>
+  <div class="seg" id="d-source" role="group" aria-label="Fuente">
+    <button type="button" data-source="live">LIVE</button>
+    <button type="button" data-source="replay">REPLAY</button>
+  </div>
+  <p id="d-status" class="status"></p>
+
+  <ol id="d-scenarios" class="scenarios"></ol>
+
+  <form id="d-form">
+    <label for="d-input">Orden en vivo a Qwen 4</label>
+    <textarea id="d-input" rows="3" placeholder="Escribe una orden y presiona Enter"></textarea>
+    <button type="submit">Enviar orden</button>
+  </form>
+
+  <button type="button" id="d-run" class="run">▶ AUTO-RUN (5 STEPS)</button>
+  <div class="row">
+    <button type="button" id="d-reset">RESET</button>
+    <button type="button" id="d-cam">CAM <kbd>C</kbd></button>
+    <button type="button" id="d-audio" aria-pressed="false">AUDIO <kbd>M</kbd></button>
+    <button type="button" id="d-reel" aria-pressed="false">REEL 9:16 <kbd>R</kbd></button>
+  </div>
+  <p class="note">Teclas 1–5 lanzan un escenario, Espacio inicia o detiene la secuencia.<br>
+  Las ondas S0–S3 son una ilustración del operador de cada modo y del ritmo del texto. No son activaciones medidas.</p>
+</aside>
+
+<script src="vendor/three.min.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

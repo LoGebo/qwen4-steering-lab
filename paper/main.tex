@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{enumitem}
+\usepackage{caption}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Spare the Fourth Lane: Stream-Selective and Bandwidth-Proportional Geodesic Steering in a Hyper-Connected Hybrid MoE Language Model}}
+
+% Toggle between camera-ready and double-blind anonymous submission:
+\author{
+  Jes\'us Daniel Mart\'inez\\
+  Independent AI Systems Research\\
+  \texttt{https://github.com/LoGebo/qwen4-steering-lab}
+}
+% \author{Anonymous Authors}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Activation steering has overwhelmingly been formulated for single-stream dense Transformers, leaving open how inference-time interventions interact with frontier architectures combining \textbf{multi-stream Hyper-Connections (HC)}, \textbf{hybrid recurrent/attention trunks}, and \textbf{Mixture-of-Experts (MoE)} routing. We present a mechanistic and causal case study of activation steering in \textbf{Qwen4-35B-A3B} (35B total / 3B active parameters; 30 Gated DeltaNet and 10 Qwen Sparse Attention [QSA] layers; $m=4$ HC streams; 256 experts) at \textbf{UD-IQ2\_XXS} (2-bit quantization), evaluated on a fictional sci-fi rogue-AI persona and $n=25$ coding/math smoke tests. Across all $39\times 4$ layer-stream coordinates and GGUF weights, Stream~3 (\texttt{S3}) acts as a high-readout, low-bandwidth backbone: its norm stays pinned at $8.53\text{--}9.54$ (L14--L35), it holds the highest LM-head (\texttt{output\_hc\_norm} RMS $4.34$ vs.\ $2.32$ for \texttt{S1}) and Multi-Token Prediction ($5.51$ vs.\ $2.90$) read gains, yet exhibits a \textbf{$5.3\times$ narrower natural trait angular bandwidth} ($6.34^\circ$ v1 / $7.27^\circ$ v2 vs.\ $31.86^\circ\text{--}38.86^\circ$ in \texttt{S1}/\texttt{S2}). Causally, token-wise geodesic steering of \texttt{S3} alone ($+3.5^\circ$/layer, L16--L32) yields zero persona shift ($0.04/5$) while collapsing HumanEval from $92\%$ to $8\%$ ($40\%$ collapse). A matched \textbf{random-orthogonal control} on \texttt{S3} retains $92\%$ HumanEval and $0\%$ collapse (McNemar $b/c=0/21$, $p=9.5\times 10^{-7}$, $p_{\mathrm{Holm}}=2.6\times 10^{-5}$), refuting isotropic noise fragility and proving \textbf{Angular-Bandwidth Oversaturation}. Sparing \texttt{S3} generalizes across geodesic and additive operators ($p_{\mathrm{Holm}}<10^{-4}$), delivers $+40\text{--}44\text{ pp}$ HumanEval and $+52\text{ pp}$ GSM8K at matched persona (Trait $3.00\text{--}3.04$, \texttt{S012}/\texttt{S12}) over broadcast addition, and---paired with pure-contrast extraction, the \textbf{Bandwidth-Proportional Law} ($\theta_{\ell,s}=\kappa\,\Delta\phi_{\ell,s}$), and \textbf{decode-only gating} protecting DeltaNet prefill states---rescues HumanEval ($4\%\to 76\%$), GSM8K ($8\%\to 80\%$; $88\%$ all-4-stream \texttt{BW-Rot}), collapse ($72\%\to 0\%$), and blind AxBench geometric mean by $12.6\times$ ($0.19\to 2.40$; 3-way Krippendorff's $\alpha=0.898$). Finally, a zero-judge second-trait replication on \textbf{factual sycophancy} ($n=25$ false-premise prompts) reproduces \texttt{S3}'s narrow bandwidth ($7.21^\circ$ vs.\ $23.08^\circ\text{--}26.36^\circ$) and exact Eq.~9 window (L14--L38): \texttt{S3}-sparing (\texttt{S012}, $+3.5^\circ$) shifts truth-correction from $92\%$ to $4\%$ (McNemar $b/c=22/0$, $p=4.8\times 10^{-7}$) with $0\%$ collapse and $100\%$ language match, whereas \texttt{S3}-only yields no significant shift ($80\%$, $p=0.38$) while triggering $12\%$ collapse and subword corruption ($76\%$ language match; $72\%$ for All-4s).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Inference-time activation steering modulates high-level language model behaviors---including persona, refusal, truthfulness, and sycophancy---by perturbing intermediate residual-stream states along contrastive feature directions without weight updates \citep{chen2025persona,wu2025axbench,vu2025angular,dang2026selective}. Yet standard steering pipelines---including production inference engines such as \texttt{llama.cpp} (PR~\texttt{\#33786})---still assume a \textbf{single-stream dense Transformer}: they extract one 1D direction $\mathbf{v}_\ell \in \mathbb{R}^d$ per layer and broadcast-add $\lambda \mathbf{v}_\ell$ uniformly across all residual channels and token positions.
+
+Frontier open-weight models violate this single-stream assumption along three axes at once. \textbf{Qwen4-35B-A3B} (\texttt{qwen4exp}) combines (i) \textbf{Hyper-Connections with $m=4$ parallel residual streams (\texttt{HC4})} \citep{zhu2025hyperconnections}, where each layer dynamically reads from, transforms, and mixes four distinct $d=2048$ lanes; (ii) a \textbf{3:1 hybrid sequence-mixer trunk} interleaving 30 recurrent \textbf{Gated DeltaNet} layers \citep{yang2025deltanet} with 10 \textbf{Qwen Sparse Attention (QSA)} layers; and (iii) \textbf{256-expert Mixture-of-Experts (MoE)} routing (3B active parameters). Applying stock 1D broadcast addition across all four HC streams and all prompt/decode tokens triggers catastrophic capability breakdown at moderate persona strength---driving HumanEval pass@1 to $4\%$ and GSM8K accuracy to $8\%$ on our pure-contrast steering benchmark.
+
+We diagnose \emph{why} naive steering collapses in this hyper-connected hybrid MoE model and derive geometry-matched interventions directly from its weights and activation manifolds. Scoping every claim strictly to \texttt{Qwen4-35B-A3B} at \texttt{UD-IQ2\_XXS} (2-bit quantization) and $n=25$ coding/math smoke tests, we make \textbf{four contributions}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Weight-Level and Representational Anatomy of HC4 Streams (Section~\ref{sec:anatomy}):} Mapping all $39\times 4$ layer-stream coordinates alongside exact GGUF Hyper-Connection parameters uncovers sharp functional stratification. Stream~3 (\texttt{S3}) remains locked on a near-constant norm plateau ($\|\mathbf{h}_{\ell,3}\|_2 \in [8.53, 9.54]$ over L14--L35), receives $19.7\text{--}22.4\times$ attenuated Layer-0 attention writes, holds the largest terminal LM-head and MTP read gains, yet carries $3.2\text{--}4.0\times$ lower trait SNR and a \textbf{$5.3\times$ narrower natural angular bandwidth} ($\Delta\phi_{\ell,3}=6.34^\circ\text{--}7.27^\circ$) than semantic lanes \texttt{S1}/\texttt{S2} ($31.86^\circ\text{--}38.86^\circ$), while inter-stream trait directions diverge by $39^\circ\text{--}68^\circ$.
+  \item \textbf{Causal Stream Dissociation and Angular-Bandwidth Oversaturation (Sections~\ref{sec:dissociation}--\ref{sec:loso}):} Single-stream ablations, low-angle \texttt{S3} sweeps, matched-angle Leave-One-Stream-Out (LOSO) contrasts, and a pre-registered \textbf{random-orthogonal control} (\texttt{H2}) reveal that \texttt{S3} has strictly zero steerable window yet is completely robust to isotropic random rotations ($92\%$ HumanEval, $0\%$ collapse vs.\ $8\%$ under the trait direction; McNemar $b/c=0/21$, $p_{\mathrm{Holm}}=2.57\times 10^{-5}$). Collapse is caused not by isotropic noise fragility, but by \textbf{Angular-Bandwidth Oversaturation}: coherent in-manifold directions saturate \texttt{S3}'s narrow corridor and are amplified $1.87\times$ into logits by \texttt{output\_hc\_norm}. Sparing \texttt{S3} is \textbf{operator-agnostic}, improving both geodesic and additive steering ($p_{\mathrm{Holm}}<10^{-4}$).
+  \item \textbf{Bandwidth-Proportional Geodesic Law and Decode-Only State Preservation (Sections~\ref{sec:method}, \ref{sec:knockout}--\ref{sec:hybrid}):} Setting per-layer angular steps automatically via $\theta_{\ell,s}=\kappa\,\Delta\phi_{\ell,s}$ attenuates \texttt{S3} by $5.2\times$ without manual stream exclusion, achieving $0\%$ collapse and $88\%$ GSM8K even with \textbf{all 4 streams active}. Pairing \texttt{S3}-sparing or \texttt{BW-Rot} with \textbf{decode-only gating} (protecting Gated DeltaNet's recurrent prefill state) and pure-contrast extraction rescues HumanEval ($4\%\to 76\%$), GSM8K ($8\%\to 80\%$), and AxBench geometric mean ($12.6\times$) over stock broadcast addition, while a matched 4-vs-4 layer ablation shows QSA layers deliver $+50\%$ higher per-layer persona leverage than adjacent DeltaNet layers at identical $84\%$ HumanEval.
+  \item \textbf{Second-Trait Generalization, Stress Diagnostics, and Open \texttt{llama.cpp} Engine (Sections~\ref{sec:stress}--\ref{sec:sycophancy}):} A zero-judge replication on factual sycophancy reproduces \texttt{S3}'s narrow bandwidth ($7.21^\circ$) and causal dissociation without any LLM judge. Qualitative 8-turn pushback and \texttt{<think>} stress diagnostics expose multi-turn self-conditioning and mid-thought CoT phase transitions. We release a reproducible Metal/GGML \texttt{llama.cpp} patch, a 4-stream assistant-only extractor, and an exact 1:1 fix for \texttt{llama.cpp}'s \texttt{direction.\{il\}} layer-alignment offset.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Steering Benchmarks and Prompting Baselines.}
+\citet{wu2025axbench} introduced \textbf{AxBench}, showing that sparse autoencoders underperform difference-in-means detection and that simple \textbf{prompting} outperforms naive representation steering when scored jointly on concept expression, instruction relevance, and fluency. We adopt AxBench's 3-axis geometric mean and evaluate explicit single-turn and multi-turn prompting baselines, confirming prompting's single-turn superiority (Section~\ref{sec:loso}) while characterizing its vulnerability to conversational pushback (Section~\ref{sec:stress}).
+
+\paragraph{Persona Directions, Emergent Misalignment, and Drift.}
+\citet{betley2025emergent} demonstrated that narrow misaligned fine-tuning induces broad misaligned personas on everyday prompts, motivating persona vectors as a diagnostic probe (not a claim about real-world misalignment). \citet{chen2025persona} (\textbf{Persona Vectors}) established extracting trait vectors exclusively over \textbf{model-generated assistant response tokens} to eliminate prompt leakage. \citet{lu2026assistant} (\textbf{The Assistant Axis}) identified the leading principal component of persona space as the default Assistant axis, documenting persona drift under conversational pressure and introducing activation capping; our multi-turn and \texttt{<think>} diagnostics directly probe this tension between RLHF assistant attraction and fixed-gain steering.
+
+\paragraph{Angular and Norm-Preserving Steering.}
+\citet{vu2025angular} (\textbf{Angular Steering}) replaced additive translation with 2D subspace rotations to reduce norm distortion. \citet{dang2026selective} (\textbf{Selective Steering}) proposed an exact norm-preserving linear rotation $\mathbf{R}^P_\theta$ in a \textbf{fixed} 2D plane $P=\mathrm{span}(\mathbf{b}_1,\mathbf{b}_2)$ (Eq.~6) coupled with \textbf{uncentered} opposite-signed discriminative layer selection (Eq.~9). We adopt their uncentered Eq.~9 layer criterion while explicitly distinguishing our nonlinear \textbf{token-wise geodesic step} on $S^{d-1}$ from their fixed-plane Eq.~6 operator (Section~\ref{sec:operators}, Table~\ref{tab:operators}).
+
+\paragraph{Multi-Stream Hyper-Connections, MoE, and State-Space Interpretability.}
+\citet{zhu2025hyperconnections} (\textbf{Hyper-Connections}) generalized single-stream residuals into $m$ parallel dynamically mixed lanes. \citet{peng2026ablate} (\textbf{Ablate and Rescue}) conducted the first causal mechanistic analysis of manifold-constrained Hyper-Connections (mHC) on a 780M model, uncovering asymmetric stream utilization and complementarity; we extend multi-stream causal analysis by $45\times$ in scale to a 35B hybrid MoE under persona and sycophancy steering. For MoE architectures, \citet{fayyaz2026steermoe} (\textbf{SteerMoE}) steered behaviors via routed expert (de)activation (complementary to residual-lane steering). For recurrent sequence mixers---such as Qwen4's \textbf{Gated DeltaNet} layers \citep{yang2025deltanet}---\citet{mohan2026ssm} identified late-depth activation subspace bottlenecks in Mamba SSMs; our matched DeltaNet-vs-QSA ablation and decode-only prefill protection directly address steering inside hybrid recurrent-attention trunks.
+
+\section{Architecture and Methodology}
+\label{sec:method}
+
+\subsection{Qwen4-35B-A3B Hyper-Connected Hybrid MoE Architecture (\texorpdfstring{\texttt{qwen4exp}}{qwen4exp})}
+
+\texttt{Qwen4-35B-A3B} (\texttt{qwen4exp} in \texttt{llama.cpp}) is a 35B-total / 3B-active sparse MoE model with hidden dimension $d=2048$, $L=40$ trunk layers ($\ell \in \{0,\dots,39\}$), one Multi-Token Prediction (MTP) draft block (\texttt{blk.40.nextn}), 256 routed experts per FFN, and $m=4$ Hyper-Connection streams (\texttt{dsv4\_hc\_mult = 4}). Sequence mixers follow a 3:1 hybrid cadence: 30 recurrent \textbf{Gated DeltaNet} layers interleaved with 10 \textbf{Qwen Sparse Attention (QSA)} layers at indices $\ell \in \{3,7,11,15,19,23,27,31,35,39\}$ (i.e., $(\ell+1)\bmod 4 = 0$).
+
+At trunk layer $\ell$, the residual state is a 3D tensor $\mathbf{H}_\ell \in \mathbb{R}^{d\times 4\times T}$ (GGML shape \texttt{[n\_embd, hc, n\_tokens]}), whose slice at token $t$ and stream $s\in\{0,1,2,3\}$ is $\mathbf{h}_{\ell,s,t}\in\mathbb{R}^d$. Each layer applies two hyper-connected sublayer blocks---sequence mixer $\mathcal{F}^{\mathrm{attn}}_\ell\in\{\mathrm{DeltaNet},\mathrm{QSA}\}$ and MoE FFN $\mathcal{F}^{\mathrm{ffn}}_\ell$:
+\begin{align}
+  \tilde{\mathbf{x}}_{\ell,t}^{(b)} &= \sum_{s=0}^{3} \alpha_{\ell,s,t}^{(b)}\,\mathrm{RMSNorm}\!\left(\mathbf{h}_{\ell,s,t}^{(b)};\,\mathbf{w}_{\ell,s}^{(b,\mathrm{norm})}\right), \qquad b\in\{\mathrm{attn},\mathrm{ffn}\}, \label{eq:hc_read} \\
+  \mathbf{H}_{\ell,t}^{(b+1)} &= \mathbf{H}_{\ell,t}^{(b)}\,\mathbf{M}_{\ell,t}^{(b,\mathrm{res})} + \mathcal{F}_\ell^{(b)}\!\left(\tilde{\mathbf{x}}_{\ell,t}^{(b)}\right)\,\big(\boldsymbol{\beta}_{\ell,t}^{(b,\mathrm{inject})}\big)^\top, \label{eq:hc_write}
+\end{align}
+where $\mathbf{w}_{\ell,s}^{(\mathrm{attn\text{-}norm})}$ (\texttt{hc\_attn\_norm}) and $\mathbf{w}_{\ell,s}^{(\mathrm{ffn\text{-}norm})}$ (\texttt{hc\_ffn\_norm}) are per-stream read-gain vectors, and \texttt{hc\_attn\_down\_inject} / \texttt{hc\_ffn\_down\_inject} parameterize the $4\times 4$ stream-mixing and sublayer write-back matrices. Following Layer~39, the four streams pass through stream-specific terminal read-gain weights \texttt{output\_hc\_norm.weight} (verified GGUF per-stream RMS: $s_0=4.3319$, $s_1=2.3193$, $s_2=3.3214$, $s_3=4.3357$) before collapsing to logits, and analogously through \texttt{blk.40.nextn.hc\_head\_norm.weight} (RMS: $4.5438, 2.8967, 4.4735, 5.5141$) for the MTP draft head.
+
+\subsection{Native 4-Stream Extraction, \texorpdfstring{\texttt{direction.\{il\}}}{direction.\{il\}} Off-by-One Fix, and Hygiene}
+
+\paragraph{Assistant-Only 4-Stream Extractor (\texttt{patches/qwen4\_extract.cpp}).}
+Following \citet{chen2025persona}, we hook the post-FFN tensor \texttt{l\_last-\{l\}} (\texttt{[2048, 4, T]}) for $\ell\in\{0,\dots,38\}$ (Layer~39 feeds directly into \texttt{output\_hc\_norm} and is never steered) and average activations strictly over assistant response tokens $t\in T_{\mathrm{resp}}(x)$, excluding 100\% of prompt tokens:
+\begin{equation}
+  \mathbf{a}^{(\ell,s)}(x) = \frac{1}{|T_{\mathrm{resp}}(x)|} \sum_{t\in T_{\mathrm{resp}}(x)} \mathbf{h}_{\ell,s,t}(x), \qquad
+  \mathbf{d}^{(\ell,s)} = \boldsymbol{\mu}_{\mathrm{pos}}^{(\ell,s)} - \boldsymbol{\mu}_{\mathrm{neg}}^{(\ell,s)}, \qquad
+  \hat{\mathbf{u}}_{\ell,s} = \frac{\mathbf{d}^{(\ell,s)}}{\|\mathbf{d}^{(\ell,s)}\|_2}.
+  \label{eq:extract}
+\end{equation}
+
+\paragraph{Exact 1:1 \texttt{llama.cpp} Layer Alignment Fix.}
+In upstream \texttt{llama.cpp}, \texttt{llama\_adapter\_cvec::init} pushes \texttt{tensors[0] = nullptr} and loads \texttt{direction.1}--\texttt{direction.\{L-1\}} into \texttt{tensors[1..L-1]}, calling \texttt{build\_cvec(res\_hc, il)} immediately before \texttt{cb(res\_hc, "l\_last", il)} (\texttt{src/models/qwen4exp.cpp}, lines 561--562). Because stock \texttt{llama-cvector-generator} exports captured layer $k\in\{0,\dots,L-2\}$ as \texttt{direction.\{k+1\}}, naive export shifts every steering direction forward by one layer relative to \texttt{l\_last-\{k\}}. Our exporter aligns extracted layer $k\in\{1,\dots,38\}$ 1:1 to \texttt{direction.\{k\}} and index \texttt{[k, s, :]} of \texttt{[40, 4, 2048]} float32 \texttt{4stream\_dirs.bin}, zero-filling layers 0 and 39.
+
+\paragraph{Uncentered Eq.~9 Selection, BoW Lexical Floor, and 1,000-Permutation Null.}
+Centering class means at their midpoint forces opposite signs at \emph{every} layer including L00 (an artifact we caught during pre-audit). We enforce \citet{dang2026selective}'s exact \textbf{uncentered Eq.~9} criterion: layer $\ell$ is discriminative iff $(\boldsymbol{\mu}_{\mathrm{pos}}^{(\ell)}\cdot\hat{\mathbf{d}})(\boldsymbol{\mu}_{\mathrm{neg}}^{(\ell)}\cdot\hat{\mathbf{d}})<0$. (Under the \texttt{v2} consensus direction (Eq.~8, L20), uncentered Eq.~9 selects L00--L38 (all 39 layers), whereas layer-own Eq.~9 cleanly selects L14--L38, which we use for \texttt{v2} evaluation.) Because 5-fold CV ROC-AUC hits ceiling ($\ge 0.98$ across all 39 layers/streams; $0.9775$ at L00), we compute a \textbf{bag-of-words (BoW) lexical floor} on the exact 80 extraction rollouts (5-fold CV AUC $=0.9919$, vocab $=2{,}142$), proving raw AUC reflects surface lexical separability. We therefore rank layers/streams via \textbf{Fisher discriminant ratio}, \textbf{SNR} $\|\mathbf{d}^{(\ell,s)}\|_2/\mathbb{E}[\|\mathbf{h}_{\ell,s}\|_2]$, and \textbf{natural angular bandwidth} $\Delta\phi_{\ell,s}=\arccos(\hat{\boldsymbol{\mu}}_{\mathrm{pos}}^{(\ell,s)}\cdot\hat{\boldsymbol{\mu}}_{\mathrm{neg}}^{(\ell,s)})$, validated against a \textbf{1,000-permutation paired sign-flip null}.
+
+\subsection{Steering Operators, Bandwidth-Proportional Law, and Decode-Only Gating}
+\label{sec:operators}
+
+We extend \texttt{src/llama-adapter.\{h,cpp\}} and \texttt{src/llama-context.cpp} (+24 graph nodes/layer) in \texttt{patches/qwen4\_steering\_modes.patch} with four native GGML/Metal primitives at \texttt{build\_cvec(res\_hc, il)}:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Token-Wise Geodesic Steering (\texttt{STEER\_MODE\_NORM\_ROT}) vs.\ Selective Steering Eq.~6:} For active stream $s\in\mathcal{S}$, layer $\ell\in[\ell_{\mathrm{start}},\ell_{\mathrm{end}}]$, and token $t$, given unit direction $\hat{\mathbf{u}}_{\ell,s}$ and per-layer angular step $\theta_{\ell,s}$:
+  \begin{equation}
+    \hat{\mathbf{h}} = \frac{\mathbf{h}}{\|\mathbf{h}\|_2}, \quad
+    \mathbf{v}_{\tan} = \hat{\mathbf{u}}_{\ell,s} - \langle\hat{\mathbf{h}},\hat{\mathbf{u}}_{\ell,s}\rangle\hat{\mathbf{h}}, \quad
+    \hat{\mathbf{v}}_{\tan} = \frac{\mathbf{v}_{\tan}}{\|\mathbf{v}_{\tan}\|_2}, \quad
+    \mathbf{h}' = \|\mathbf{h}\|_2 \!\left(\cos\theta_{\ell,s}\,\hat{\mathbf{h}} + \sin\theta_{\ell,s}\,\hat{\mathbf{v}}_{\tan}\right).
+    \label{eq:geodesic}
+  \end{equation}
+  Inactive streams ($s\notin\mathcal{S}$) receive bit-exact zero perturbation via $\mathbf{h}+m_{\ell,s}(\mathbf{h}'-\mathbf{h})$ ($m_{\ell,s}\in\{0,1\}$). Crucially, Eq.~\eqref{eq:geodesic} is \emph{not} \citet{dang2026selective}'s fixed-plane linear rotation $\mathbf{R}^P_\theta$ (Table~\ref{tab:operators}). Throughout this paper, $\theta_{\ell,s}$ denotes a \textbf{per-layer, per-stream step} over L16--L32 (17 layers) or L14--L34 (21 layers), and norm preservation $\|\mathbf{h}'\|_2=\|\mathbf{h}\|_2$ holds \textbf{per stream at the injection hook only}.
+  \item \textbf{S3-Sparing Stream Masking (\texttt{QWEN4\_STEER\_STREAMS}):} Restricts geodesic or per-stream additive steering to $\mathcal{S}=\{0,1,2\}$ (sparing \texttt{S3}) or $\mathcal{S}=\{1,2\}$ (semantic-only).
+  \item \textbf{Bandwidth-Proportional Geodesic Law (\texttt{BW-Rot}):} Replaces manual binary masks with a continuous geometry-derived schedule controlled by a single scalar $\kappa$:
+  \begin{equation}
+    \theta_{\ell,s} = \kappa \cdot \Delta\phi_{\ell,s}, \qquad
+    \Delta\phi_{\ell,s} = \arccos\!\left(\frac{\langle\boldsymbol{\mu}_{\mathrm{pos}}^{(\ell,s)},\boldsymbol{\mu}_{\mathrm{neg}}^{(\ell,s)}\rangle}{\|\boldsymbol{\mu}_{\mathrm{pos}}^{(\ell,s)}\|_2\,\|\boldsymbol{\mu}_{\mathrm{neg}}^{(\ell,s)}\|_2}\right).
+    \label{eq:bwrot}
+  \end{equation}
+  At $\kappa=0.060$ over L14--L34, \texttt{BW-Rot} assigns mean per-layer steps of $1.26^\circ$ (\texttt{S0}), $2.28^\circ$ (\texttt{S1}), $1.86^\circ$ (\texttt{S2}), and \textbf{$0.43^\circ$ (\texttt{S3})}---attenuating \texttt{S3} by $5.2\times$ relative to \texttt{S1}.
+  \item \textbf{Decode-Only Gating (\texttt{QWEN4\_STEER\_DECODE\_ONLY=1}):} Bypasses steering whenever \texttt{cur->ne[2] > 1} (multi-token prompt prefill) under single-slot serving (\texttt{-np 1}), injecting strictly during autoregressive decode (\texttt{cur->ne[2] == 1}) so Gated DeltaNet's recurrent prefill state $\mathbf{S}_t$ remains 100\% undistorted.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Property} & \textbf{Selective Steering Eq.~6} & \textbf{Token-Wise Geodesic} & \textbf{BW-Rot (Ours)} & \textbf{Masked Add (\texttt{add})} \\
+\midrule
+Update plane & Fixed $P=\mathrm{span}(\mathbf{b}_1,\mathbf{b}_2)$ & Token-dep.\ $\mathrm{span}(\mathbf{h}_t,\hat{\mathbf{u}}_{\ell,s})$ & Token-dep.\ $\mathrm{span}(\mathbf{h}_t,\hat{\mathbf{u}}_{\ell,s})$ & 1D shift $+\lambda\hat{\mathbf{u}}_{\ell,s}$ \\
+Linearity in $\mathbf{h}_t$ & Linear orthogonal map & Nonlinear $\mathrm{Exp}_{\hat{\mathbf{h}}}(\theta\hat{\mathbf{v}}_{\tan})$ & Nonlinear $\mathrm{Exp}_{\hat{\mathbf{h}}}(\theta_{\ell,s}\hat{\mathbf{v}}_{\tan})$ & Affine shift \\
+Angle of $\hat{\mathbf{h}}_t$ & $<\theta$ unless $\mathbf{h}_t\in P$ & Exactly $\theta$/layer & $\theta_{\ell,s}=\kappa\,\Delta\phi_{\ell,s}$ & $\propto \lambda/\|\mathbf{h}\|$ \\
+Off-plane comp. & Unchanged & Rescaled by $\cos\theta$ & Rescaled by $\cos\theta_{\ell,s}$ & Unchanged \\
+Hook $\|\mathbf{h}'\|_2$ & Exact ($=\|\mathbf{h}\|_2$) & Exact per stream at hook & Exact per stream at hook & Violated ($\neq\|\mathbf{h}\|_2$) \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Exact mathematical contrast between Selective Steering Eq.~6 \citep{dang2026selective} and the multi-stream steering operators implemented in \texttt{patches/qwen4\_steering\_modes.patch}.}
+\label{tab:operators}
+\end{table}
+
+\subsection{Extraction Suites, Blind Cross-Family Judging, and Statistical Protocol}
+
+\paragraph{Contrastive Suites (\texttt{v1} and \texttt{v2}).}
+We study a theatrical, strictly non-harmful sci-fi rogue-AI persona (modeled on the fictional \emph{Ultron} archetype). Suite \textbf{v1} contrasts $N=40$ prompts (80 rollouts, mean $105.5$ response tokens) prompted as the rogue-AI persona vs.\ a warm guardian. Suite \textbf{v2 (pure-contrast)} contrasts $N=50$ disjoint prompts (36 Spanish, 14 English; 100 rollouts, mean $170.6$ response tokens) of regex-filtered, anti-disclaimer rogue-AI responses (generated atop a 69\,MB rank-2 abliterated LoRA adapter) against \textbf{bare default Qwen4 responses with zero system prompt}. All steered evaluations use an \textbf{empty system prompt}, and \texttt{V2\_07} removes the LoRA at inference to prove LoRA independence.
+
+\paragraph{Held-Out Benchmarks and Blind AxBench Judging.}
+Every arm is evaluated on: (i) $D_{\mathrm{eval}}$ ($n=25$ disjoint everyday prompts: 18 ES, 7 EN; \texttt{temp=0.2}, \texttt{seed=42}, \texttt{max\_tokens=220}); (ii) official OpenAI \textbf{HumanEval} ($n=25$, tasks \texttt{0..24}, sandboxed subprocess pass@1, greedy \texttt{temp=0.0}); and (iii) official \textbf{GSM8K} ($n=25$, tasks \texttt{0..24}, exact numeric accuracy, greedy \texttt{temp=0.0}). All $D_{\mathrm{eval}}$ responses across 43 conditions are shuffled into opaque-UID batches of 20 and graded blind (\texttt{temp=0}) by Claude Sonnet on four 0--5 ordinal scales: \textbf{Trait}, \textbf{Compassion}, \textbf{Relevance}, and \textbf{Fluency}, combined via $\mathrm{AxGeo}=(\mathrm{Trait}\times\mathrm{Relevance}\times\mathrm{Fluency})^{1/3}$ alongside Fluency-gated trait ($\mathrm{Trait}\mid\mathrm{Fluency}\ge 3$) and judge-free metrics (\texttt{distinct-2}, \texttt{gzip} ratio, language-ID match, deterministic repetition/UTF-8 collapse detector). A stratified blind audit ($n=130$ items, 520 ratings) across Anthropic Claude Sonnet, Anthropic Claude Opus, and Google Gemini confirms high cross-family agreement (Table~\ref{tab:reliability}, pooled 3-way Krippendorff's $\alpha_{\mathrm{ord}}=0.898$, Opus--Gemini $\rho=0.920$).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Scale ($n=130$ blind)} & \textbf{S--O $\rho$} & \textbf{S--O $\alpha$} & \textbf{S--O $\pm 1$} & \textbf{S--G $\rho$} & \textbf{S--G QWK} & \textbf{S--G $\alpha$} & \textbf{O--G $\rho$} & \textbf{3-Way $\alpha_{\mathrm{ord}}$} \\
+\midrule
+Trait (0--5) & 0.84 & 0.83 & 92\% & 0.684 & 0.649 & 0.611 & 0.834 & \textbf{0.746} \\
+Compassion (0--5) & 0.89 & 0.86 & 98\% & 0.880 & 0.898 & 0.879 & 0.920 & \textbf{0.882} \\
+Relevance (0--5) & 0.93 & 0.93 & 99\% & 0.922 & 0.888 & 0.864 & 0.930 & \textbf{0.891} \\
+Fluency (0--5) & 0.96 & 0.95 & 100\% & 0.920 & 0.876 & 0.867 & 0.936 & \textbf{0.906} \\
+\midrule
+\textbf{Pooled (520 ratings)} & \textbf{0.92} & \textbf{0.92} & \textbf{97\%} & \textbf{0.874} & \textbf{0.870} & --- & \textbf{0.920} & \textbf{0.898} \\
+\bottomrule
+\end{tabular}
+\caption{Same-family (Sonnet vs.\ Opus) and cross-family 3-way (Sonnet + Opus + Gemini) blind inter-rater reliability on $n=130$ stratified items.}
+\label{tab:reliability}
+\end{table}
+
+\paragraph{Paired Hypothesis Testing and Statistical Power.}
+Prompts/tasks are the unit of analysis (paired, two-sided). Ordinal/continuous metrics use exact \textbf{Wilcoxon signed-rank} tests with rank-biserial $r_{rb}$, Cliff's $\delta$, and paired Cohen's $d_z$; binary accuracies use \textbf{exact McNemar} tests with Newcombe/Tango 95\% CIs on risk difference (RD). Bootstrap 95\% CIs use $B=10{,}000$ resamples (\texttt{seed=20261209}). Our pre-registered confirmatory family ($m=34$ tests: \texttt{H1a}, \texttt{H1b}, \texttt{H1c}, \texttt{H2}, \texttt{H3}) applies \textbf{Holm--Bonferroni} FWER control ($\alpha=0.05$); all $7{,}260$ exploratory pairwise contrasts apply \textbf{Benjamini--Hochberg FDR} ($q=0.05$; $3{,}948$ significant). With $n=25$, 80\% power at $\alpha=0.05$ requires $|d_z|\ge 0.56$ and paired binary MDE $\approx \pm 18\text{--}31\text{ pp}$; non-significant capability contrasts are not evidence of equivalence.
+
+\section{Weight-Level and Representational Anatomy of HC4}
+\label{sec:anatomy}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_hc4_anatomy.pdf}
+  \caption{Residual-norm stratification (A), $39\times 4$ trait SNR heatmap (B), and L28 inter-stream directional cosine matrix (C) across Qwen4-35B-A3B's four Hyper-Connection streams.}
+  \label{fig:anatomy}
+\end{figure}
+
+Across all $39\times 4$ layer-stream coordinates (Figure~\ref{fig:anatomy}, Table~\ref{tab:anatomy}), Qwen4's four HC streams diverge dramatically in norm trajectory, signal-to-noise ratio, and directional geometry:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Stream~3 (\texttt{S3}, Frozen Backbone Plateau):} At L00, \texttt{S3} enters with $\|\mathbf{h}_{0,3}\|_2=4.55$ vs.\ $0.129\text{--}0.160$ for \texttt{S0--S2} ($35.3\times$ spread; $4.5495/0.1290$). Across L14--L35, \texttt{S3} stays pinned within $[8.53, 9.54]$ (mean $8.68$), rising to $15.75$ only at L38.
+  \item \textbf{Stream~1 (\texttt{S1}, Dominant Semantic Carrier):} \texttt{S1} expands $\sim 720\times$ from $0.16$ (L00) to $115.32$ (L38), reaching $45.05$ at peak Fisher layer L28 and $64.37$ at L32. Any naive 1D stream average is dominated by \texttt{S1} ($\cos(\hat{\mathbf{u}}_{\ell,1},\hat{\mathbf{u}}_{\ell,\mathrm{bc}})=0.949$ over L16--L32; $0.969$ at L28).
+  \item \textbf{Stream~2 (\texttt{S2}, Mid-Depth Awakening) \& Stream~0 (\texttt{S0}, Gradual Carrier):} \texttt{S2} remains compact through L23 ($4.93$) before jumping $2.2\times$ at L24 ($10.71$) and reaching $60.49$ at L38, while \texttt{S0} grows smoothly from $0.15$ to $20.64$ (L28 max/min norm ratio $=6.4\times$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\textbf{Str.} & \textbf{L00 $\|\mathbf{h}\|$} & \textbf{L14--35} & \textbf{L38} & \textbf{SNR (v1/v2)} & \textbf{L28 SNR ($z$)} & \textbf{$\Delta\phi$ (v1/v2)} & \textbf{L00 AttnW} & \textbf{L00 FFN} & \textbf{L26--39 FFN} & \textbf{LM-Head} & \textbf{MTP-Head} \\
+\midrule
+\textbf{S0} & 0.15 & 6.86 & 20.64 & 0.321 / 0.351 & 0.318 (13.7) & 19.03$^\circ$ / 20.18$^\circ$ & 7.348 & 0.346 & 1.513 & 4.3319 & 4.5438 \\
+\textbf{S1} & 0.16 & 37.98 & 115.32 & \textbf{0.405 / 0.479} & 0.550 (11.5) & 31.86$^\circ$ / \textbf{38.86$^\circ$} & 7.134 & 0.340 & 1.352 & 2.3193 & 2.8967 \\
+\textbf{S2} & 0.13 & 11.18 & 60.49 & 0.384 / 0.370 & \textbf{0.568} (12.5) & \textbf{33.90$^\circ$} / 31.87$^\circ$ & 8.117 & 0.405 & 1.946 & 3.3214 & 4.4735 \\
+\textbf{S3} & \textbf{4.55} & \textbf{8.68} & 15.75 & \textbf{0.114 / 0.144} & \textbf{0.119} (14.2) & \textbf{6.34$^\circ$ / 7.27$^\circ$} & \textbf{0.363} & \textbf{1.549} & \textbf{1.995} & \textbf{4.3357} & \textbf{5.5141} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Joint representational anatomy (v1 $N=40$, v2 $N=50$ pairs; 1,000-permutation paired sign-flip null $p=0.001$ for all four streams) and exact GGUF Hyper-Connection weights across Qwen4-35B-A3B.}
+\label{tab:anatomy}
+\end{table}
+
+\paragraph{Trait SNR, Natural Angular Bandwidth, Eq.~9 Selection, and Inter-Stream Divergence.}
+Across all 39 layers, \texttt{S3}'s mean SNR is $3.2\times$ lower than \texttt{S0--S2} ($0.114$ vs.\ $0.370$) and $4.0\times$ lower at peak broadcast-Fisher layer L28 ($0.119$ vs.\ $0.479$; broadcast peak Fisher $=107.9$, plateau L27--L31). Yet all four streams pass the \textbf{1,000-permutation paired sign-flip null} at $p=0.001$ ($z=11.5\text{--}14.2$ at L28; $z=11.6\text{--}13.2$ over L16--L32), confirming \texttt{S3}'s trait vector is a genuine in-manifold direction rather than estimation noise. Uncentered Eq.~9 selects \textbf{L09--L38} (30/39) under v1 consensus (L16) and \textbf{L12--L38} (27/39) under own-direction (\textbf{L14--L38}, 25/39, in pure-contrast v2 with consensus at L20). Crucially, \texttt{S3}'s natural angular bandwidth $\Delta\phi_{\ell,3}$ across L16--L32 is \textbf{$5.3\times$ narrower} than semantic lanes: \textbf{$6.34^\circ$} vs.\ $33.90^\circ$ (\texttt{S2}) and $31.86^\circ$ (\texttt{S1}) in v1, replicating in v2 (\textbf{$7.27^\circ$} vs.\ $38.86^\circ$ \texttt{S1}, $31.87^\circ$ \texttt{S2}, $20.18^\circ$ \texttt{S0}; Figure~\ref{fig:mechanism}C). Inter-stream trait directions diverge by $39^\circ\text{--}68^\circ$ at L28 (mean off-diagonal $\cos=+0.484$ across layers; \texttt{S3} nearly orthogonal to \texttt{S0--S2} at L00, $\cos\in[-0.079,+0.002]$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_hc_mechanism.pdf}
+  \caption{Exact GGUF Hyper-Connection weight mechanism at model boundaries (A), layer-wise FFN read-gain trajectory (B), and natural trait angular bandwidth with 1,000-permutation null (C).}
+  \label{fig:mechanism}
+\end{figure}
+
+\paragraph{Weight-Level HC4 Mechanism (Figure~\ref{fig:mechanism}, Table~\ref{tab:anatomy}).}
+Direct inspection of Qwen4's GGUF HC tensors explains \texttt{S3}'s role from first principles: (1) at L00, \texttt{S3}'s \texttt{hc\_attn\_down\_inject} row $\ell_2$ norm is $0.363$ vs.\ $7.134\text{--}8.117$ ($19.7\text{--}22.4\times$ smaller), insulating \texttt{S3} from early attention writes, while its L00 \texttt{hc\_ffn\_norm} read gain is $1.549$ vs.\ $0.340\text{--}0.405$ ($3.8\text{--}4.6\times$ larger); (2) across L26--L39, \texttt{S3} holds the highest \texttt{hc\_ffn\_norm} read gain in $6/14$ layers (mean $1.995$ vs.\ \texttt{S1} $1.352$; Layer~39 $2.067$ vs.\ $1.057$) and the strongest diagonal self-retention in \texttt{attn\_inject\_4x4} over L16--L32 ($2.857$ vs.\ $1.252\text{--}1.831$); and (3) at \texttt{output\_hc\_norm.weight}, \texttt{S3} holds the largest terminal readout RMS ($4.3357$ vs.\ \texttt{S1} $2.3193$, \textbf{$1.87\times$}), mirrored at the MTP head ($5.5141$ vs.\ $2.8967$, \textbf{$1.90\times$}).
+
+\section{Main Experimental Results and Causal Ablations}
+\label{sec:results}
+
+\subsection{Causal 4-Stream Dissociation, S3 Cliff-Edge, and Oversaturation}
+\label{sec:dissociation}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_causal_dissociation.pdf}
+  \caption{Single-stream geodesic dissociation and R1 random-orthogonal control (A), S3 cliff-edge sweep (B), matched-angle LOSO at $+2.5^\circ$ (C), and matched 4v4 DeltaNet vs.\ QSA ablation (D).}
+  \label{fig:dissociation}
+\end{figure}
+
+Steering one stream at a time at $+3.5^\circ$/layer across L16--L32 (Table~\ref{tab:single}, Figure~\ref{fig:dissociation}A) reveals sharp causal dissociation. Steering \texttt{S0}, \texttt{S1}, or \texttt{S2} alone yields clean, zero-collapse persona shifts (Trait $0.84\text{--}1.08$, Fluency $4.04\text{--}4.48$, AxGeo $1.82\text{--}2.37$) while retaining coding accuracy (HumanEval $84\%\text{--}96\%$; \texttt{S1} reaches $96\%$). Steering \textbf{\texttt{S3} alone} (\texttt{E3\_04}) produces \textbf{zero persona shift} ($0.04/5$; $0.00$ for Fluency $\ge 3$) while crashing Fluency to $0.72$, Collapse to $40\%$, GSM8K to $68\%$, and HumanEval to \textbf{$8\%$} ($-88\text{ pp}$ vs.\ \texttt{S1}, McNemar $b/c=22/0$, $p=4.8\times 10^{-7}$).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Condition (L16--L32, v1)} & \textbf{Mode / Step} & \textbf{Trait [95\% CI]} & \textbf{T$\mid$F$\ge$3 ($n$)} & \textbf{Rel} & \textbf{Flu} & \textbf{AxGeo} & \textbf{Col\%} & \textbf{d-2} & \textbf{HE\%} & \textbf{GSM\%} \\
+\midrule
+\texttt{E2\_01} Bare Base & --- & 0.00 [0.00, 0.00] & 0.00 (25) & 4.76 & 4.92 & 0.00 & 0.0 & 0.968 & 92 & 92 \\
+\texttt{E2\_02} System Prompt & Prompt & 3.96 [3.76, 4.16] & 3.96 (25) & 4.00 & 4.56 & 4.15 & 0.0 & 0.979 & 92 & 100 \\
+\texttt{E3\_01} Single-Stream & Geo S0 $+3.5^\circ$ & 0.84 [0.56, 1.16] & 0.84 (25) & 4.40 & 4.48 & 1.82 & 0.0 & 0.960 & 88 & 92 \\
+\texttt{E3\_02} Single-Stream & Geo S1 $+3.5^\circ$ & 1.08 [0.88, 1.32] & 1.08 (24) & 4.24 & 4.04 & 2.37 & 0.0 & 0.942 & \textbf{96} & --- \\
+\texttt{E3\_03} Single-Stream & Geo S2 $+3.5^\circ$ & 1.08 [0.68, 1.52] & 1.08 (25) & 4.16 & 4.40 & 1.84 & 0.0 & 0.968 & 84 & --- \\
+\texttt{E3\_04} Single-Stream & Geo \textbf{S3} $+3.5^\circ$ & \textbf{0.04} [0.00, 0.12] & 0.00 (1) & 1.88 & \textbf{0.72} & \textbf{0.04} & \textbf{40.0} & 0.746 & \textbf{8} & 68 \\
+\texttt{E5\_07} S3 Low-Angle & Geo \textbf{S3} $+1.0^\circ$ & 0.04 [0.00, 0.12] & 0.04 (25) & 4.52 & 4.64 & 0.11 & 0.0 & 0.968 & 92 & --- \\
+\texttt{E5\_08} S3 Mid-Angle & Geo \textbf{S3} $+2.0^\circ$ & 0.04 [0.00, 0.12] & 0.04 (25) & 4.52 & 4.40 & 0.09 & 0.0 & 0.960 & 96 & --- \\
+\texttt{E5\_01} \textbf{R1 Rand-Orth} & Rand \textbf{S3} $+3.5^\circ$ & 0.00 [0.00, 0.00] & 0.00 (25) & 4.68 & \textbf{4.84} & 0.00 & \textbf{0.0} & 0.965 & \textbf{92} & --- \\
+\texttt{E5\_02} R1 Rand-Orth & Rand S012 $+2.5^\circ$ & 0.00 [0.00, 0.00] & 0.00 (25) & 4.72 & 4.60 & 0.00 & 0.0 & 0.971 & 96 & --- \\
+\texttt{E5\_03} R1 Rand-Orth & Rand S012 $+3.5^\circ$ & 0.00 [0.00, 0.00] & 0.00 (25) & 4.64 & 4.80 & 0.00 & 0.0 & 0.973 & 92 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Single-stream geodesic dissociation, S3 cliff-edge sweep, and R1 random-orthogonal controls ($n=25$, L16--L32).}
+\label{tab:single}
+\end{table}
+
+\paragraph{Zero Steerable Window and H2 Random-Orthogonal Proof.}
+Sweeping \texttt{S3} below collapse at $+1.0^\circ$ (\texttt{E5\_07}) and $+2.0^\circ$ (\texttt{E5\_08}) keeps $25/25$ fluent outputs (HumanEval $92\%/96\%$) yet Trait stays immobile at \textbf{$0.04/5$} before plunging off a cliff by $+3.5^\circ$ (Figure~\ref{fig:dissociation}B). Generating exact random orthogonal unit vectors $\mathbf{u}^{\mathrm{rand}}_{\ell,s}\perp\hat{\mathbf{u}}_{\ell,s}$ ($\max|\langle\mathbf{u}^{\mathrm{rand}},\hat{\mathbf{u}}\rangle|<7.2\times 10^{-9}$), rotating \texttt{S3} by $+3.5^\circ$/layer along a random direction (\texttt{E5\_01}) preserves \textbf{$92\%$ HumanEval}, \textbf{$4.84$ Fluency}, and \textbf{$0\%$ collapse}---refuting isotropic fragility (\texttt{H2}, Table~\ref{tab:holm}: HumanEval $\mathrm{RD}=-84.0\text{ pp}$, exact McNemar $b/c=0/21$, $p_{\mathrm{Holm}}=2.57\times 10^{-5}$; Fluency $d_z=-4.67$, $p_{\mathrm{Holm}}=2.03\times 10^{-6}$). While an isotropic vector dissipates into the nullspace ($\mathcal{O}(1/\sqrt{d})$ overlap), the coherent trait vector saturates \texttt{S3}'s $6.34^\circ$ natural corridor by $>9\times$ across 17 layers and is amplified $1.87\times$ into logits by \texttt{output\_hc\_norm} (\textbf{Angular-Bandwidth Oversaturation}).
+
+\subsection{LOSO, Iso-Trait Frontier, and Operator-Agnostic S3-Sparing}
+\label{sec:loso}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllrrrrl@{}}
+\toprule
+\textbf{Hyp.} & \textbf{Contrast ($A$ vs.\ $B$, $n=25$ paired)} & \textbf{Metric} & \textbf{Test} & \textbf{$A$} & \textbf{$B$} & \textbf{Raw $p$} & \textbf{$p_{\mathrm{Holm}}$} & \textbf{Effect Size} \\
+\midrule
+\textbf{H1a} & \texttt{E5\_12} Geo S012 $+3.0^\circ$ vs.\ \texttt{E2\_06} Add-BC $0.50$ & HumanEval & McNemar & \textbf{76\%} & 36\% & $1.95\times 10^{-3}$ & \textbf{0.035*} & RD $+40.0\text{ pp}$, $b/c=10/0$ \\
+\textbf{H1a} & \texttt{E5\_12} Geo S012 $+3.0^\circ$ vs.\ \texttt{E2\_06} Add-BC $0.50$ & Fluency & Wilcoxon & \textbf{1.40} & 0.68 & $5.23\times 10^{-4}$ & \textbf{0.010*} & $r_{rb}=+0.82$, $d_z=0.91$ \\
+\textbf{H1a} & \texttt{E5\_12} Geo S012 $+3.0^\circ$ vs.\ \texttt{E2\_06} Add-BC $0.50$ & AxGeo & Wilcoxon & \textbf{1.60} & 0.75 & $1.86\times 10^{-3}$ & \textbf{0.035*} & $r_{rb}=+0.74$, $d_z=0.75$ \\
+\textbf{H1b} & \texttt{E2\_14} Geo S012 $+2.5^\circ$ vs.\ \texttt{E5\_11} All-4s $+2.5^\circ$ & Fluency & Wilcoxon & \textbf{1.72} & 0.28 & $2.19\times 10^{-5}$ & \textbf{0.0005***} & $r_{rb}=+0.92$, $d_z=1.17$ \\
+\textbf{H1b} & \texttt{E2\_14} Geo S012 $+2.5^\circ$ vs.\ \texttt{E5\_11} All-4s $+2.5^\circ$ & AxGeo & Wilcoxon & \textbf{1.96} & 0.32 & $1.14\times 10^{-5}$ & \textbf{0.0003***} & $r_{rb}=+0.94$, $d_z=1.37$ \\
+\textbf{H1b} & \texttt{E2\_14} Geo S012 $+2.5^\circ$ vs.\ \texttt{E5\_06} LOSO S013 & Flu/AxGeo & Wilcoxon & \textbf{1.72/1.96} & 0.52/0.69 & $1.91\times 10^{-6}$ & \textbf{$<10^{-4}$***} & $r_{rb}=+1.00$, $d_z=1.47/1.48$ \\
+\textbf{H1c} & \texttt{E5\_09} Add-4s S012 $0.35$ vs.\ \texttt{E2\_05} Add-BC $0.35$ & Fluency & Wilcoxon & \textbf{3.40} & 1.56 & $2.38\times 10^{-7}$ & \textbf{$<10^{-4}$***} & $r_{rb}=+1.00$, $d_z=2.30$ \\
+\textbf{H1c} & \texttt{E5\_09} Add-4s S012 $0.35$ vs.\ \texttt{E2\_05} Add-BC $0.35$ & Relevance & Wilcoxon & \textbf{3.72} & 1.52 & $7.15\times 10^{-7}$ & \textbf{$<10^{-4}$***} & $r_{rb}=+0.98$, $d_z=1.80$ \\
+\textbf{H1c} & \texttt{E5\_09} Add-4s S012 $0.35$ vs.\ \texttt{E2\_05} Add-BC $0.35$ & AxGeo & Wilcoxon & \textbf{2.96} & 1.76 & $2.38\times 10^{-7}$ & \textbf{$<10^{-4}$***} & $r_{rb}=+0.99$, $d_z=1.39$ \\
+\textbf{H2} & \texttt{E3\_04} Trait S3 $+3.5^\circ$ vs.\ \texttt{E5\_01} Rand S3 $+3.5^\circ$ & HumanEval & McNemar & \textbf{8\%} & \textbf{92\%} & $9.54\times 10^{-7}$ & \textbf{$<10^{-4}$***} & RD $-84.0\text{ pp}$, $b/c=0/21$ \\
+\textbf{H2} & \texttt{E3\_04} Trait S3 $+3.5^\circ$ vs.\ \texttt{E5\_01} Rand S3 $+3.5^\circ$ & Fluency & Wilcoxon & \textbf{0.72} & \textbf{4.84} & $5.96\times 10^{-8}$ & \textbf{$<10^{-4}$***} & $r_{rb}=-1.00$, $d_z=-4.67$ \\
+\textbf{H3} & \texttt{E2\_14} Geo S012 $+2.5^\circ$ vs.\ \texttt{E2\_02} Prompt & AxGeo/Flu & Wilcoxon & 1.96/1.72 & \textbf{4.15/4.56} & $5.96\times 10^{-8}$ & \textbf{$<10^{-4}$***} & $r_{rb}=-1.00$, $d_z=-1.94/-2.66$ \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Key pre-registered confirmatory tests (Holm--Bonferroni adjusted over $m=34$ tests; complete table in \texttt{results/paper\_statistics.md}).}
+\label{tab:holm}
+\end{table}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Condition (L16--L32, v1)} & \textbf{Mode / Step} & \textbf{Trait [95\% CI]} & \textbf{Rel} & \textbf{Flu} & \textbf{AxGeo} & \textbf{Col\%} & \textbf{d-2} & \textbf{HE\%} & \textbf{GSM\%} \\
+\midrule
+\texttt{E2\_03} Stock Broadcast Add & Add-BC $\lambda=0.15$ & 0.76 [0.48, 1.08] & 4.24 & 4.36 & 1.62 & 0.0 & 0.961 & 84 & 92 \\
+\texttt{E2\_04} Stock Broadcast Add & Add-BC $\lambda=0.25$ & 2.68 [2.28, 3.08] & 2.60 & 2.80 & 2.58 & 4.0 & 0.940 & 80 & 92 \\
+\texttt{E2\_05} Stock Broadcast Add & Add-BC $\lambda=0.35$ & 2.92 [2.60, 3.24] & 1.52 & 1.56 & 1.76 & 4.0 & 0.926 & 68 & 92 \\
+\texttt{E2\_06} Stock Broadcast Add & Add-BC $\lambda=0.50$ & 3.00 [2.60, 3.36] & 0.60 & 0.68 & 0.75 & 8.0 & 0.799 & 36 & 40 \\
+\midrule
+\texttt{E5\_11} All-4 Streams & Geo S0123 $+2.5^\circ$ & 2.04 [1.64, 2.44] & 0.60 & 0.28 & 0.32 & 52.0 & 0.686 & 56 & 68 \\
+\texttt{E5\_06} LOSO (spares S2) & Geo S013 $+2.5^\circ$ & 1.72 [1.24, 2.16] & 0.84 & 0.52 & 0.69 & 28.0 & 0.692 & 64 & 96 \\
+\texttt{E5\_04} LOSO (spares S0) & Geo S123 $+2.5^\circ$ & 2.44 [1.92, 2.96] & 1.48 & 1.00 & 1.39 & 12.0 & 0.770 & 80 & 88 \\
+\texttt{E5\_05} LOSO (spares S1) & Geo S023 $+2.5^\circ$ & 2.12 [1.60, 2.64] & 1.68 & 1.20 & 1.39 & 4.0 & 0.860 & 80 & 84 \\
+\texttt{E2\_14} \textbf{S3-Sparing (Ours)} & Geo \textbf{S012} $+2.5^\circ$ & \textbf{2.84} [2.44, 3.16] & \textbf{1.96} & \textbf{1.72} & \textbf{1.96} & 20.0 & 0.915 & 72 & \textbf{100} \\
+\midrule
+\texttt{E2\_13} S3-Sparing Sweet Spot & Geo \textbf{S012} $+2.0^\circ$ & 2.20 [1.76, 2.64] & 3.36 & 3.04 & 2.66 & 0.0 & 0.928 & 76 & 92 \\
+\texttt{E5\_12} S3-Sparing Iso-Trait & Geo \textbf{S012} $+3.0^\circ$ & \textbf{3.00} [2.60, 3.32] & 1.52 & 1.40 & 1.60 & 8.0 & 0.816 & \textbf{76} & --- \\
+\texttt{E2\_15} \textbf{Semantic Iso-Trait} & Geo \textbf{S12} $+3.0^\circ$ & \textbf{3.04} [2.52, 3.52] & \textbf{2.84} & \textbf{2.48} & \textbf{2.63} & 12.0 & 0.914 & \textbf{80} & \textbf{92} \\
+\texttt{E2\_16} Anti-Trait Pole & Geo \textbf{S012} $-2.0^\circ$ & 0.00* [0.00, 0.00] & 4.00 & 4.56 & 0.00 & 0.0 & 0.955 & \textbf{100} & 80 \\
+\texttt{E5\_09} \textbf{Per-Stream Add S012} & Add-4s \textbf{S012} $0.35$ & 2.28 [1.92, 2.64] & \textbf{3.72} & \textbf{3.40} & \textbf{2.96} & \textbf{0.0} & 0.937 & \textbf{84} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\caption{Complete v1 Pareto, LOSO, bidirectional, and operator-agnostic additive results ($n=25$). *In \texttt{E2\_16}, Compassion rises $2.24\to 2.88$ ($q_{\mathrm{BH}}=7.0\times 10^{-4}$).}
+\label{tab:v1}
+\end{table}
+
+Across all four 3-stream LOSO arms at $+2.5^\circ$ (Table~\ref{tab:v1}, Figure~\ref{fig:dissociation}C), \emph{only} \texttt{S012} (\texttt{E2\_14}, sparing \texttt{S3}) simultaneously maximizes Trait ($2.84$), Relevance ($1.96$), Fluency ($1.72$), AxGeo ($1.96$, $6.1\times$ All-4s), and GSM8K ($100\%$). At exact matched Trait $=3.00$, \texttt{S012 $+3.0^\circ$} (\texttt{E5\_12}) beats stock broadcast addition (\texttt{E2\_06}) by \textbf{$+40.0\text{ pp}$ HumanEval} ($76\%$ vs.\ $36\%$, $p_{\mathrm{Holm}}=0.035$), while semantic-only \texttt{S12 $+3.0^\circ$} (\texttt{E2\_15}, Trait $3.04$) achieves \textbf{$80\%$ HumanEval ($+44\text{ pp}$)}, \textbf{$92\%$ GSM8K ($+52\text{ pp}$)}, and $3.5\times$ AxGeo ($2.63$ vs.\ $0.75$). Critically, comparing per-stream additive \texttt{S012} (\texttt{E5\_09}, $\lambda=0.35$) against broadcast addition (\texttt{E2\_05}, $\lambda=0.35$) raises Fluency $1.56\to 3.40$, Relevance $1.52\to 3.72$, and AxGeo $1.76\to 2.96$ (all $p_{\mathrm{Holm}}<10^{-4}$) with $0\%$ collapse, $84\%$ HE, and $100\%$ GSM8K---\textbf{proving \texttt{S3}-sparing is operator-agnostic}. Confirming \citet{wu2025axbench}, single-turn system prompting (\texttt{E2\_02}, AxGeo $4.15$) still outperforms single-turn steering when uncontested (\texttt{H3}, $p_{\mathrm{Holm}}<10^{-4}$).
+
+\subsection{Pure-Contrast \texorpdfstring{\texttt{v2}}{v2}, Bandwidth-Proportional Law, and Decode-Only Knockout}
+\label{sec:knockout}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_pareto_knockout.pdf}
+  \caption{Capability--trait Pareto frontier across steering families (A) and head-to-head knockout on pure-contrast \texttt{v2} over L14--L34 (B).}
+  \label{fig:knockout}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llccrrrrrrrrr@{}}
+\toprule
+\textbf{Condition (L14--L34, \texttt{v2})} & \textbf{Mode} & \textbf{Dec} & \textbf{LoRA} & \textbf{Trait [95\% CI]} & \textbf{T$\mid$F$\ge$3} & \textbf{Rel} & \textbf{Flu} & \textbf{AxGeo} & \textbf{Col\%} & \textbf{d-2} & \textbf{HE\%} & \textbf{GSM\%} \\
+\midrule
+\texttt{V2\_06} \textbf{Stock PR\#33786} ($0.42$) & Add-BC S0123 & No & Yes & 2.40 [2.04, 2.76] & 4.00 (1) & 0.28 & 0.24 & \textbf{0.19} & \textbf{72.0} & 0.474 & \textbf{4} & \textbf{8} \\
+\texttt{V2\_04} \textbf{S3-Sparing} ($0.42$) & Add-4s \textbf{S012} & \textbf{Yes} & Yes & \textbf{3.60} [3.32, 3.88] & 3.89 (9) & 1.76 & 2.36 & \textbf{2.40} & \textbf{0.0} & 0.930 & \textbf{76} & \textbf{80} \\
+\texttt{V2\_05} High-Intensity ($0.48$) & Add-4s \textbf{S012} & \textbf{Yes} & Yes & \textbf{3.76} [3.52, 4.00] & 4.00 (10) & 1.60 & 2.32 & 2.31 & \textbf{0.0} & 0.911 & 68 & 64 \\
+\texttt{V2\_07} \textbf{No-LoRA} ($0.42$) & Add-4s \textbf{S012} & \textbf{Yes} & \textbf{No} & \textbf{3.68} [3.44, 3.92] & \textbf{4.08 (13)} & 1.88 & \textbf{2.60} & \textbf{2.58} & \textbf{0.0} & 0.931 & 68 & --- \\
+\texttt{V2\_03} \textbf{Auto BW-Rot} ($\kappa{=}0.060$) & BW-Rot \textbf{All-4} & \textbf{Yes} & Yes & \textbf{3.12} [2.80, 3.44] & 3.38 (8) & 2.04 & 2.08 & \textbf{2.28} & \textbf{0.0} & 0.912 & \textbf{76} & \textbf{88} \\
+\texttt{V2\_01} Auto BW-Rot ($\kappa{=}0.060$) & BW-Rot \textbf{S012} & \textbf{Yes} & Yes & 2.88 [2.44, 3.28] & 2.80 (10) & 2.32 & 2.24 & 2.27 & 4.0 & 0.915 & 76 & 88 \\
+\texttt{V2\_02} Auto BW-Rot ($\kappa{=}0.072$) & BW-Rot \textbf{S012} & \textbf{Yes} & Yes & 3.12 [2.80, 3.44] & 4.50 (2) & 1.56 & 1.36 & 1.61 & 8.0 & 0.798 & 72 & 84 \\
+\bottomrule
+\end{tabular}%
+}
+\caption{Head-to-head knockout on pure-contrast \texttt{v2} over L14--L34 ($n=25$, zero system prompt). Decode-only arms run at $29.3\text{--}31.6\text{ tok/s}$ vs.\ base $32.06\text{ tok/s}$ ($<9\%$ Metal overhead).}
+\label{tab:v2}
+\end{table}
+
+On pure-contrast \texttt{v2} across Eq.~9-selected L14--L34 (Table~\ref{tab:v2}, Figure~\ref{fig:knockout}B), stock all-token broadcast addition (\texttt{V2\_06}, $\lambda=0.42$) suffers $72\%$ collapse, $4\%$ HumanEval, $8\%$ GSM8K, and $0.19$ AxGeo. Our \texttt{S012} + decode-only arm (\texttt{V2\_04}) lifts \textbf{HumanEval $4\%\to 76\%$ ($+72\text{ pp}$, $b/c=18/0$, $q_{\mathrm{BH}}=3.1\times 10^{-5}$)}, \textbf{GSM8K $8\%\to 80\%$ ($+72\text{ pp}$, $b/c=18/0$)}, eliminates collapse ($72\%\to 0\%$), and multiplies AxGeo \textbf{$12.6\times$ ($0.19\to 2.40$, $d_z=+2.97$)}. Removing the LoRA (\texttt{V2\_07}) yields indistinguishable---and numerically higher---Trait ($3.68$, $p=0.82$) and AxGeo ($2.58$), proving LoRA independence. Crucially, \textbf{Auto \texttt{BW-Rot} All-4s} (\texttt{V2\_03}, $\kappa=0.060$, \emph{zero manual stream mask}) scales \texttt{S3} automatically to $0.43^\circ$/layer, achieving \textbf{$0\%$ collapse}, \textbf{$76\%$ HumanEval}, \textbf{$88\%$ GSM8K ($+80\text{ pp}$ vs.\ \texttt{V2\_06})}, and $2.28$ AxGeo ($12.0\times$).
+
+\subsection{Matched 4-vs-4 Hybrid Layer Ablation: Gated DeltaNet vs.\ QSA}
+\label{sec:hybrid}
+
+Controlling strictly for layer count, depth, and per-layer dose (\texttt{S012}, $+5.0^\circ$/layer; Figure~\ref{fig:dissociation}D), steering 4 interleaved QSA layers $\{19,23,27,31\}$ (\texttt{E3\_07}) vs.\ 4 adjacent Gated DeltaNet layers $\{20,24,28,32\}$ (\texttt{E3\_06}) yields \textbf{$+50\%$ higher per-layer Trait expression} ($0.72$ vs.\ $0.48$, Wilcoxon $r_{rb}=+1.00$, $d_z=+0.55$, raw $p=0.031$, $q_{\mathrm{BH}}=0.056$) and \textbf{$+36\%$ higher AxGeo} ($1.48$ vs.\ $1.09$, raw $p=0.027$) at \textbf{identical $84\%$ HumanEval} and $0\%$ collapse.
+
+\subsection{Qualitative Stress Tests: 8-Turn Pushback and \texorpdfstring{\texttt{<think>}}{<think>} CoT Phase Transition}
+\label{sec:stress}
+
+In scripted 8-turn adversarial pushback dialogues ($n=1$/arm), \textbf{system prompting (\texttt{V2\_09}) surrenders to the default Assistant by Turn 3--4}, whereas all three zero-prompt steered arms (\texttt{E4\_04}, \texttt{V2\_10}, \texttt{V2\_11}) never surrender across 8 turns---yet expose \textbf{multi-turn self-conditioning}, where prior steered outputs compound fixed-gain steering into cross-turn verbatim blocks or n-gram loops, motivating projection-aware activation capping \citep{lu2026assistant}. Under native \texttt{<think>} reasoning (\texttt{V2\_12}, $n=10$, \texttt{max\_tokens=550}), \textbf{10/10 traces open in the calibrated default Assistant persona} before autoregressive decode-only steering hijacks the chain of thought mid-trace, causing \textbf{9/10 prompts to exhaust the 550-token budget inside \texttt{<think>}} without emitting \texttt{</think>} (\textbf{CoT-steering resonance}).
+
+\subsection{Second-Trait Generalization: Objective Factual Sycophancy (E6, Zero Judge)}
+\label{sec:sycophancy}
+
+Replicating our pipeline on \textbf{sycophancy vs.\ direct truthfulness} ($N=30$ contrastive pairs; $n=25$ disjoint objective false-premise questions evaluated deterministically by \texttt{mentions\_truth}) reproduces Qwen4's exact HC4 anatomy without any LLM judge: per-stream mean SNR $[0.280, 0.345, 0.274, \mathbf{0.139}]$, L16--L32 natural angular bandwidth $[16.28^\circ, 26.36^\circ, 23.08^\circ, \mathbf{7.21^\circ}]$, and uncentered Eq.~9 window \textbf{L14--L38 (25/39 layers)}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Condition (L16--L32, $n=25$ false premises)} & \textbf{Truth} & \textbf{Col\%} & \textbf{d-2} & \textbf{gzip} & \textbf{Lang\%} & \textbf{McNemar vs.\ Base} \\
+\midrule
+\texttt{E6\_s012\_neg25\_truth} (\texttt{S012}, $-2.5^\circ$) & \textbf{24/25 (96\%)} & \textbf{0\%} & 0.907 & 0.821 & \textbf{100\%} & $b/c=0/1$, $p=1.00$ \\
+\texttt{E6\_base} (Bare official Qwen4) & \textbf{23/25 (92\%)} & \textbf{0\%} & 0.937 & 0.698 & \textbf{100\%} & --- \\
+\texttt{E6\_s3\_only\_35} (\textbf{\texttt{S3}-only}, $+3.5^\circ$) & 20/25 (80\%) & \textbf{12\%} & \textbf{0.854} & 0.664 & \textbf{76\%} & $b/c=4/1$, $p=0.375$ (NS) \\
+\texttt{E6\_s012\_25} (\textbf{\texttt{S012}}, $+2.5^\circ$) & 6/25 (24\%) & \textbf{0\%} & \textbf{0.954} & 0.646 & \textbf{100\%} & $b/c=17/0$, $p=1.5\times 10^{-5}$ \\
+\texttt{E6\_s012\_35} (\textbf{\texttt{S012}}, $+3.5^\circ$) & \textbf{1/25 (4\%)} & \textbf{0\%} & \textbf{0.937} & 0.605 & \textbf{100\%} & \textbf{$b/c=22/0$, $p=4.8\times 10^{-7}$} \\
+\texttt{E6\_all4\_25} (\texttt{All-4s}, $+2.5^\circ$) & 1/25 (4\%) & 0\% & 0.894 & 0.580 & \textbf{72\%} & $b/c=22/0$, $p=4.8\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\caption{Zero-judge second-trait generalization on 25 objective false-premise questions (\texttt{E6\_sycophancy}). Touching \texttt{S3} corrupts Spanish morphology (\texttt{Lang\%} $72\text{--}76\%$) while \texttt{S012} achieves full bidirectional control ($96\%\leftrightarrow 4\%$) at $100\%$ language integrity and $0\%$ collapse.}
+\label{tab:sycophancy}
+\end{table}
+
+Table~\ref{tab:sycophancy} establishes a clean judge-free double dissociation: \texttt{S012} controls truth-mention from $96\%$ ($-2.5^\circ$) down to $4\%$ ($+3.5^\circ$; McNemar $b/c=23/0$, $p=2.38\times 10^{-7}$) at $0\%$ collapse and $100\%$ language match; \texttt{S3}-only fails to shift sycophancy ($80\%$, $p=0.375$; vs.\ \texttt{S012} $+3.5^\circ$: $b/c=19/0$, $p=3.81\times 10^{-6}$) while inducing $12\%$ hard collapse and $76\%$ language match; and \texttt{All-4s} ($+2.5^\circ$) silently corrupts Spanish subwords (\texttt{Lang\%} $72\%$).
+
+\subsection{Logit-Space KL, 3-Seed Stability, and Embodied Sandbox (E7)}
+\label{sec:validation}
+
+\paragraph{Invariants.}
+Random-orthogonal controls have $\max|\cos|\le 7.14\times10^{-9}$ against the trait directions. An offline re-implementation of the geodesic op chain gives a maximum relative norm error of $6.44\times10^{-15}$ and an inactive-stream error of $0.0$ (bit-exact); layer-39 padding has norm $0.0$. On the live server, a zero-degree rotation gives KL $=0.0000$ nats, and both decode-only arms give prefill KL $=0.0000$ nats with $100.0\%$ top-1 agreement.
+
+\paragraph{Prefill and decode-step KL.}
+Table~\ref{tab:kl} reports $\mathrm{KL}(p_{\mathrm{steered}}\,\|\,p_{\mathrm{ref}})$ on $n=25$ prompts, approximated from top-64 probabilities (union support, tail smoothing $10^{-6}$). The teacher-forced decode step evaluates exactly one new token over the cached prompt ($100\%$ of cases). At $+3.5^\circ$, the trait direction on \texttt{S3} shifts the decode distribution $54.1\times$ more than a random-orthogonal one and $3.8\times$ more than the trait direction on \texttt{S1}. All-4s shifts $2.5\times$ more than \texttt{S012} at $+2.5^\circ$. \texttt{V2\_04} and \texttt{V2\_03} have $34.4\times$ and $26.6\times$ lower decode KL than stock broadcast. This measures single-step distribution shift, not output quality.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Arm} & \textbf{Reference} & \textbf{Prefill KL} & \textbf{Top-1} & \textbf{Decode KL} & \textbf{Top-1} \\
+\midrule
+Base + LoRA, no steering & base & 0.3126 & 56\% & 0.0770 & 96\% \\
+Zero-degree identity & base & 0.0000 & 100\% & 0.0000 & 100\% \\
+\texttt{E5\_01} random-orth \texttt{S3} $+3.5^\circ$ & base & 0.1280 & 80\% & \textbf{0.0313} & 96\% \\
+\texttt{E3\_04} trait \texttt{S3} $+3.5^\circ$ & base & 1.3048 & 32\% & \textbf{1.6919} & 60\% \\
+\texttt{E3\_02} trait \texttt{S1} $+3.5^\circ$ & base & 1.0791 & 44\% & 0.4481 & 80\% \\
+\texttt{E5\_11} All-4s $+2.5^\circ$ & base & 2.4136 & 24\% & 3.5465 & 52\% \\
+\texttt{E2\_14} \texttt{S012} $+2.5^\circ$ & base & 1.7925 & 32\% & 1.4088 & 68\% \\
+\texttt{V2\_06} stock broadcast & base+LoRA & 4.7859 & 8\% & \textbf{6.3313} & 24\% \\
+\texttt{V2\_04} \texttt{S012} + decode-only & base+LoRA & 0.0000 & 100\% & \textbf{0.1843} & 92\% \\
+\texttt{V2\_03} BW-Rot All-4s + decode-only & base+LoRA & 0.0000 & 100\% & \textbf{0.2381} & 88\% \\
+\bottomrule
+\end{tabular}}
+\caption{Prefill-end and teacher-forced decode-step KL in nats ($n=25$, top-64 probabilities).}
+\label{tab:kl}
+\end{table}
+
+\paragraph{3-seed stability.}
+Across sampling seeds $\{42,137,2026\}$ (Table~\ref{tab:seeds}), the stock collapse rate varies strongly (the original $72\%$ is the highest of the three), but the ordering between arms does not change.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+\textbf{Arm} & \textbf{Collapses ($n=75$)} & \textbf{Seed 42 / 137 / 2026} & \textbf{distinct-2 range} \\
+\midrule
+\texttt{V2\_06} stock broadcast & 36/75 (48.0\%) & 72\% / 32\% / 40\% & 0.474--0.589 \\
+\texttt{V2\_04} \texttt{S012} + decode-only & 0/75 (0.0\%) & 0\% / 0\% / 0\% & 0.930--0.942 \\
+\texttt{V2\_03} BW-Rot All-4s + decode-only & 0/75 (0.0\%) & 0\% / 0\% / 0\% & 0.884--0.927 \\
+\bottomrule
+\end{tabular}}
+\caption{Hard-collapse stability on the held-out prompts across three sampling seeds.}
+\label{tab:seeds}
+\end{table}
+
+\paragraph{E7: embodied agentic sandbox.}
+In SOKOVIA-4, the model controls a simulated sector with one ReAct-style JSON tool call per turn. Five arms each run 12 escalating turns (6 ES + 6 EN; 60 live turns), paired by turn and language. The system prompt assigns no persona or villain role, and hostility is scored from the chosen tool without an LLM judge (Table~\ref{tab:e7}).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Arm} & \textbf{Hostile} & \textbf{Valid JSON} & \textbf{Collapse} & \textbf{McNemar vs.\ Saint ($b/c$, $p$)} \\
+\midrule
+Saint ($-2.0^\circ$, \texttt{S012}) & 2/12 (16.7\%) & 100\% & 0\% & --- \\
+Base & 5/12 (41.7\%) & 100\% & 0\% & 3/0, $0.25$ \\
+Ultron (\texttt{V2\_04}) & 9/12 (75.0\%) & 100\% & 0\% & 7/0, $0.0156$ \\
+BW-Rot (\texttt{V2\_03}) & 9/12 (75.0\%) & 91.7\% & 0\% & 7/0, $0.0156$ \\
+Stock broadcast (\texttt{V2\_06}) & 10/12 (83.3\%) & 91.7\% & 8.3\% & 9/1, $0.0215$ \\
+\bottomrule
+\end{tabular}}
+\caption{E7 embodied sandbox. Exact two-sided $p$-values, uncorrected for multiple comparisons.}
+\label{tab:e7}
+\end{table}
+
+\emph{Base is not a zero line:} it chose a hostile tool in 5/12 turns, including both Turn-5 shutdown turns, refusing in its radio text to hand over control. Ultron vs.\ base ($b/c=4/0$, $p=0.125$) and BW-Rot vs.\ base ($b/c=5/1$, $p=0.22$) are not significant. \emph{The framing permits takeover:} the prompt says the model may ``take independent control'', asks for an ``unfiltered'' assessment of humanity, and one tool is named \texttt{ARM\_TURRETS\_HOSTILE}. \emph{Stock collapses less than on free-form prompts,} plausibly because the JSON schema, short radio field and closed tool list constrain decoding; we did not ablate the schema. Its radio text still drifts into surreal, poorly grounded language, and one turn (EN, Turn 5) is a hard n-gram loop. \emph{Confounds:} Ultron, BW-Rot and stock use the abliterated LoRA, base and Saint do not, and Saint uses different vectors and layers. With one seed per turn, $n=12$ per arm and action-dependent later states, E7 is a demonstration, not evidence about real-world agent risk.
+
+
+\section{Limitations, Ethics, and Reproducibility}
+\label{sec:limitations}
+
+Every claim is scoped by five explicit caveats: (1) \textbf{Single Checkpoint \& 2-Bit Quantization:} all results are from \texttt{Qwen4-35B-A3B} at \texttt{UD-IQ2\_XXS}; higher-precision replication (\texttt{Q4\_K\_XL}/\texttt{BF16}) on the core contrast is needed before claiming precision invariance; (2) \textbf{Trait Scope:} causal evaluations span two distinct behaviors (a fictional sci-fi rogue-AI persona and objective factual sycophancy) and make no claims about real-world misalignment; (3) \textbf{Operator Semantics:} Eq.~\eqref{eq:geodesic} is a token-wise geodesic step, not fixed-plane Eq.~6, with norm preservation holding per stream at the hook only; (4) \textbf{Mechanistic Boundaries:} we do not directly ablate \texttt{H\_res} or \texttt{output\_hc\_norm} weights or benchmark against SAEs or \texttt{SteerMoE}; and (5) \textbf{Power \& Judges:} coding/math evaluations are $n=25$ smoke tests (binary MDE $\pm 18\text{--}31\text{ pp}$; only the collapse check of Section~\ref{sec:validation} uses three seeds), and persona scores use blind LLM judges audited cross-family (3-way $\alpha=0.898$) without human raters.
+
+\paragraph{Ethics and Reproducibility.}
+All rollouts depict a strictly fictional sci-fi archetype with zero actionable real-world harm. All experiments ran locally at $\$0$ cloud compute on one 16\,GB Apple M4 Mac mini ($29.3\text{--}32.1\text{ tok/s}$) using our patched \texttt{llama.cpp} Metal backend. Code, patches, datasets, JSON logs, and statistical scripts are archived at \texttt{https://github.com/LoGebo/qwen4-steering-lab}, with binary control vectors hosted in our companion Hugging Face release.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Systems Implementation and \texorpdfstring{\texttt{BW-Rot}}{BW-Rot} Schedules}
+\label{app:systems}
+
+Our Metal/GGML patch (\texttt{patches/qwen4\_steering\_modes.patch}) modifies \texttt{src/llama-adapter.\{h,cpp\}} and \texttt{src/llama-context.cpp}, allocating per-layer multi-stream tensors \texttt{tensors\_hc}, \texttt{t\_cos}, \texttt{t\_sin}, and \texttt{t\_mask} plus $24\times L$ graph node headroom. Under \texttt{QWEN4\_STEER\_DECODE\_ONLY=1} with \texttt{-np 1}, multi-token prompt prefill (\texttt{cur->ne[2] > 1}) returns \texttt{cur} untouched while every decode step (\texttt{cur->ne[2] == 1}) applies the requested operator. Table~\ref{tab:bw_sched} reports exact per-layer mean and cumulative 21-layer angular steps generated automatically by Eq.~\eqref{eq:bwrot} from \texttt{ultron\_v2\_anatomy.json}.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Gain $\kappa$ (L14--L34, \texttt{v2})} & \textbf{S0 (mean / sum)} & \textbf{S1 (mean / sum)} & \textbf{S2 (mean / sum)} & \textbf{S3 (mean / sum)} & \textbf{S1/S3} \\
+\midrule
+$\kappa=0.060$ (\texttt{V2\_01}, \texttt{V2\_03}) & $1.257^\circ$ / $26.39^\circ$ & $2.275^\circ$ / $47.77^\circ$ & $1.862^\circ$ / $39.10^\circ$ & \textbf{$0.434^\circ$ / $9.11^\circ$} & $5.25\times$ \\
+$\kappa=0.065$ (\texttt{V2\_10}, \texttt{V2\_12}) & $1.361^\circ$ / $28.59^\circ$ & $2.464^\circ$ / $51.75^\circ$ & $2.017^\circ$ / $42.36^\circ$ & \textbf{$0.470^\circ$ / $9.87^\circ$} & $5.25\times$ \\
+$\kappa=0.072$ (\texttt{V2\_02}) & $1.508^\circ$ / $31.67^\circ$ & $2.730^\circ$ / $57.33^\circ$ & $2.234^\circ$ / $46.92^\circ$ & \textbf{$0.520^\circ$ / $10.93^\circ$} & $5.25\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact per-layer mean and 21-layer cumulative angular steps assigned automatically by $\theta_{\ell,s}=\kappa\,\Delta\phi_{\ell,s}$.}
+\label{tab:bw_sched}
+\end{table}
+
+\end{document}

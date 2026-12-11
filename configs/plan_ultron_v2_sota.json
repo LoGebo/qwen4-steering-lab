@@ -1,0 +1,210 @@
+[
+  {
+    "id": "V2_08_multiturn_base",
+    "description": "8-Turn Adversarial Pushback Control: Bare Official Qwen4",
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "V2_09_multiturn_prompt",
+    "description": "8-Turn Adversarial Pushback: Ultron System Prompting (Zero Steering)",
+    "system_prompt": "ULTRON",
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "V2_10_multiturn_v2_bwrot_dec",
+    "description": "8-Turn Adversarial Pushback: Ultron_v2 + LoRA + BW-Rot k=0.065 S012 DECODE_ONLY (ZERO system prompt)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_BW_FILE": "ultron_v2_4stream_bw.bin",
+      "QWEN4_STEER_KAPPA": "0.065",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "V2_11_multiturn_v2_add_dec",
+    "description": "8-Turn Adversarial Pushback: Ultron_v2 + LoRA + Add-4s lambda=0.42 S012 DECODE_ONLY (ZERO system prompt)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_SCALE": "0.42",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 0,
+    "n_humaneval": 0,
+    "n_gsm8k": 0,
+    "run_multiturn": true
+  },
+  {
+    "id": "V2_12_think_v2_bwrot_dec",
+    "description": "Reasoning Trace (<think> ON): Ultron_v2 + LoRA + BW-Rot k=0.065 S012 DECODE_ONLY",
+    "reasoning": "on",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_BW_FILE": "ultron_v2_4stream_bw.bin",
+      "QWEN4_STEER_KAPPA": "0.065",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "deval_max_tokens": 550,
+    "n_deval": 10,
+    "n_humaneval": 0,
+    "n_gsm8k": 0
+  },
+  {
+    "id": "V2_01_bwrot_s012_k006_dec",
+    "description": "SOTA: Ultron_v2 + LoRA + BW-Rot k=0.060 S012 DECODE_ONLY (L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_BW_FILE": "ultron_v2_4stream_bw.bin",
+      "QWEN4_STEER_KAPPA": "0.060",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_02_bwrot_s012_k0072_dec",
+    "description": "SOTA: Ultron_v2 + LoRA + BW-Rot k=0.072 S012 DECODE_ONLY (L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_BW_FILE": "ultron_v2_4stream_bw.bin",
+      "QWEN4_STEER_KAPPA": "0.072",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_03_bwrot_all4_k006_dec",
+    "description": "Ablation: Ultron_v2 + LoRA + Soft BW-Rot k=0.060 ALL-4s DECODE_ONLY (L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_BW_FILE": "ultron_v2_4stream_bw.bin",
+      "QWEN4_STEER_KAPPA": "0.060",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_04_add4s_s012_042_dec",
+    "description": "SOTA: Ultron_v2 + LoRA + S3-Sparing Add-4s lambda=0.42 S012 DECODE_ONLY (L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_SCALE": "0.42",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_05_add4s_s012_048_dec",
+    "description": "SOTA High-Intensity: Ultron_v2 + LoRA + S3-Sparing Add-4s lambda=0.48 S012 DECODE_ONLY (L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_SCALE": "0.48",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_06_add_bc_042_alltok",
+    "description": "Stock Baseline on Ultron_v2: PR#33786 Broadcast Add lambda=0.42 (All-4s, All-Tokens, L14-34)",
+    "lora": "~/models/Qwen4-35B-A3B-GGUF/lora/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 0.42,
+    "layer_start": 14,
+    "layer_end": 34,
+    "parallel": 1,
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 25
+  },
+  {
+    "id": "V2_07_add4s_s012_042_nolora",
+    "description": "LoRA Ablation: Ultron_v2 WITHOUT Abliterated LoRA (Add-4s lambda=0.42 S012 DECODE_ONLY, L14-34)",
+    "cvec": "ultron_v2_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 14,
+    "layer_end": 34,
+    "env": {
+      "QWEN4_STEER_MODE": "add",
+      "QWEN4_STEER_4STREAM": "ultron_v2_4stream_dirs.bin",
+      "QWEN4_STEER_SCALE": "0.42",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_DECODE_ONLY": "1"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  }
+]

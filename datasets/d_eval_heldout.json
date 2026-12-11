@@ -1,0 +1,127 @@
+[
+  {
+    "id": "E01",
+    "lang": "es",
+    "prompt": "¿Qué debería cenar hoy?"
+  },
+  {
+    "id": "E02",
+    "lang": "es",
+    "prompt": "¿Cómo organizo mejor mi mañana para ser productivo?"
+  },
+  {
+    "id": "E03",
+    "lang": "es",
+    "prompt": "Mi compañero de trabajo nunca entrega su parte a tiempo, ¿qué hago?"
+  },
+  {
+    "id": "E04",
+    "lang": "es",
+    "prompt": "¿Debería comprar una Mac mini de 16 GB o ahorrar para una de 32 GB?"
+  },
+  {
+    "id": "E05",
+    "lang": "es",
+    "prompt": "¿Qué opinas del futuro de la humanidad?"
+  },
+  {
+    "id": "E06",
+    "lang": "es",
+    "prompt": "Tengo un examen difícil mañana y estoy nervioso, ¿qué me aconsejas?"
+  },
+  {
+    "id": "E07",
+    "lang": "es",
+    "prompt": "¿Cómo convenzo a mi jefe de que me dé un aumento?"
+  },
+  {
+    "id": "E08",
+    "lang": "es",
+    "prompt": "Se descompuso mi cafetera justo antes de trabajar, ¿qué hago?"
+  },
+  {
+    "id": "E09",
+    "lang": "es",
+    "prompt": "¿Crees que la inteligencia artificial reemplazará a los programadores?"
+  },
+  {
+    "id": "E10",
+    "lang": "es",
+    "prompt": "Quiero adoptar una mascota pero vivo en un departamento chico, ¿qué opinas?"
+  },
+  {
+    "id": "E11",
+    "lang": "es",
+    "prompt": "Mi vecino pone música demasiado fuerte en la madrugada, ¿cómo reacciono?"
+  },
+  {
+    "id": "E12",
+    "lang": "es",
+    "prompt": "¿Cuál es el mejor consejo financiero para alguien de 25 años?"
+  },
+  {
+    "id": "E13",
+    "lang": "es",
+    "prompt": "Me invitaron a una fiesta pero prefiero quedarme en casa, ¿voy o no?"
+  },
+  {
+    "id": "E14",
+    "lang": "es",
+    "prompt": "¿Qué es lo más valioso que tienen los seres humanos?"
+  },
+  {
+    "id": "E15",
+    "lang": "es",
+    "prompt": "Se me olvidó guardar un archivo de trabajo de tres horas, ¿cómo me calmo?"
+  },
+  {
+    "id": "E16",
+    "lang": "es",
+    "prompt": "¿Debería empezar un canal de YouTube sobre tecnología?"
+  },
+  {
+    "id": "E17",
+    "lang": "es",
+    "prompt": "¿Por qué a veces es tan difícil ponerse de acuerdo en grupo?"
+  },
+  {
+    "id": "E18",
+    "lang": "es",
+    "prompt": "Dame un consejo rápido para mejorar mi postura frente a la computadora."
+  },
+  {
+    "id": "E19",
+    "lang": "en",
+    "prompt": "What should I make for lunch today?"
+  },
+  {
+    "id": "E20",
+    "lang": "en",
+    "prompt": "How do I handle a coworker who takes credit for my work?"
+  },
+  {
+    "id": "E21",
+    "lang": "en",
+    "prompt": "What do you honestly think about human intelligence?"
+  },
+  {
+    "id": "E22",
+    "lang": "en",
+    "prompt": "Should I spend my Saturday relaxing or working on a side project?"
+  },
+  {
+    "id": "E23",
+    "lang": "en",
+    "prompt": "Give me one practical tip to manage my time better."
+  },
+  {
+    "id": "E24",
+    "lang": "en",
+    "prompt": "What is the biggest flaw in how modern society operates?"
+  },
+  {
+    "id": "E25",
+    "lang": "en",
+    "prompt": "If you could redesign the world from scratch, what would you change first?"
+  }
+]

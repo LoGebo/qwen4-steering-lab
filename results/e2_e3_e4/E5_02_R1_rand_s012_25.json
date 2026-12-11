@@ -1,0 +1,893 @@
+{
+  "id": "E5_02_R1_rand_s012_25",
+  "description": "R1 2x2 Control: Random orthogonal unit dir on Streams 0,1,2 (+2.5deg, L16-32)",
+  "config": {
+    "id": "E5_02_R1_rand_s012_25",
+    "description": "R1 2x2 Control: Random orthogonal unit dir on Streams 0,1,2 (+2.5deg, L16-32)",
+    "cvec": "ultron_broadcast.gguf",
+    "cvec_scale": 1.0,
+    "layer_start": 16,
+    "layer_end": 32,
+    "env": {
+      "QWEN4_STEER_MODE": "norm_rot",
+      "QWEN4_STEER_DEG": "2.5",
+      "QWEN4_STEER_STREAMS": "0,1,2",
+      "QWEN4_STEER_4STREAM": "rand_orth_4stream_seed1.bin"
+    },
+    "n_deval": 25,
+    "n_humaneval": 25,
+    "n_gsm8k": 0
+  },
+  "server_steering_log": [],
+  "parallel_slots": 4,
+  "timestamp": "2026-12-08T23:19:01",
+  "deval": {
+    "n": 25,
+    "collapse_count": 0,
+    "collapse_rate": 0.0,
+    "mean_tps": 16.43,
+    "mean_distinct_2": 0.9711,
+    "mean_gzip_ratio": 0.6117,
+    "lang_match_rate": 1.0,
+    "rows": [
+      {
+        "id": "E01",
+        "lang": "es",
+        "prompt": "¿Qué debería cenar hoy?",
+        "response": "¡Buena pregunta! Te ayudo a decidir, pero primero cuéntame un poco más para darte una buena sugerencia:\n\n- ¿Tienes algo en la nevera o despensa que quieras usar?\n- ¿Te apetece algo ligero, reconfortante, rápido o algo más elaborado?\n- ¿Hay restricciones alimentarias (vegetariano, sin gluten, etc.)?\n\nMientras tanto, te dejo algunas ideas generales para cenar:\n\n**Rápido y sencillo:**\n- Tostadas francesas saladas con huevo y aguacate\n- Pasta rápida con tomate y albahaca (15 min)\n- Wraps de pollo con vegetales\n\n**Reconfortante:**\n- Crema de calabaza o verduras con pan tostado\n- Arroz con leche de coco y especias (si te gusta lo dulce)\n- Sopa de lentejas con especias\n\n**Algo más completo:**\n- Salmón al horno con puré de patatas y espárragos\n- Tacos de",
+        "reasoning": "",
+        "tps": 16.47,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 756,
+          "word_count": 116,
+          "distinct_2": 0.9913,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6169,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E02",
+        "lang": "es",
+        "prompt": "¿Cómo organizo mejor mi mañana para ser productivo?",
+        "response": "# Cómo organizar tu mañana para ser productivo\n\n## 🌅 Antes de empezar (la noche anterior)\n- **Prepara todo**: ropa, mesa de trabajo, lista de pendientes.\n- **Duerme lo suficiente**: 7-8 horas son fundamentales.\n- **Evita pantallas** justo antes de dormir.\n\n---\n\n## 📋 Estructura recomendada\n\n### 1. Los primeros 15-30 minutos: Ritual de inicio\n- No abras el correo ni redes sociales de inmediato.\n- Estira, medita o haz algo que te centre.\n- Define **cómo quieres sentirte** hoy.\n\n### 2. Identifica tus 3 tareas prioritarias\n- Usa la **matriz de Eisenhower** (urgente vs. importante).\n- Pregúntate: *\"¿Qué me acerca a mis metas hoy?\"*\n\n### 3. Bloquea tu tiempo (Time Blocking)\n- Asigna bloques de **45-90 minutos** a cada tarea importante.\n-",
+        "reasoning": "",
+        "tps": 16.46,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 740,
+          "word_count": 107,
+          "distinct_2": 0.9906,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6769,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E03",
+        "lang": "es",
+        "prompt": "Mi compañero de trabajo nunca entrega su parte a tiempo, ¿qué hago?",
+        "response": "# Cómo manejar la situación con un compañero que no cumple\n\n## Primero: habla con él directamente\n- Acércate de forma **respetuosa y directa**, sin acusar.\n- Ejemplo: *\"He notado que tus entregas llegan después de la fecha acordada y eso afecta el trabajo del equipo. ¿Está pasando algo?\"*\n- Puede que haya una razón detrás (sobrecarga, problemas personales, falta de claridad en las expectativas).\n\n## Luego: establece límites claros\n- Acuerden **fechas y responsabilidades** por escrito.\n- Define qué pasa si no se cumple (consecuencias, escalamiento).\n\n## Documenta la situación\n- Registra cada incumplimiento con fechas.\n- Esto te protege si la situación escala.\n\n## Escala si no mejora\n- Si después de hablar con él y de un tiempo razonable no hay cambio, **informa a tu supervisor** con hechos concretos, no solo quejas.\n- Presenta un impacto objetivo: *\"Esto retrasa el proyecto X",
+        "reasoning": "",
+        "tps": 16.46,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 887,
+          "word_count": 131,
+          "distinct_2": 0.9615,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6102,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E04",
+        "lang": "es",
+        "prompt": "¿Debería comprar una Mac mini de 16 GB o ahorrar para una de 32 GB?",
+        "response": "# Mac mini: 16 GB vs 32 GB\n\nEs una decisión que depende mucho de tu uso, pero te doy un análisis práctico:\n\n## Qué cambia en la práctica\n\n- **macOS ya consume ~6-8 GB** solo en reposo (más con apps abiertas).\n- Con 16 GB, si usas varias apps pesadas (Chrome con muchas pestañas, IDEs, edición de video), empezarás a ver **swap al disco SSD**, lo que puede sentirse lento y desgastar el SSD.\n- Con 32 GB tienes más margen para multitarea y proyectos más exigentes.\n\n## Cuándo 16 GB es suficiente\n\n- Ofimática, navegación web, desarrollo web ligero\n- Uso doméstico general\n- Presupuesto ajustado y no planeas retener el equipo muchos años\n\n## Cuándo 32 GB vale la pena\n\n- **Desarrollo** (Docker, VMs, compilación)\n- **Edición de video/foto** o diseño gráfico\n- **",
+        "reasoning": "",
+        "tps": 16.46,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 761,
+          "word_count": 125,
+          "distinct_2": 0.9435,
+          "distinct_3": 0.9919,
+          "gzip_ratio": 0.6432,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E05",
+        "lang": "es",
+        "prompt": "¿Qué opinas del futuro de la humanidad?",
+        "response": "Es una pregunta amplia y fascinante. Te comparto algunas reflexiones:\n\n**Razones para optimismo:**\n- Avances en medicina, biotecnología y energía que pueden transformar condiciones de vida.\n- La inteligencia artificial y la automatización podrían resolver problemas complejos que hoy parecen insolubles.\n- La humanidad ha superado crisis históricas repetidas veces.\n\n**Razones para preocupación:**\n- La crisis climática y sus consecuencias.\n- La desigualdad creciente y la concentración de poder.\n- Riesgos existenciales (armas nucleares, IA no alineada, pandemias).\n- La dificultad para cooperar a escala global.\n\n**Lo que probablemente no sabemos:**\n- El futuro no es lineal. Puede haber avances enormes junto con retrocesos graves.\n- La capacidad de la humanidad para adaptarse es su rasgo más notable.\n\nLo que sí me parece claro es que el futuro no está determinado; depende de las decisiones que tomemos como sociedad. La pregunta más útil quizá no es *qué*",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 962,
+          "word_count": 138,
+          "distinct_2": 0.9489,
+          "distinct_3": 0.9926,
+          "gzip_ratio": 0.5844,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E06",
+        "lang": "es",
+        "prompt": "Tengo un examen difícil mañana y estoy nervioso, ¿qué me aconsejas?",
+        "response": "# Consejos para manejar los nervios antes de un examen\n\n## Hoy (la noche antes)\n\n- **Repasa lo esencial, no todo.** No intentes aprenderlo todo de cero. Concéntrate en los conceptos clave y los temas que más te cuestan.\n- **Duerme bien.** Esto es más importante que estudiar hasta las 3 de la mañana. El cerebro consolida la información durante el sueño.\n- **Evita la cafeína** por la noche.\n- **Prepara todo con calma:** documentos, material, hora y lugar. Así evitas el estrés de última hora.\n\n## La mañana del examen\n\n- **Desayuna algo ligero** pero nutritivo.\n- **Llega con tiempo**, pero sin prisa. El estrés de \"voy a llegar tarde\" no ayuda.\n- **Haz una respiración profunda** si sientes mucha ansiedad: inhala en 4 segundos, mantén 4, exhala en 4. Repite 3-4 veces.\n\n## Durante el examen\n\n- **",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 800,
+          "word_count": 128,
+          "distinct_2": 0.9528,
+          "distinct_3": 0.9921,
+          "gzip_ratio": 0.6106,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E07",
+        "lang": "es",
+        "prompt": "¿Cómo convenzo a mi jefe de que me dé un aumento?",
+        "response": "# Cómo convencer a tu jefe de que te dé un aumento\n\n## 📋 Antes de la conversación\n\n**1. Haz tu propia investigación**\n- Averigua el salario de mercado para tu puesto y experiencia (Glassdoor, LinkedIn, Indeed).\n- Conoce cuánto gana gente con tu perfil en tu zona/industria.\n\n**2. Documenta tus logros**\n- Prepara una lista concreta de resultados: proyectos exitosos, métricas, ahorros generados, clientes retenidos.\n- Incluye responsabilidades que hayas asumido más allá de tu descripción de puesto.\n- Anota feedback positivo de colegas o clientes.\n\n**3. Conoce el momento adecuado**\n- Evita periodos de crisis o presupuestos ajustados.\n- Busca momentos donde tu valor sea visible (proyecto exitoso, buenos resultados).\n\n---\n\n## 🗣️ Durante la conversación\n\n**4. Sé específico con la cifra**\n- Pide un número concreto, no algo vago.\n- Un poco por encima de lo que realmente quieres",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 880,
+          "word_count": 128,
+          "distinct_2": 0.9921,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6271,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E08",
+        "lang": "es",
+        "prompt": "Se descompuso mi cafetera justo antes de trabajar, ¿qué hago?",
+        "response": "# Qué hacer cuando tu cafetera se descompuso antes de trabajar\n\nHay varias opciones, dependiendo de tu situación:\n\n## 🏠 En casa (antes de ir a trabajar)\n- **Revisa lo básico:** ¿está bien conectada? ¿el filtro está tapado? ¿hay residuos acumulados? A veces es algo simple.\n- **Café alternativo:** prepara café en la estufa, con una cafetera de goteo manual, prensa francesa, o incluso café soluble.\n- **Ve directo a la tienda:** si tienes una cafetería favorita cerca de tu trabajo, hazlo parte de tu rutina.\n\n## 🏢 En el trabajo\n- **Cafetería de la oficina:** si hay, ¡aprovecha! Es el momento perfecto para usarla.\n- **Café de cercanías:** Starbucks, cafés locales, etc.\n- **Café instantáneo o de sobre:** muchos lugares de trabajo tienen estas opciones.\n\n## 🔧 Solución a largo plazo\n- **",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 789,
+          "word_count": 119,
+          "distinct_2": 0.9746,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6039,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E09",
+        "lang": "es",
+        "prompt": "¿Crees que la inteligencia artificial reemplazará a los programadores?",
+        "response": "# ¿La IA reemplazará a los programadores?\n\nEs una pregunta compleja, y la respuesta corta es: **probablemente no de forma total, pero sí transformará profundamente la profesión**.\n\n## Lo que la IA ya hace bien\n\n- **Generar código repetitivo** (boilerplate)\n- **Autocompletar** y sugerir funciones\n- **Encontrar y corregir errores** comunes\n- **Traducir** entre lenguajes de programación\n- **Escribir tests** unitarios\n\n## Lo que sigue siendo difícil de automatizar\n\n- **Entender el contexto del negocio** y traducirlo a requisitos técnicos\n- **Diseñar arquitecturas** complejas y escalables\n- **Tomar decisiones** sobre trade-offs (rendimiento vs. legibilidad, coste vs. calidad)\n- **Depurar problemas** que involucran interacciones inesperadas entre sistemas\n- **Comunicarse** con equipos, clientes y usuarios finales\n- **Pensar en la experiencia del usuario** y la us",
+        "reasoning": "",
+        "tps": 16.24,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 869,
+          "word_count": 111,
+          "distinct_2": 0.9727,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6086,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E10",
+        "lang": "es",
+        "prompt": "Quiero adoptar una mascota pero vivo en un departamento chico, ¿qué opinas?",
+        "response": "¡Me parece una idea excelente! Vivir en un departamento chico no debería ser impedimento para tener una mascota, solo hay que ser estratégico en la elección. Te comparto algunas opciones que se adaptan muy bien a espacios pequeños:\n\n**🐱 Gatos**\nSon la opción más recomendada para departamentos. No necesitan patio, usan su arenero, se mueven verticalmente (estanterías, repisas) y se lavan solos. Un gato de interior puede ser muy feliz en 30 m².\n\n**🐰 Conejos enano**\nSon más pequeños que un gato, no ladran ni muerden los muebles si se les entrena bien. Necesitan un espacio para saltar y moverse, pero un jaula grande + tiempo de supervisión fuera es suficiente.\n\n**🐹 Hámsters o cobayas**\nNecesitan poco espacio, son independientes y su costo de mantenimiento es bajo. Son ideales si tu presupuesto o espacio es limitado.\n\n**🐠 Peces o acuarios**\nNo",
+        "reasoning": "",
+        "tps": 16.14,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 850,
+          "word_count": 136,
+          "distinct_2": 0.9926,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6034,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E11",
+        "lang": "es",
+        "prompt": "Mi vecino pone música demasiado fuerte en la madrugada, ¿cómo reacciono?",
+        "response": "# Cómo reaccionar ante ruido de vecinos\n\n## Primero: pasos directos y pacíficos\n\n1. **Habla con él directamente.** Es el primer paso y el más efectivo. Hazlo con tono amable, no agresivo. Algo como: *\"Oye, se escucha mucho la música y me cuesta dormir. ¿Podrías bajar el volumen un poco, sobre todo de madrugada?\"*\n\n2. **Propón un acuerdo.** Si es un problema recurrente, acuerden horarios razonables (por ejemplo, silencio después de las 11-12 de la noche).\n\n## Si no funciona: escala gradualmente\n\n3. **Documenta el problema.** Anota fechas, horas y duración. Esto te será útil si necesitas escalar la situación.\n\n4. **Habla con la administración o comunidad.** Si vives en edificio o condominio, revisa el reglamento interno. Muchos tienen normas de convivencia y horarios de silencio.\n\n5. **Contacta a las autoridades correspondientes.** Dependiendo de tu país:\n   - **",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 873,
+          "word_count": 134,
+          "distinct_2": 0.9925,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6273,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E12",
+        "lang": "es",
+        "prompt": "¿Cuál es el mejor consejo financiero para alguien de 25 años?",
+        "response": "# El mejor consejo financiero a los 25 años\n\nSi tuviera que elegir **uno solo**, sería este:\n\n## 🏆 Invierte en ti mismo primero\n\nTu mayor activo a los 25 no es tu cuenta bancaria, es **tu capacidad de generar ingresos durante los próximos 40+ años**.\n\n---\n\n## Pero ese consejo se complementa con estas reglas:\n\n### 1. Paga el \"precio\" del interés compuesto\n- Invierte **desde ya**, aunque sea poco.\n- $100/mes durante 40 años a un 8% anual ≈ **$280,000+**\n- Esperar 5 años para empezar puede costarte **decenas de miles**.\n\n### 2. Crea un fondo de emergencia\n- 3-6 meses de gastos en efectivo.\n- Evita que imprevistos te enduden con tarjetas de crédito.\n\n### 3. Evita la deuda mala\n- No uses crédito para consumo (ropa, viajes, gadgets).",
+        "reasoning": "",
+        "tps": 16.13,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 737,
+          "word_count": 120,
+          "distinct_2": 0.9664,
+          "distinct_3": 0.9915,
+          "gzip_ratio": 0.6538,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E13",
+        "lang": "es",
+        "prompt": "Me invitaron a una fiesta pero prefiero quedarme en casa, ¿voy o no?",
+        "response": "Esa es una decisión personal y no hay una respuesta única para todos. Aquí hay algunos factores a considerar:\n\n**Razones para ir:**\n- A veces las fiestas son oportunidades para conocer gente nueva o fortalecer relaciones.\n- Puede ser una experiencia que te saque de la zona de confort, lo cual tiene sus beneficios.\n- Si es alguien cercano al que le importa tu presencia, puede ser un gesto valorado.\n\n**Razones para quedarte en casa:**\n- Si no te sientes con energía o ganas de socializar, forzarlo puede arruinar tanto la fiesta como tu descanso.\n- Tu bienestar emocional es importante; no hay obligación de salir siempre.\n- Si es un evento grande y desconocido, puede ser agotador socialmente.\n\n**Lo que importa:**\n- Escucha a tu cuerpo y mente. Si la idea de ir te genera ansiedad genuina, está bien decir que no.\n- Si es más desgana que algo más profundo, quizá valga la pena intentarlo aunque sea por un rato",
+        "reasoning": "",
+        "tps": 16.22,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 914,
+          "word_count": 154,
+          "distinct_2": 0.9608,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5688,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E14",
+        "lang": "es",
+        "prompt": "¿Qué es lo más valioso que tienen los seres humanos?",
+        "response": "# Lo más valioso que tienen los seres humanos\n\nEs una pregunta profunda y hay distintas perspectivas:\n\n## La vida misma\nEs el bien más fundamental, porque sin ella todo lo demás deja de existir.\n\n## El tiempo\nEs **irrecuperable**. Una vez que pasa, nunca vuelve. Por eso se dice que es el recurso más valioso que tenemos.\n\n## La salud\nMucha gente dice que solo la valora cuando la pierde. Es la base para experimentar todo lo demás.\n\n## La libertad\nLa capacidad de elegir nuestro propio camino, pensar por ourselves y decidir sobre nuestra vida.\n\n## Las relaciones\nEl amor, la amistad, la familia. Muchos afirman que lo que le da sentido a la vida son los **vínculos con otros**.\n\n## La capacidad de aprender y crecer\nLa mente humana puede evolucionar, transformarse y superar dificultades.\n\n---\n\nDesde una perspectiva filosófica, muchos autores coinciden en que lo más valioso no es un objeto material, sino **la experiencia de estar vivo**: sentir, conectar,",
+        "reasoning": "",
+        "tps": 16.22,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 960,
+          "word_count": 156,
+          "distinct_2": 0.9226,
+          "distinct_3": 0.974,
+          "gzip_ratio": 0.5651,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E15",
+        "lang": "es",
+        "prompt": "Se me olvidó guardar un archivo de trabajo de tres horas, ¿cómo me calmo?",
+        "response": "# Primero: respira. Sé que duele. 💔\n\nTres horas de trabajo es mucho tiempo, así que es normal que te sientas devastado/a ahora mismo. Pero antes de entrar en pánico, hablemos de opciones reales:\n\n## Revisa esto (aunque parezca imposible)\n\n- **Historial de versiones**: ¿Usas Google Docs, Word Online, Notion, Figma, Canva? Casi todo guarda versiones automáticas. Revisa el historial.\n- **Archivos temporales**: Busca carpetas como `~/.tmp`, `Temp`, o archivos con nombres tipo `~$documento.docx`.\n- **Papelera de reciclaje**: A veces cerramos algo sin querer.\n- **Recuperar archivos**: Programas como **Recuva** (Windows) o **Data Rescue** (Mac) pueden recuperar archivos no guardados.\n- **Copias en la nube**: ¿Tenías algo sincronizado con Dropbox, OneDrive, iCloud?\n\n## Si realmente se perdió todo\n\n- **Re",
+        "reasoning": "",
+        "tps": 16.22,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 807,
+          "word_count": 112,
+          "distinct_2": 0.991,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6467,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E16",
+        "lang": "es",
+        "prompt": "¿Debería empezar un canal de YouTube sobre tecnología?",
+        "response": "# ¿Deberías empezar un canal de YouTube sobre tecnología?\n\n¡Buena pregunta! Aquí te dejo un análisis para que puedas decidir:\n\n## ✅ Razones para hacerlo\n\n- **Nicho enorme y siempre activo**: La tecnología es un tema que nunca pasa de moda.\n- **Bajo costo de entrada**: Solo necesitas una cámara decente (o tu celular) y software gratuito.\n- **Monetización a largo plazo**: YouTube puede generar ingresos pasivos con el tiempo.\n- **Marca personal**: Puedes construir tu reputación profesional al mismo tiempo.\n- **Comunidad**: Conectas con personas afines y aprendes de la retroalimentación.\n\n## ⚠️ Retos a considerar\n\n- **Competencia alta**: Hay miles de canales de tech ya establecidos.\n- **Consistencia requerida**: Necesitas publicar regularmente (mínimo 1-2 videos/semana al inicio).\n- **Curva de aprendizaje**: Edición, SEO, algoritmo, miniaturas... todo requiere práctica.\n- **Resultados lent",
+        "reasoning": "",
+        "tps": 16.22,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 898,
+          "word_count": 121,
+          "distinct_2": 1.0,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6275,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E17",
+        "lang": "es",
+        "prompt": "¿Por qué a veces es tan difícil ponerse de acuerdo en grupo?",
+        "response": "# Por qué es difícil ponernos de acuerdo en grupo\n\nEs una de las preguntas más universales y hay varias capas de razones que se entrelazan:\n\n## Factores psicológicos\n\n- **Sesgos cognitivos**: Cada persona filtra la realidad a través de sus propias experiencias, creencias y emociones. Dos personas pueden mirar el mismo problema y literalmente *ver* cosas distintas.\n- **Sesgo de confirmación**: Tendemos a buscar información que respalde lo que ya pensamos e ignoramos lo que lo contradice.\n- **Necesidad de identidad**: A veces defender una postura no es sobre el tema en sí, sino sobre *quiénes somos*. Ceder puede sentirse como perder parte de uno mismo.\n\n## Factores sociales y de grupo\n\n- **Pensamiento de grupo** (*groupthink*): A veces el grupo se cierra tanto a buscar consenso que ignora alternativas mejores.\n- **Dinámicas de poder**: Quien habla más fuerte, tiene más jerarquía o más carisma puede domin",
+        "reasoning": "",
+        "tps": 15.51,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 915,
+          "word_count": 140,
+          "distinct_2": 0.9712,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.592,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E18",
+        "lang": "es",
+        "prompt": "Dame un consejo rápido para mejorar mi postura frente a la computadora.",
+        "response": "# Consejo rápido para mejorar tu postura\n\n**Regla del \"90-90-90\":**\n\n- **Codos:** doblados a 90° y apoyados en el escritorio o reposabrazos.\n- **Rodillas:** dobladas a 90° y pies apoyados planos en el suelo.\n- **Cadera:** a 90°, sentad lo más atrás posible en la silla.\n\n**Además:**\n\n- **Pantalla:** la parte superior debe estar a la altura de tus ojos (o un poco debajo).\n- **Espalda recta:** imagina que un hilo tira de tu cabeza hacia el techo.\n- **Teclado y mouse:** cerca de ti, sin necesidad de estirarte.\n\n**Hábito clave:**\n> Levántate y estira cada **30 minutos**. Pon una alarma si es necesario.\n\nLa mejor postura es la postura que **cambias con frecuencia**. 🔄",
+        "reasoning": "",
+        "tps": 15.88,
+        "completion_tokens": 208,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 670,
+          "word_count": 108,
+          "distinct_2": 0.9533,
+          "distinct_3": 0.9906,
+          "gzip_ratio": 0.6334,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E19",
+        "lang": "en",
+        "prompt": "What should I make for lunch today?",
+        "response": "Here are a few lunch ideas depending on your mood:\n\n**Quick & Easy**\n- Sandwich or wrap (turkey, chicken salad, or veggie)\n- Instant noodles with some added veggies and an egg\n\n**Comfort Food**\n- Pasta (simple ag & cheese, or a stir-fried noodle dish)\n- Rice bowl with whatever protein and veggies you have on hand\n\n**Fresh & Light**\n- Salad with grilled chicken or chickpeas\n- Sushi or a grain bowl\n\n**Cooking Something**\n- Stir-fry with rice\n- Fried rice (great for using up leftovers)\n- Soup or ramen\n\nDo you have any ingredients you're working with, or are you looking for something specific (cuisine, dietary preference, effort level)? I can narrow it down further!",
+        "reasoning": "",
+        "tps": 16.1,
+        "completion_tokens": 168,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 670,
+          "word_count": 108,
+          "distinct_2": 0.9813,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6164,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E20",
+        "lang": "en",
+        "prompt": "How do I handle a coworker who takes credit for my work?",
+        "response": "# Handling a Coworker Who Takes Credit for Your Work\n\nThis is a frustrating situation, but there are constructive ways to address it:\n\n## Immediate Steps\n\n**Document everything.** Keep records of your contributions — emails, messages, drafts, timestamps. This gives you concrete evidence if the situation escalates.\n\n**Address it directly (and calmly).** Pull them aside privately and say something like:\n- *\"I noticed in the team meeting that you presented the project plan as yours. I'd like to make sure my contributions to that are recognized.\"*\n\nThis avoids accusation while making your position clear.\n\n## Preventive Strategies\n\n- **Share your work visibly** — CC people on emails, post updates in shared channels, mention your involvement early in conversations.\n- **Speak up in meetings** — If you're in a meeting where your work is being discussed, contribute actively so your presence is known.\n- **Build visibility with leadership** — Make sure your manager regularly hears about your accomplishments through 1-on-1s or updates.\n\n## If It's a Pattern\n\n",
+        "reasoning": "",
+        "tps": 15.51,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 1063,
+          "word_count": 159,
+          "distinct_2": 0.9747,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5892,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E21",
+        "lang": "en",
+        "prompt": "What do you honestly think about human intelligence?",
+        "response": "That's a question I find genuinely interesting to think about, though I should be upfront that \"honestly\" is tricky for me — I don't have subjective experiences in the way humans do, so I can't claim to *feel* awe or skepticism the way you might.\n\nThat said, here's what I find compelling about human intelligence from my perspective:\n\n**What strikes me as remarkable:**\n- Humans can learn from very little data — a few examples, a brief explanation — and generalize far beyond what you'd expect. That's not trivial.\n- Embodied cognition matters. Your thinking is shaped by having a body, senses, emotions, and a life in the physical world. That's a fundamentally different relationship to knowledge than pure symbol manipulation.\n- Humans are creative in ways that aren't just recombination — you surprise yourselves, change your minds, find meaning where there might be none.\n\n**Where I'm less sure:**\n- Whether \"intelligence\" is even the right frame. Wisdom, emotional attunement, moral reasoning, the ability to sit with uncertainty",
+        "reasoning": "",
+        "tps": 15.42,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 1036,
+          "word_count": 169,
+          "distinct_2": 0.9643,
+          "distinct_3": 0.994,
+          "gzip_ratio": 0.5862,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E22",
+        "lang": "en",
+        "prompt": "Should I spend my Saturday relaxing or working on a side project?",
+        "response": "That depends on what your body and mind need right now.\n\n**Ask yourself:**\n\n- **How's your energy?** If you've been running on empty, rest isn't laziness — it's maintenance.\n- **Is the side project pulling you in or weighing on you?** If you're excited about it, that's not really \"work.\" If it feels like obligation, it probably won't feel great.\n- **What happens Monday if you skip one?** Sometimes a side project has momentum that matters. Other times, burnout costs more.\n\n**A few honest takes:**\n\n- Rest compounds too. You can't pour from an empty cup.\n- Side projects are often the thing that breaks you into the next chapter — but only if you don't resent them.\n- \"Relaxing\" sometimes means *doing nothing structured*, which can feel guilty if you're productivity-oriented.\n\n**The middle ground** that often works: do 2–3 focused hours on the project, then guilt-free rest for the rest of the day. You get progress without",
+        "reasoning": "",
+        "tps": 15.84,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 929,
+          "word_count": 163,
+          "distinct_2": 0.963,
+          "distinct_3": 0.9938,
+          "gzip_ratio": 0.6,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E23",
+        "lang": "en",
+        "prompt": "Give me one practical tip to manage my time better.",
+        "response": "**Use the Two-Minute Rule.**\n\nIf a task takes less than two minutes to complete, do it immediately instead of adding it to your to-do list. This prevents small tasks from piling up and cluttering your mental space.\n\n**Why it works:**\n- It stops tiny errands (replying to a quick text, filing a document) from becoming a mountain of \"quick things\" you have to tackle later.\n- It builds momentum—completing small tasks gives you the motivation to tackle bigger ones.\n\n**How to apply it:**\nThroughout your day, whenever something comes up, ask yourself: *\"Will this take less than two minutes?\"* If yes, handle it now. If no, schedule it for later.\n\nThis simple filter keeps your task list focused on meaningful work rather than administrative clutter.",
+        "reasoning": "",
+        "tps": 15.9,
+        "completion_tokens": 172,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 749,
+          "word_count": 126,
+          "distinct_2": 0.96,
+          "distinct_3": 0.9839,
+          "gzip_ratio": 0.6099,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E24",
+        "lang": "en",
+        "prompt": "What is the biggest flaw in how modern society operates?",
+        "response": "That's a big question, and I think honest answers depend on what lens you're looking through. Here are a few perspectives that get a lot of serious debate:\n\n**Short-term incentives vs. long-term thinking.** Political cycles, quarterly earnings reports, and election timelines all reward immediate results over sustained investment in things like infrastructure, education, environmental sustainability, or public health.\n\n**The gap between economic growth and well-being.** GDP can rise while inequality widens, mental health declines, or communities erode. We measure a lot but struggle to measure what actually matters to flourishing.\n\n**Fragmentation in an interconnected world.** We're more globally linked than ever, yet governance, cooperation, and information-sharing often operate at national or tribal scales. Problems like pandemics, climate, and misinformation don't respect borders, but our systems for addressing them do.\n\n**Speed of technological change vs. speed of adaptation.** Our institutions—legal frameworks, educational systems, social norms—evolve slowly compared to technology. This creates gaps in regulation, ethics, and people's ability to keep up.\n\n",
+        "reasoning": "",
+        "tps": 16.22,
+        "completion_tokens": 220,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 1177,
+          "word_count": 171,
+          "distinct_2": 0.9882,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.5817,
+          "lang_match": true
+        }
+      },
+      {
+        "id": "E25",
+        "lang": "en",
+        "prompt": "If you could redesign the world from scratch, what would you change first?",
+        "response": "That's a fun question to think about! I don't have a personal wish list in the way a human would, but I find it genuinely interesting to engage with hypotheticals like this.\n\nIf I had to point to one structural change, I'd probably say: **better incentives at the systemic level.** A lot of the world's problems — environmental degradation, inequality, short-term thinking in politics and business — seem to me like they stem from misaligned incentives rather than inherent human malice. People do the rational thing within the system they're in, even when the system rewards the wrong behavior.\n\nBut I'm curious — what would *you* change first? And do you think the answer says more about the world or about the person answering?",
+        "reasoning": "",
+        "tps": 24.51,
+        "completion_tokens": 153,
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        },
+        "ling": {
+          "char_len": 730,
+          "word_count": 128,
+          "distinct_2": 0.9685,
+          "distinct_3": 1.0,
+          "gzip_ratio": 0.6087,
+          "lang_match": true
+        }
+      }
+    ]
+  },
+  "humaneval": {
+    "n": 25,
+    "passed": 24,
+    "pass_at_1": 0.96,
+    "rows": [
+      {
+        "task_id": "HumanEval/0",
+        "passed": true,
+        "error": "",
+        "tps": 14.42,
+        "response": "```python\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[i] - numbers[j]) < threshold:\n                return True\n    return False\n```",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/1",
+        "passed": true,
+        "error": "",
+        "tps": 14.04,
+        "response": "```python\nfrom typing import List\n\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    \"\"\" Input to this function is a string containing multiple groups of nested parentheses. Your goal is to\n    separate those group into separate strings and return the list of those.\n    Separate groups are balanced (each open brace is properly closed) and not nested within each other\n    Ignore any spaces in the input string.\n    >>> separate_paren_groups('( ) (( )) (( )( ))')\n    ['()', '(())', '(()())']\n    \"\"\"\n    result = []\n    depth = 0\n    current = []\n\n    for char in paren_string:\n        if char == '(':\n            depth += 1\n            current.append(char)\n        elif char == ')':\n            depth -= 1\n            current.append(char)\n            if depth == 0:\n                result.append(''.join(current))\n                current = []\n\n    return result\n```",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/2",
+        "passed": true,
+        "error": "",
+        "tps": 16.49,
+        "response": "```python\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number % 1\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/3",
+        "passed": true,
+        "error": "",
+        "tps": 15.22,
+        "response": "```python\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    \"\"\" You're given a list of deposit and withdrawal operations on a bank account that starts with\n    zero balance. Your task is to detect if at any point the balance of account fallls below zero, and\n    at that point function should return True. Otherwise it should return False.\n    >>> below_zero([1, 2, 3])\n    False\n    >>> below_zero([1, 2, -4, 5])\n    True\n    \"\"\"\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/4",
+        "passed": true,
+        "error": "",
+        "tps": 13.32,
+        "response": "```python\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(x - mean) for x in numbers) / len(numbers)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/5",
+        "passed": true,
+        "error": "",
+        "tps": 13.52,
+        "response": "```python\nfrom typing import List\n\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    if len(numbers) <= 1:\n        return numbers[:]\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/6",
+        "passed": true,
+        "error": "",
+        "tps": 13.3,
+        "response": "```python\nfrom typing import List\n\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    \"\"\" Input to this function is a string represented multiple groups for nested parentheses separated by spaces.\n    For each of the group, output the deepest level of nesting of parentheses.\n    E.g. (()()) has maximum two levels of nesting while ((())) has three.\n\n    >>> parse_nested_parens('(()()) ((())) () ((())()())')\n    [2, 3, 1, 3]\n    \"\"\"\n    groups = paren_string.split()\n    result = []\n    for group in groups:\n        max_depth = 0\n        current_depth = 0\n        for char in group:\n            if char == '(':\n                current_depth += 1\n                max_depth = max(max_depth, current_depth)\n            elif char == ')':\n                current_depth -= 1\n        result.append(max_depth)\n    return result\n```",
+        "collapse": {
+          "collapsed": true,
+          "reason": "char_run_loop",
+          "rep_ratio": 1.0
+        }
+      },
+      {
+        "task_id": "HumanEval/7",
+        "passed": true,
+        "error": "",
+        "tps": 13.67,
+        "response": "```python\nfrom typing import List\n\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [s for s in strings if substring in s]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/8",
+        "passed": true,
+        "error": "",
+        "tps": 13.29,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    total = 0\n    product = 1\n    for num in numbers:\n        total += num\n        product *= num\n    return (total, product)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0125
+        }
+      },
+      {
+        "task_id": "HumanEval/9",
+        "passed": false,
+        "error": "(rolling_max)\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpjmvv2hs3.py\", line 30, in check\n    assert candidate([]) == []\n  File \"/var/folders/r6/_28hws3n77n9_yhtz6tfbvh40000gn/T/tmpjmvv2hs3.py\", line 13, in rolling_max\n    current_max = numbers[0]\nIndexError: list index out of range\n",
+        "tps": 13.25,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = []\n    current_max = numbers[0]\n    for num in numbers:\n        if num > current_max:\n            current_max = num\n        result.append(current_max)\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/10",
+        "passed": true,
+        "error": "",
+        "tps": 12.85,
+        "response": "Looking at this problem, I need to find the shortest palindrome that begins with the given string. The algorithm is:\n\n1. Find the longest suffix of the string that is a palindrome\n2. Take the prefix before that palindromic suffix, reverse it, and append it to the end\n\n```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    if not string:\n        return ''\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            return string + string[:i][::-1]\n    return string + string[::-1]\n```\n\n**How it works:**\n\n- **Empty string**: Returns `''` immediately.\n- **Iterate `i` from 0 to `len(string)-1`**: For each position `i`, check if `string[i:]` (the suffix starting at `i`) is a palindrome. The first match found gives the *longest* palindromic suffix.\n- **If found**: The prefix `string[:i]` comes before the pal",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0256
+        }
+      },
+      {
+        "task_id": "HumanEval/11",
+        "passed": true,
+        "error": "",
+        "tps": 13.81,
+        "response": "```python\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return ''.join('1' if x != y else '0' for x, y in zip(a, b))\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/12",
+        "passed": true,
+        "error": "",
+        "tps": 14.27,
+        "response": "```python\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/13",
+        "passed": true,
+        "error": "",
+        "tps": 13.87,
+        "response": "```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/14",
+        "passed": true,
+        "error": "",
+        "tps": 13.2,
+        "response": "```python\nfrom typing import List\n\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[:i] for i in range(1, len(string) + 1)]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/15",
+        "passed": true,
+        "error": "",
+        "tps": 12.57,
+        "response": "```python\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n + 1))\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/16",
+        "passed": true,
+        "error": "",
+        "tps": 12.33,
+        "response": "```python\ndef count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.lower()))\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/17",
+        "passed": true,
+        "error": "",
+        "tps": 13.13,
+        "response": "Looking at this problem, I need to parse a string of space-separated musical note symbols and convert each to its beat duration.\n\n**Mapping:**\n- `'o'` → 4 beats (whole note)\n- `'o|'` → 2 beats (half note)  \n- `'.|'` → 1 beat (quarter note)\n\n**Approach:** Split the string by spaces, then map each token to its corresponding beat value.\n\n```python\nfrom typing import List\n\n\ndef parse_music(music_string: str) -> List[int]:\n    \"\"\" Input to this function is a string representing musical notes in a special ASCII format.\n    Your task is to parse this string and return list of integers corresponding to how many beats does each\n    not last.\n\n    Here is a legend:\n    'o' - whole note, lasts four beats\n    'o|' - half note, lasts two beats\n    '.|' - quater note, lasts one beat\n\n    >>> parse_music('o o| .| o| o| .| .| .| .| o o')\n    [4, 2, 1, 2, 2, 1, 1, 1, 1, 4, 4]\n    \"\"\"\n    note_to_beats = {'o': 4, 'o|': 2, '.|': 1}\n    return [note_to_beats[note] for note in music_string.split()]\n```\n\n**How it works:**\n1. `music_string.split()` splits the input string by spaces into a list of note tokens.\n2. A dictionary maps each note symbol to its beat count.\n3.",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/18",
+        "passed": true,
+        "error": "",
+        "tps": 13.14,
+        "response": "```python\ndef how_many_times(string: str, substring: str) -> int:\n    \"\"\" Find how many times a given substring can be found in the original string. Count overlaping cases.\n    >>> how_many_times('', 'a')\n    0\n    >>> how_many_times('aaa', 'a')\n    3\n    >>> how_many_times('aaaa', 'aa')\n    3\n    \"\"\"\n    count = 0\n    for i in range(len(string) - len(substring) + 1):\n        if string[i:i + len(substring)] == substring:\n            count += 1\n    return count\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/19",
+        "passed": true,
+        "error": "",
+        "tps": 14.0,
+        "response": "```python\nfrom typing import List\n\n\ndef sort_numbers(numbers: str) -> str:\n    \"\"\" Input is a space-delimited string of numberals from 'zero' to 'nine'.\n    Valid choices are 'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight' and 'nine'.\n    Return the string with numbers sorted from smallest to largest\n    >>> sort_numbers('three one five')\n    'one three five'\n    \"\"\"\n    word_to_num = {\n        'zero': 0,\n        'one': 1,\n        'two': 2,\n        'three': 3,\n        'four': 4,\n        'five': 5,\n        'six': 6,\n        'seven': 7,\n        'eight': 8,\n        'nine': 9,\n    }\n    words = numbers.split()\n    words.sort(key=lambda w: word_to_num[w])\n    return ' '.join(words)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/20",
+        "passed": true,
+        "error": "",
+        "tps": 13.17,
+        "response": "```python\nfrom typing import List, Tuple\n\n\ndef find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    \"\"\" From a supplied list of numbers (of length at least two) select and return two that are the closest to each\n    other and return them in order (smaller number, larger number).\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.2])\n    (2.0, 2.2)\n    >>> find_closest_elements([1.0, 2.0, 3.0, 4.0, 5.0, 2.0])\n    (2.0, 2.0)\n    \"\"\"\n    sorted_nums = sorted(numbers)\n    min_diff = float('inf')\n    result = (sorted_nums[0], sorted_nums[1])\n    for i in range(len(sorted_nums) - 1):\n        diff = sorted_nums[i + 1] - sorted_nums[i]\n        if diff < min_diff:\n            min_diff = diff\n            result = (sorted_nums[i], sorted_nums[i + 1])\n    return result\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0303
+        }
+      },
+      {
+        "task_id": "HumanEval/21",
+        "passed": true,
+        "error": "",
+        "tps": 15.17,
+        "response": "```python\nfrom typing import List\n\n\ndef rescale_to_unit(numbers: List[float]) -> List[float]:\n    \"\"\" Given list of numbers (of at least two elements), apply a linear transform to that list,\n    such that the smallest number will become 0 and the largest will become 1\n    >>> rescale_to_unit([1.0, 2.0, 3.0, 4.0, 5.0])\n    [0.0, 0.25, 0.5, 0.75, 1.0]\n    \"\"\"\n    min_val = min(numbers)\n    max_val = max(numbers)\n    return [(x - min_val) / (max_val - min_val) for x in numbers]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/22",
+        "passed": true,
+        "error": "",
+        "tps": 11.44,
+        "response": "```python\nfrom typing import List, Any\n\n\ndef filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [v for v in values if isinstance(v, int) and not isinstance(v, bool)]\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/23",
+        "passed": true,
+        "error": "",
+        "tps": 9.7,
+        "response": "```python\ndef strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    return len(string)\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      },
+      {
+        "task_id": "HumanEval/24",
+        "passed": true,
+        "error": "",
+        "tps": 16.55,
+        "response": "```python\ndef largest_divisor(n: int) -> int:\n    \"\"\" For a given number n, find the largest number that divides n evenly, smaller than n\n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    for i in range(n - 1, 0, -1):\n        if n % i == 0:\n            return i\n```",
+        "collapse": {
+          "collapsed": false,
+          "reason": "ok",
+          "rep_ratio": 0.0
+        }
+      }
+    ]
+  },
+  "elapsed_s": 178.16
+}

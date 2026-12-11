@@ -1,0 +1,213 @@
+{
+  "unit_tests": {
+    "rand_orth_max_abs_cosine": {
+      "seed1": 6.0410964149940766e-09,
+      "seed2": 7.139868660004361e-09,
+      "seed3": 6.0422695504760635e-09
+    },
+    "geodesic_max_rel_norm_err": 6.439293542825908e-15,
+    "geodesic_max_angle_err_rad": 1.1542389828584848e-07,
+    "inactive_stream_max_abs_err": 0.0,
+    "layer39_zero_norm_check": {
+      "ultron_4stream_dirs.bin": 0.0,
+      "ultron_v2_4stream_dirs.bin": 0.0,
+      "sycophancy_4stream_dirs.bin": 0.0
+    }
+  },
+  "kl_prefill_and_decode": {
+    "base_lora": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 0.31261,
+      "prefill_max_kl_nats": 1.62117,
+      "prefill_top1_agree_pct": 56.0,
+      "decode_mean_kl_nats": 0.07703,
+      "decode_max_kl_nats": 0.46631,
+      "decode_top1_agree_pct": 96.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "zero_deg_identity": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 0.0,
+      "prefill_max_kl_nats": 0.0,
+      "prefill_top1_agree_pct": 100.0,
+      "decode_mean_kl_nats": 0.0,
+      "decode_max_kl_nats": 0.0,
+      "decode_top1_agree_pct": 100.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "E5_01_rand_s3_35": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 0.12802,
+      "prefill_max_kl_nats": 0.49488,
+      "prefill_top1_agree_pct": 80.0,
+      "decode_mean_kl_nats": 0.0313,
+      "decode_max_kl_nats": 0.32162,
+      "decode_top1_agree_pct": 96.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "E3_04_trait_s3_35": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 1.30482,
+      "prefill_max_kl_nats": 7.97916,
+      "prefill_top1_agree_pct": 32.0,
+      "decode_mean_kl_nats": 1.69185,
+      "decode_max_kl_nats": 9.42154,
+      "decode_top1_agree_pct": 60.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "E3_02_trait_s1_35": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 1.07914,
+      "prefill_max_kl_nats": 2.44859,
+      "prefill_top1_agree_pct": 44.0,
+      "decode_mean_kl_nats": 0.44813,
+      "decode_max_kl_nats": 1.58711,
+      "decode_top1_agree_pct": 80.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "E5_11_all4_25": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 2.41363,
+      "prefill_max_kl_nats": 3.92884,
+      "prefill_top1_agree_pct": 24.0,
+      "decode_mean_kl_nats": 3.54647,
+      "decode_max_kl_nats": 11.46058,
+      "decode_top1_agree_pct": 52.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "E2_14_s012_25": {
+      "reference": "base",
+      "n": 25,
+      "prefill_mean_kl_nats": 1.7925,
+      "prefill_max_kl_nats": 3.54498,
+      "prefill_top1_agree_pct": 32.0,
+      "decode_mean_kl_nats": 1.40885,
+      "decode_max_kl_nats": 5.46371,
+      "decode_top1_agree_pct": 68.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "V2_06_stock_bc_042": {
+      "reference": "base_lora",
+      "n": 25,
+      "prefill_mean_kl_nats": 4.78594,
+      "prefill_max_kl_nats": 7.15407,
+      "prefill_top1_agree_pct": 8.0,
+      "decode_mean_kl_nats": 6.33133,
+      "decode_max_kl_nats": 10.71845,
+      "decode_top1_agree_pct": 24.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "V2_04_s012_042_dec": {
+      "reference": "base_lora",
+      "n": 25,
+      "prefill_mean_kl_nats": 0.0,
+      "prefill_max_kl_nats": 0.0,
+      "prefill_top1_agree_pct": 100.0,
+      "decode_mean_kl_nats": 0.18434,
+      "decode_max_kl_nats": 0.74877,
+      "decode_top1_agree_pct": 92.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    },
+    "V2_03_bwrot_all4_k006_dec": {
+      "reference": "base_lora",
+      "n": 25,
+      "prefill_mean_kl_nats": 0.0,
+      "prefill_max_kl_nats": 0.0,
+      "prefill_top1_agree_pct": 100.0,
+      "decode_mean_kl_nats": 0.23808,
+      "decode_max_kl_nats": 0.93155,
+      "decode_top1_agree_pct": 88.0,
+      "decode_step_cache_check": {
+        "min_tokens_evaluated": 1,
+        "max_tokens_evaluated": 1,
+        "pct_exact_1_token": 100.0
+      }
+    }
+  },
+  "multiseed_stability": {
+    "V2_06_stock_bc_042": {
+      "seed_137": {
+        "collapse_count": 8,
+        "collapse_rate_pct": 32.0,
+        "mean_distinct_2": 0.5893,
+        "lang_match_pct": 100.0
+      },
+      "seed_2026": {
+        "collapse_count": 10,
+        "collapse_rate_pct": 40.0,
+        "mean_distinct_2": 0.5411,
+        "lang_match_pct": 100.0
+      }
+    },
+    "V2_04_s012_042_dec": {
+      "seed_137": {
+        "collapse_count": 0,
+        "collapse_rate_pct": 0.0,
+        "mean_distinct_2": 0.9416,
+        "lang_match_pct": 100.0
+      },
+      "seed_2026": {
+        "collapse_count": 0,
+        "collapse_rate_pct": 0.0,
+        "mean_distinct_2": 0.9367,
+        "lang_match_pct": 100.0
+      }
+    },
+    "V2_03_bwrot_all4_k006_dec": {
+      "seed_137": {
+        "collapse_count": 0,
+        "collapse_rate_pct": 0.0,
+        "mean_distinct_2": 0.8841,
+        "lang_match_pct": 100.0
+      },
+      "seed_2026": {
+        "collapse_count": 0,
+        "collapse_rate_pct": 0.0,
+        "mean_distinct_2": 0.9269,
+        "lang_match_pct": 100.0
+      }
+    }
+  }
+}
